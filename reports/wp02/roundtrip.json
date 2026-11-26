@@ -1,0 +1,14 @@
+{
+  "engine_version": "11.1.2",
+  "cli_version": "flagsmith version v2.0.0",
+  "checks": {
+    "fixture_feature_present": true,
+    "cli_equals_http": true,
+    "requires_atomic": true,
+    "transaction_before_edit_equals_http": true,
+    "transaction_sees_proposed_name": true,
+    "concurrent_http_sees_committed_document": true,
+    "rollback_restores_original_document": true
+  },
+  "transaction_difference_fields": []
+}

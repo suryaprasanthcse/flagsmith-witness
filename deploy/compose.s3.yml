@@ -1,0 +1,15 @@
+x-s3-image: &s3-image witness-s3-flagsmith:2.295.2
+
+services:
+  migrate-db:
+    image: *s3-image
+  flagsmith:
+    image: *s3-image
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.s3
+    environment:
+      FLAGSMITH_ON_FLAGSMITH_API_KEY: ${S3_DASHBOARD_CLIENT_KEY:-}
+      FLAGSMITH_ON_FLAGSMITH_API_URL: ${S3_DASHBOARD_SDK_URL:-}
+  flagsmith-task-processor:
+    image: *s3-image

@@ -1,0 +1,91 @@
+{
+  "generator": "wp04-interim-1",
+  "seed": 20261126,
+  "cases": 20000,
+  "mutants": {
+    "tie goes to the last candidate": {
+      "s1_disagreements": 2,
+      "random_disagreements": 838
+    },
+    "missing priority ranks first": {
+      "s1_disagreements": 0,
+      "random_disagreements": 913
+    },
+    "split threshold is exclusive": {
+      "s1_disagreements": 1,
+      "random_disagreements": 360
+    },
+    "variant interval closed at the top": {
+      "s1_disagreements": 0,
+      "random_disagreements": 2107
+    },
+    "variants walked in list order": {
+      "s1_disagreements": 0,
+      "random_disagreements": 4635
+    },
+    "no second hash on the top residue": {
+      "s1_disagreements": 0,
+      "random_disagreements": 21
+    },
+    "sub-rules skipped after failed conditions": {
+      "s1_disagreements": 0,
+      "random_disagreements": 62
+    },
+    "context path beats a same-named trait": {
+      "s1_disagreements": 0,
+      "random_disagreements": 1201
+    },
+    "context values are not normalized": {
+      "s1_disagreements": 0,
+      "random_disagreements": 588
+    },
+    "':semver' CONTAINS is always false": {
+      "s1_disagreements": 0,
+      "random_disagreements": 34
+    },
+    "':semver' applies to every kind": {
+      "s1_disagreements": 1,
+      "random_disagreements": 2
+    },
+    "only 'false' is false": {
+      "s1_disagreements": 2,
+      "random_disagreements": 25
+    },
+    "numeric match is a prefix match": {
+      "s1_disagreements": 2,
+      "random_disagreements": 164
+    },
+    "IN stringifies floats too": {
+      "s1_disagreements": 0,
+      "random_disagreements": 189
+    },
+    "IN trims CSV entries": {
+      "s1_disagreements": 2,
+      "random_disagreements": 87
+    },
+    "MODULO excludes booleans": {
+      "s1_disagreements": 1,
+      "random_disagreements": 33
+    },
+    "MODULO by zero is false": {
+      "s1_disagreements": 1,
+      "random_disagreements": 55
+    },
+    "REGEX searches anywhere": {
+      "s1_disagreements": 2,
+      "random_disagreements": 78
+    },
+    "unmatched targeted flag is STATIC": {
+      "s1_disagreements": 50,
+      "random_disagreements": 10693
+    },
+    "identity override loses to priorities": {
+      "s1_disagreements": 1,
+      "random_disagreements": 343
+    },
+    "flag reads see the environment default": {
+      "s1_disagreements": 1,
+      "random_disagreements": 70
+    }
+  }
+}

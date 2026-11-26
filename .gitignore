@@ -50,3 +50,6 @@ pgdata/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Private vulnerability drafts: review by hand, never commit
+reports/wp04/PRIVATE_F3_DRAFT.md

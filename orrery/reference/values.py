@@ -6,6 +6,7 @@ engine or the compiler.
 
 import json
 import re
+from decimal import Decimal
 
 import semver
 
@@ -28,6 +29,9 @@ def normalize(value):
         if _DECIMAL.fullmatch(value):
             return float(value)
         return value
+    if isinstance(value, Decimal):
+        # Not produced by JSON parsing, but the engine converts it.
+        return float(str(value)) if value.as_tuple().exponent else int(value)
     return value if is_scalar(value) else str(value)
 
 

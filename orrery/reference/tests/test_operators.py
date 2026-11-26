@@ -1,8 +1,10 @@
 """Condition operators against the spec truth tables and the S1 measurements."""
 
 import re
+from decimal import Decimal
 
 import pytest
+from flag_engine.context.mappers import map_any_value_to_context_value
 
 from orrery.reference import operators
 from orrery.reference.values import normalize
@@ -28,6 +30,12 @@ def holds(operator, constant, trait):
 def test_normalization(trait, operand):
     result = normalize(trait)
     assert (type(result), result) == (type(operand), operand)
+
+
+@pytest.mark.parametrize("value", [Decimal("10"), Decimal("1.50"), Decimal("-0.0"), Decimal("1E+2")])
+def test_decimal_normalization_matches_the_engine(value):
+    result, expected = normalize(value), map_any_value_to_context_value(value)
+    assert (type(result), result) == (type(expected), expected)
 
 
 def test_digit_string_beyond_the_int_limit_raises():

@@ -237,7 +237,6 @@ def test_circular_dependency_is_unsupported():
         ("$.identity['key']", Reason.UNSUPPORTED_JSONPATH),
         ("$.features.f.enabled", Reason.UNMODELLED_CONTEXT_ROOT),
         ("$.segments", Reason.UNMODELLED_CONTEXT_ROOT),
-        ("$.flags.f.metadata.id", Reason.FLAG_METADATA),
     ],
 )
 def test_unmodelled_paths_are_refused(prop, reason):
@@ -245,6 +244,13 @@ def test_unmodelled_paths_are_refused(prop, reason):
     with pytest.raises(Unsupported) as refusal:
         evaluate(doc, "id")
     assert refusal.value.reason == reason
+
+
+def test_flag_metadata_is_refused():
+    # Read from another feature: reading its own flag would be a cycle first.
+    with pytest.raises(Unsupported) as refusal:
+        evaluate(dependency_document("on", "$.flags.up.metadata.id", "x"), "id")
+    assert refusal.value.reason == Reason.FLAG_METADATA
 
 
 def test_composite_hashing_disabled_is_refused():

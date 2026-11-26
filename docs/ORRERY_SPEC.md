@@ -75,7 +75,7 @@ Known platform divergence: an identity override on `"007"`, `"1.50"` or `"-0"` a
 | O-T | The API's own evaluation service (`api/evaluation/services.py` `[code]`), called inside the gate's transaction on an unsaved identity | API, uncommitted state | Oracle B at save time |
 | O-R | The reference specification (G0) | SDK for now; the API path is a follow-up after the extractor (MASTER_BLUEPRINT.md §10.2) | Triangulation |
 
-**O-R refusals.** O-R makes no prediction for some inputs and names why: `composite-hashing-disabled`, `circular-flag-dependency`, `unsupported-jsonpath`, `unmodelled-context-root`, `flag-metadata` and `integer-out-of-range` (COMPILER_PIPELINE.md §10.4). Refused cases are not compared. They are counted by name and reported with the refusal rate per name. An `integer-out-of-range` refusal counts as a disagreement unless O-E raises `OverflowError` or `ValueError` on that case.
+**O-R refusals.** O-R makes no prediction for some inputs and names why: `composite-hashing-disabled`, `circular-flag-dependency`, `unsupported-jsonpath`, `unmodelled-context-root`, `flag-metadata` and `integer-out-of-range` (COMPILER_PIPELINE.md §10.4). Refused cases are not compared. They are counted by name and reported with the refusal rate per name. An `integer-out-of-range` refusal counts as a disagreement unless, on that case, O-E raises `OverflowError` or `ValueError`, or `semver` hits Python's digit limit inside it. A case where it hits the limit and O-R does not refuse is also a disagreement.
 
 **O-C has two evaluation modes.**
 
@@ -284,9 +284,11 @@ If P-07 shows that the two paths agree, the two settings are equivalent.
 | Violates | Violates | VIOLATED | Emitted with both confirmation records |
 | Does not violate | (not run) | Refine (§7.4) or compiler defect | If no abstraction was involved, the encoding disagrees with the engine: record a G1 regression case; the verdict for this run is UNKNOWN |
 | Violates | Does not violate | DIVERGENT | A local-versus-remote (or engine-versus-API) difference for this identity; reported as a platform finding; never blocks |
-| Error | — | UNKNOWN | Reason recorded |
+| The oracle itself fails | — | UNKNOWN | Reason recorded |
 
 Both oracles receive the witness's traits, including `$.`-named ones. A VIOLATED record keeps the label of §6.5.
+
+For `always`, an evaluation that raises is itself the violation, with outcome `raises` and the exception class (COMPILER_PIPELINE.md §8.1). It is confirmed when both oracles raise: O-E and O-T give the class, and O-A shows HTTP 500.
 
 ### 7.4 Refinement loop (CEGAR)
 

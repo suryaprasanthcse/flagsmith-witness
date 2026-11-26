@@ -254,6 +254,7 @@ A missing trait (`None`) makes every operator false except IS_NOT_SET, which is 
 - c is a semver constant when its last seven characters are `:semver` `[code]`.
 - **Str traits.** The trait is parsed with `semver.Version.parse`; if parsing fails, the condition is false `[code]`. The constant c′ (c without the suffix) is parsed at compile time; what happens when c′ fails to parse is checked in P-14. EQUAL, NOT_EQUAL and the four ordering operators compare by SemVer precedence.
 - **CONTAINS with a `:semver` constant.** It searches the parts of the parsed version, so it is true exactly when c′ equals the whole pre-release string or the whole build string: `"1.2.3-rc.1"` CONTAINS `"rc.1:semver"` is true. It is false otherwise, including when the trait does not parse. c′ is not parsed. NOT_CONTAINS is unchanged: a plain substring test on the trait string. Engine: [in-process tests](../orrery/reference/tests/test_findings.py). API: `[unmeasured]`.
+- **Oversized parts.** Converting a major, minor, patch or numeric pre-release identifier of more than 4,300 digits, in the trait or in c′, fails, and the engine answers false without raising. WITNESS does not model that answer (§8.9). Engine: [in-process tests](../orrery/reference/tests/test_findings.py). API: `[unmeasured]`.
 - **Other kinds.** Normal casting applies to the whole string c. For Int and Float traits the cast fails, so the condition is false. For Bool traits K_bool(c) is true, so a boolean trait equal to true satisfies `EQUAL "1.2.3:semver"`.
 - **Encoding.**
   - SemVer 2.0 is a regular language, encoded as Z3 regular-expression membership.
@@ -473,6 +474,7 @@ A segment with no rules never matches `[code]`.
   - ALL: raise = ⋁ over i of (⋀ over j < i of ⟦c_j⟧ ∧ raises(c_i));
   - ANY and NONE: raise = ⋁ over i of (⋀ over j < i of ¬⟦c_j⟧ ∧ raises(c_i)).
 - Every segment is checked during evaluation `[code]`, so a raise anywhere sets **err**.
+- Each raise term keeps its exception class, which a `raises` counterexample reports (§8.1).
 - The exact order between a rule's conditions and its sub-rules is `[unmeasured]`. Until it is confirmed, the encoding over-approximates: err is possible whenever any raising condition is reachable. Over-approximating err is sound for proving `never err`; a spurious error model is refuted by Oracle A and refined.
 - Whether a raised exception becomes an API error response is checked in P-10.
 - The out-of-range raises of §8.9 are not part of **err**.
@@ -549,7 +551,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
 
 - DSL atoms are translated to output terms and trait variables, using the DSL's own semantics (MASTER_BLUEPRINT.md §5.4).
 - never E: the violation formula is Scope ∧ E.
-- always E: the violation formula is Scope ∧ ¬E.
+- always E: the violation formula is Scope ∧ (err ∨ ¬E). An evaluation that raises did not return the value, so it is a counterexample. It is reported with its own outcome, `raises`, and the exception class, in place of observed flag values. `raises` counts as a violation for `on_violation` and exit status. The API returns HTTP 500 for such an evaluation. [P-10](../reports/s1/P-10.json)
 - SAT gives a candidate witness (ORRERY_SPEC.md §6–7); UNSAT gives PROVED; a timeout gives UNKNOWN.
 
 ### 8.2 Scope
@@ -568,6 +570,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
   Pr[P wins | τ] is computed exactly, as a rational, by enumerating the finite grid of site-interval cells induced by the precedence chain.
 - **Quantifying over τ.** Partition trait space by the truth values of the trait literals in the relevant guards. Enumerate the satisfiable cells with AllSAT over those literals, and compute m_v exactly in each cell. There is a violation if any cell has |m_v − w_v| > t for some variant v.
 - **Cost** grows exponentially with the number of relevant trait literals `[unmeasured]`; slicing (§8.7) keeps it small for typical experiments.
+- A `$.`-named trait is part of τ. Where τ sets `$.identity.key`, a split on that property reads τ's value and no longer varies with the identity key. §8.8 sets the order of the search.
 
 ### 8.4 `diff`
 
@@ -591,7 +594,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
 
 ### 8.6 Experiment templates
 
-E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the formula of R's frozen audience copy, and O_R the experiment's override in E's precedence chain. Let Q = A ∧ (h_R ≤ N_R) be intended eligibility and W_R be the condition that O_R wins on the path under evaluation. Evaluate EXP-1 through EXP-5 for API and Python SDK local assignment using each path's effective configuration. Handle finite identity exceptions as in §7.12 and list them in EXP-4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
+E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the formula of R's frozen audience copy, and O_R the experiment's override in E's precedence chain. Let Q = A ∧ (h_R ≤ N_R) be intended eligibility and W_R be the condition that O_R wins on the path under evaluation. Evaluate EXP-1 through EXP-5 for API and Python SDK local assignment using each path's effective configuration. Handle finite identity exceptions as in §7.12 and list them in EXP-4. The `$.`-named trait default, witness label and opt-out of §8.8 apply to these checks. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
 | Check | Violation formula, or method |
 |---|---|
@@ -614,27 +617,27 @@ Only the cone is encoded.
 
 ### 8.8 Context-path traits
 
-Applies to `never` and `always`. Treatment of `split` and the EXP templates is not yet decided.
+Applies to `never`, `always`, `split` and the experiment checks that search for witnesses (EXP-1, EXP-2, EXP-3 and EXP-5, §8.6). Below, a witness for `split` or an EXP check is the trait assignment that shows the violation.
 
 1. Solve with every `$.`-named trait missing. If SAT, report that witness.
 2. Otherwise solve with those traits free (§7.15). If SAT, the verdict is VIOLATED. If UNSAT, it is PROVED.
 
 - A reported witness that sets a `$.`-named trait is labelled **via context-path trait (F3)**. If step 1 was UNKNOWN, the label does not claim that no other witness exists.
-- An invariant may opt out with an explicit **trusted-traits assumption** (MASTER_BLUEPRINT.md §5.2): no `$.`-named trait is ever set. Only step 1 runs, a PROVED verdict holds only under the assumption, and the certificate records it (§13).
+- An invariant or an experiment pre-check may opt out with an explicit **trusted-traits assumption** (MASTER_BLUEPRINT.md §5.2, §7): no `$.`-named trait is ever set. Only step 1 runs, a PROVED verdict holds only under the assumption, and the certificate records it (§13).
 - The assumption is the invariant author's statement. Turning `allow_client_traits` off does not establish it: stored traits still apply, and server-side keys can still send them. [F3 client traits off](../reports/wp04/probes/F3-client-traits-off.json)
 
 ### 8.9 Out-of-range integers
 
-The engine raises on an integer MODULO operand too large for a float, and on converting more than 4,300 digits (§6.7). WITNESS does not predict these.
+The engine raises on an integer MODULO operand too large for a float, and on converting more than 4,300 digits (§6.7). WITNESS does not predict these. The same applies to a `:semver` comparison that converts a version part beyond 4,300 digits, where the engine returns false without raising (§6.5).
 
-**Supported range.** A MODULO integer operand must convert to a float (magnitude below about 1.8 × 10³⁰⁸). Any integer that a condition reads must have at most 4,300 digits, Python's default limit; whether the Flagsmith image changes the limit is `[unmeasured]`.
+**Supported range.** A MODULO integer operand must convert to a float (magnitude below about 1.8 × 10³⁰⁸). Any integer that a condition reads, and any version part that a `:semver` comparison converts, must have at most 4,300 digits, Python's default limit; whether the Flagsmith image changes the limit is `[unmeasured]`.
 
 For each solve:
 
 1. Restrict the affected integers to the supported range. If SAT, the witness stands: VIOLATED.
 2. Otherwise solve again without the restriction. If UNSAT, the verdict is PROVED. If SAT, the answer depends on an out-of-range input: UNKNOWN, reason `integer-out-of-range`.
 
-A MODULO condition therefore does not by itself make an invariant UNKNOWN. A VIOLATED witness from either §8.8 step takes precedence over this UNKNOWN. A raising evaluation serves no flags; how it counts against `always` is not yet defined.
+A MODULO condition therefore does not by itself make an invariant UNKNOWN. A VIOLATED witness from either §8.8 step takes precedence over this UNKNOWN. The raises described here are refusals, not `raises` counterexamples (§8.1).
 
 ---
 
@@ -690,7 +693,7 @@ A MODULO condition therefore does not by itself make an invariant UNKNOWN. A VIO
 | `unsupported-jsonpath` | JSONPath beyond dotted names (§7.15) |
 | `unmodelled-context-root` | `$.features` or `$.segments` |
 | `flag-metadata` | A flag's `metadata` |
-| `integer-out-of-range` | An integer outside the supported range (§8.9) |
+| `integer-out-of-range` | An integer or `:semver` part outside the supported range (§8.9) |
 
 The reference specification refuses an input when evaluation reaches the construct. The compiler returns UNKNOWN, with the same name, for each invariant whose cone of influence contains it, so it covers every input the reference refuses; composite hashing disabled stops the whole environment, and `integer-out-of-range` follows §8.9.
 
@@ -753,6 +756,7 @@ If P-10 shows that an invalid pattern can break evaluation for a whole environme
 | Query hashes | A hash of each serialized violation formula |
 | Region summaries | For VIOLATED and DIVERGENT verdicts (§10.2) |
 | Core summaries | For PROVED verdicts (§10.3) |
+| Raises | For a `raises` counterexample, the exception class (§8.1) |
 | Assumptions | For each invariant, the trusted-traits assumption if it declares one (§8.8) |
 | Witness labels | `via context-path trait (F3)` where it applies (§8.8) |
 | Refusal reasons | For UNKNOWN from a refusal, its name (§10.4) |

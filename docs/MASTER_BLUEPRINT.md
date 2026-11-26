@@ -249,10 +249,12 @@ The domain of quantification is every identifier string combined with every trai
 | Kind | Holds when | Violation query |
 |---|---|---|
 | `never E` | No identity in scope satisfies E | Scope(x) ∧ E(x) is satisfiable |
-| `always E` | Every identity in scope satisfies E | Scope(x) ∧ ¬E(x) is satisfiable |
+| `always E` | Every identity in scope evaluates without raising and satisfies E | Scope(x) ∧ (raises(x) ∨ ¬E(x)) is satisfiable |
 | `split F {v: w, …} tolerance t` | For every trait assignment in scope, each variant's share of the identity-key bucket grid is within t of its weight | Some trait assignment τ in scope and some variant v have \|m_v(τ) − w_v\| > t (COMPILER_PIPELINE.md §8.3) |
 
 The `split` measure assumes MD5-derived buckets are uniformly distributed over identity keys `[unmeasured]`.
+
+For `always`, an evaluation that raises is a counterexample: it did not return the value. It is reported with the outcome `raises` and the exception class, and it blocks and exits like a violation (COMPILER_PIPELINE.md §8.1). The API returns HTTP 500 in that case (B10).
 
 ### 5.6 Examples
 
@@ -323,7 +325,7 @@ The `split` measure assumes MD5-derived buckets are uniformly distributed over i
 | `invariant` | Invariant id and description |
 | `environment` | Environment name and key |
 | `witness` | Identifier and trait values exactly as sent to the oracles, labelled `via context-path trait (F3)` when it sets a `$.`-named trait |
-| `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B |
+| `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B; for `raises`, the exception class or HTTP status from each |
 | `region` | A human-readable summary of the violating identities, e.g. "email matches `.*@acme\.com` and does not end with `@acme.com`" (COMPILER_PIPELINE.md §10.2) |
 | `certificate` | Certificate id |
 | `mode` | The environment's mode at decision time |
@@ -392,7 +394,7 @@ A version scheduled for the future (`live_from`) is verified as if it were live,
 | Versions | WITNESS, Flagsmith, flagsmith-flag-engine and Z3 versions; encoding version |
 | Inputs | SHA-256 of each canonical environment document; hash of the invariant set |
 | Solver settings | Random seed, timeouts, abstraction set in use |
-| Per invariant | Verdict, timing, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name) |
+| Per invariant | Verdict, timing, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name), outcome `raises` with the exception class where it applies |
 | Replay | The command and inputs needed to recompute the certificate |
 
 Certificates use canonical ordering and fixed seeds, so the same inputs give byte-identical output (gate G8).
@@ -416,6 +418,8 @@ Certificates use canonical ordering and fixed seeds, so the same inputs give byt
 | EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumerate stored identities and inspect their effective assignment on each path. [S4 assignments](../reports/s4/assignments.json) |
 | EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Compare both effective precedence chains before and after the edit, with the materialized audience copy. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |
 | EXP-6 | The environment uses the composite identity key for hashing. | L10 finding when composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
+
+EXP-1, EXP-2, EXP-3 and EXP-5 follow COMPILER_PIPELINE.md §8.8: a finding that needs a `$.`-named trait is labelled **via context-path trait (F3)**, and a pre-check may opt out with an explicit `trusted_traits` assumption, recorded in its certificate. [F3 experiment](../reports/wp04/probes/F3-experiment.json)
 
 In S4, the system override had priority 2, and ordinary overrides at priorities 0 and 1 took precedence when their rules matched. Read the effective override chain for each path. Other priority arrangements are `[unmeasured]` by S4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 

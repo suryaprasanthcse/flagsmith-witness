@@ -57,7 +57,7 @@ One author read the engine source, then wrote both the reference and the generat
 
 ## Where the spec and the engine disagree
 
-The specs are unchanged. Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. **Live API behaviour is [unmeasured] for every row.** Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
+The specs are unchanged. Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
 
 | Id | Spec says | Engine 11.1.2 does |
 | --- | --- | --- |
@@ -73,13 +73,117 @@ The specs are unchanged. Each row was measured on the in-process engine by [test
 
 §7.13 also still says the dependency representation has not been read. S1 P-16 measured `$.flags.<name>.enabled`.
 
+## Live API probes (F2 and F3)
+
+Run on 2026-11-26 IST against Flagsmith `2.295.2` in its own Compose project (`flagsmith-witness-wp04`, loopback port 18040), then taken down with the volume kept. Client-key requests are signed with the environment's public client-side key. Captures hold each request body, status and response, with keys redacted. [Probe script](../../examples/run_wp04_probes.py) · [versions](probes/versions.json) · [fixture](probes/fixture.json)
+
+### F2: identity overrides for number-like identifiers
+
+**The two paths differ.** The API served the identity override for every identifier tried. Local evaluation of the same document dropped it for three. [F2.json](probes/F2.json)
+
+| Identifier with an override | API (server key; client key POST, persisting POST, GET) | Engine, Python SDK and O-R on the document |
+| --- | --- | --- |
+| `007`, `1.50`, `-0` | identity override | **segment override** (identity override dropped) |
+| `42`, `wp04-plain-name` | identity override | identity override |
+
+Why, read from the pinned API source: `evaluation/mappers.py` takes the overrides from the stored identity and guards them with `$.identity.key IS_SET`, not with an identifier match. So no normalization applies.
+
+### F3: path-named traits sent with a client-side key
+
+**Reproduced.** A client-side key holder changed segment membership and experiment assignment.
+
+| Check | Before | With the trait | Capture |
+| --- | --- | --- | --- |
+| Rollout 50%, identity outside it, trait `$.identity.key` | `control` (DEFAULT) | `blue` (SPLIT) | [F3-experiment.json](probes/F3-experiment.json) |
+| Rollout 50%, identity inside it, trait `$.identity.key` | `green` (SPLIT) | `control` (DEFAULT) | same |
+| Segment on `$.identity.identifier` | not matched | matched | [F3-segments.json](probes/F3-segments.json) |
+| Segment on `$.identity.key` | not matched | matched | same |
+| Segment on `$.environment.name` | not matched | matched | same |
+| Segment on `$.flags.f3_paid.enabled`, with that flag off | not matched | matched | same |
+
+- The probe chose split trait values using the rollout segment's id, read from the server-side document. A client finding a value by trial and error is [unmeasured].
+- A transient trait affected only its own request. A persisting identify request, or `POST /traits/`, stored it, and later requests without traits kept the new assignment. After the identify write this included a **server-key request**. `"trait_value": null` removed it.
+- The variant did not move: six trait values that each kept one identity enrolled all gave `blue`.
+- Server-side local evaluation without the trait was unaffected.
+- On the API, a `$.identity.identifier` or `$.identity.key` trait did **not** remove an identity override. On the SDK path the `$.identity.identifier` trait does.
+- A split with an empty property ignored the trait.
+- With `allow_client_traits` off, client identify traits were ignored and `POST /traits/` returned 400. A trait stored before the switch still applied, and a server key could still send one. [F3-client-traits-off.json](probes/F3-client-traits-off.json)
+
+The first run of the switched-off check was invalid and was replaced. The probe changed the setting from another process, and the API caches environments in memory for 60 seconds, so the old setting still applied. The probe now waits 65 seconds.
+
+[unmeasured]: Flagsmith SaaS, the Edge API and DynamoDB identity storage, client-side SDKs (requests were plain HTTP), exposure events, the dashboard.
+
+> **Before this repository is pushed or made public:** F3 is described in this report, in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
+
+## Decisions from the human lead (2026-11-26)
+
+1. F2: decide after the probe. The compiler models the SDK and API paths separately (π, §5.3), each as it actually behaves.
+2. F3: the compiler treats `$.`-named properties as possibly trait-supplied until the probe says otherwise.
+3. F1: model exactly. F4 (huge-integer MODULO errors): unsupported, so the compiler returns UNKNOWN with a named reason.
+4. API-path modelling in the reference: later, as a follow-up after WP02's extractor.
+5. Refusing circular dependencies and complex JSONPath is acceptable for G0 if the G0 report counts every refusal and the compiler refuses the same inputs with a named reason.
+
+## Spec changes these imply, for approval
+
+No spec file has been edited. C is [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md), O is [ORRERY_SPEC.md](../../docs/ORRERY_SPEC.md), B is [MASTER_BLUEPRINT.md](../../docs/MASTER_BLUEPRINT.md).
+
+**From decision 1 and the F2 probe**
+
+| Where | Proposed change |
+| --- | --- |
+| C §5.1, §7.15 | `$.identity.identifier` is read through trait normalization: `"007"` is the integer 7. |
+| C §5.3, identity-override row | SDK: matched by `$.identity.identifier IN [t]` after normalization. An override for t applies only if t is not number-like, or is a canonical decimal integer. API: taken from the stored identity, with no identifier comparison. |
+| C §7.12 | Make dom(T) depend on π. On the SDK path, a dropped identifier is an ordinary identity. Drop the [unmeasured] tag on precedence (P-17). |
+| C §12 | New lint: an identity override on an identifier that local evaluation drops (platform divergence). |
+| O §2 | List it as a known platform divergence. |
+
+**From decision 2 and the F3 probe.** The probe shows trait precedence on both paths, so it can be modelled exactly instead of over-approximated.
+
+| Where | Proposed change |
+| --- | --- |
+| C §7.15, §5.1 | For every `$.` property p: the trait named p if present and not null, otherwise the context value. |
+| C §7.1 | `$.`-named keys get trait variables like any other referenced key. |
+| C §7.8 | Split the `$.identity.key` site from the empty-property site. With the trait present, `$.identity.key` hashes the trait; the empty property always hashes κ. |
+| C §7.12 | SDK path: a `$.identity.identifier` trait can remove the identity override. API path: it cannot. |
+| C §7.13 | A trait named `$.flags.<name>.<field>` replaces the dependency read. |
+| C §7.14, §8.6 | Rollout eligibility uses the possibly trait-supplied value. Variant selection does not. |
+| C §12 | New lint: a segment that reads a `$.` property can be steered by whoever sends traits. |
+| O §4.1, §6 | Generate `$.`-named traits. Witnesses may contain them. |
+
+**From decision 3**
+
+| Where | Proposed change |
+| --- | --- |
+| C §6.3, §6.5 | `:semver` CONTAINS on a string trait that parses is true when the constant, without the suffix, equals the whole pre-release or build string, and false otherwise. NOT_CONTAINS is unchanged (plain substring). |
+| C §6.7, §7.7, §7.10 | MODULO on an integer too large for a float raises `OverflowError`. The compiler does not model it. |
+| C §10.4 | New UNKNOWN reason: MODULO on an integer outside float range. |
+
+**From decision 4**
+
+| Where | Proposed change |
+| --- | --- |
+| O §3, B §10.2 | O-R is SDK-path only for now. Add the API path as a follow-up after WP02. It needs its own identity-override mapping (F2). |
+
+**From decision 5**
+
+| Where | Proposed change |
+| --- | --- |
+| B §8 G0 | The report counts every refusal by named reason. No threshold change. |
+| C §7.13 | Replace the planned `rc = ERROR` encoding for cycles with UNKNOWN and a named reason. |
+| C §7.15, §10.4 | Define the supported path form (dotted names). Name the reasons: circular dependency, unsupported JSONPath, `$.features` or `$.segments`, flag metadata. |
+| O §3 | Record what O-R refuses. |
+
+**Corrections from F5 to F9, still awaiting a decision:** C §7.10 (order of conditions and sub-rules), §4 (null condition values are `""` on the API but pass through on the SDK path), §7.11 (reason class for control), §7.8 (hash the normalized operand), §6.1 (SDK object values) and §7.13 (dependency representation, measured in P-16).
+
+**Code that would follow, not done:** `Unsupported` refusals carry no named reason yet. The harness counts them by exception class, so cycles and unsupported paths would be counted together. This has to change before the G0 report.
+
 ## Open questions for the human lead
 
-1. **F2.** Should the compiler model the dropped identity override on the SDK path? §7.12's `id ∉ dom(T)` is wrong for these identifiers. Should the live API be probed first?
-2. **F3.** Should the compiler treat `$.` properties as possibly trait-supplied? If trait senders are not trusted, should this go to Flagsmith privately before any public demo, as §12 provides for P-10?
-3. **F1 and F4.** Model them exactly, or mark them unsupported?
-4. Should O-R model the API path, and in which work package?
-5. G0 on WP05 cases: is refusing dependency cycles and complex JSONPath acceptable, or must O-R model them?
+1. **F2:** does the compiler follow the table above on each path?
+2. **F3 and invariants:** with exact modelling, a witness may use a `$.` trait to break any invariant that depends on a `$.` condition. Report those as VIOLATED, or let an invariant declare trait senders trusted?
+3. **F4 scope:** an integer trait is unbounded, so every MODULO condition on one has out-of-range inputs. Is any invariant whose cone includes such a condition UNKNOWN, or only one whose answer depends on an out-of-range value? Whether the API accepts such an integer is [unmeasured].
+4. **F4:** does the same decision cover `ValueError` for a trait of more than 4,300 digits? O-R still predicts both errors; should it refuse them too?
+5. **G0 count:** do refused cases count toward the 100,000? I suggest counting compared cases only.
 
 ## Replay
 
@@ -105,4 +209,22 @@ uv pip sync --python .venv\Scripts\python.exe orrery/reference/requirements.txt
 .\.venv\Scripts\python.exe -m orrery.reference.tests.mutation_check --seed 20261126 --cases 20000
 ```
 
-The saved parity files record code commit `205a31c`. No Docker container was used.
+The saved parity files record code commit `205a31c`. Parity needs no Docker.
+
+The live probes need the stack. Set a separate project and port first.
+
+```powershell
+$env:WITNESS_COMPOSE_PROJECT = "flagsmith-witness-wp04"; $env:WITNESS_PORT = "18040"
+```
+
+```powershell
+.\.venv\Scripts\python.exe examples/bootstrap.py
+```
+
+```powershell
+.\.venv\Scripts\python.exe examples/run_wp04_probes.py
+```
+
+```powershell
+docker compose --project-name flagsmith-witness-wp04 --env-file .env -f deploy/compose.yml down
+```

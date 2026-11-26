@@ -36,6 +36,8 @@
 
 **Input.** A Flagsmith environment document, or the equivalent evaluation context built inside the gate's transaction, plus a set of invariants (MASTER_BLUEPRINT.md §5).
 
+Symbolic evaluation requires `use_identity_composite_key_for_hashing` to be enabled. When the setting is disabled, report the L10 platform-divergence finding (§12) and stop symbolic analysis for the environment. The API and Python SDK local evaluation selected different variants in this mode. [P-11](../reports/s1/P-11.json)
+
 **Output.** For each feature, symbolic terms for its enabled state, value, variant and reason class; violation formulas for each invariant; and metadata — hash sites, the abstractions used, and the mapping from tracking literals back to configuration elements.
 
 | Claim | Statement | How it is established |
@@ -97,9 +99,9 @@ The IR is described as records. Field names are descriptive; the concrete repres
 
 | Record | Fields | Evidence and notes |
 |---|---|---|
-| Environment | `key`, `name`, `hash_key_mode` (composite or internal), `identity_overrides_in_local_eval`, `features`, ordered `segments`, `identity_overrides` | The two settings come from `use_identity_composite_key_for_hashing` (model default true) and `use_identity_overrides_in_local_eval` (default true) `[code]` |
+| Environment | `key`, `name`, `use_identity_composite_key_for_hashing`, `identity_overrides_in_local_eval`, `features`, ordered `segments`, `identity_overrides` | The two settings default to true `[code]`. The composite setting is retained for the L10 finding and the compilation precondition. [P-11](../reports/s1/P-11.json) |
 | Feature | `name`, `id`, `type`, `default` payload, ordered `overrides` | — |
-| Payload | `enabled`, `value` (JSON-typed), ordered `variants`, `hashing_key` | On the API path the feature key used in hashing is the value source's `mv_hashing_seed`, not the feature-state id `[code]`; what the document carries on the SDK path is confirmed in P-11 |
+| Payload | `enabled`, `value` (JSON-typed), ordered `variants`, `hashing_key` | The API key and the key emitted in the SDK environment document matched the value source's `mv_hashing_seed`. [P-11](../reports/s1/P-11.json) |
 | Variant | `key`, `value`, `weight` (float), `priority` | Walked in ascending priority `[code]` |
 | Override | `segment` reference, `priority` (number or none), `position` (order index), payload | Lowest priority number wins; ties keep the first-seen candidate `[code]` |
 | Segment | `key` (string), `name`, ordered `rules`, `is_system_segment`, `managed_by` | The API uses `str(pk)` as the segment key `[code]` |
@@ -107,7 +109,7 @@ The IR is described as records. Field names are descriptive; the concrete repres
 | Condition | `operator` (one of 14), `property` (trait key, empty, or a `$.` context path), `value` (string) | The API maps a null condition value to `""` `[code]` |
 | Identity override | `identifier`, per-feature payload | Precedence confirmed in P-17 |
 | Dependency edge | (feature, referenced feature) | Only after S1 confirms the representation (§7.13) |
-| Experiment annotation | experiment id, rollout segment, rollout percentage, audience subtree, override | §7.14 |
+| Experiment annotation | experiment id, rollout segment, rollout percentage, frozen audience subtree, override | Read the audience subtree from the rollout segment (§7.14). [P-12](../reports/s1/P-12.json) |
 
 Analysis (stage 3) adds to each condition: the semver flag, its constant cast once per trait kind (§6.2), its regex translation or abstraction marker (§7.4), its parsed IN set (§6.6), its parsed MODULO pair (§6.7) and its split threshold (§7.8).
 
@@ -118,10 +120,8 @@ Analysis (stage 3) adds to each condition: the semver flag, its constant cast on
 ### 5.1 Identity and identity key
 
 - The identifier `id` is a string.
-- The identity key κ:
-  - Composite mode: κ = `env_key` ++ `"_"` ++ `id` `[code]`.
-  - Internal mode: the internal identity id for persisted identities, or `id` for unsaved (transient) identities `[code]`.
-  - Without an explicit key, the engine defaults to `"{environment.key}_{identifier}"` `[code]`.
+- The modeled identity key is κ = `env_key` ++ `"_"` ++ `id` on both paths. [P-11](../reports/s1/P-11.json)
+- With composite hashing disabled, the API used the database ID for a stored identity and the bare identifier for a new transient identity. SDK local evaluation still derived the composite key. This configuration produces L10 before symbolic analysis. [P-11](../reports/s1/P-11.json)
 - Where nothing in the configuration reads κ or `id` as a string, κ appears only inside hash sites (§7.8).
 
 ### 5.2 Trait values
@@ -136,9 +136,9 @@ Python's `bool` is a subclass of `int`. The engine's casting function handles bo
 
 | Aspect | SDK path | API path | Probe |
 |---|---|---|---|
-| Number-like JSON strings | Converted to Int or Float by the engine's context mapper `[code]` | Stored by JSON type `[code]`; conversion at evaluation time unverified | P-07 |
+| Number-like JSON strings | Normalized to Int or Float when the engine resolves condition operands | Retained as strings in the raw trait context and converted by the same operand normalization | [P-07](../reports/s1/P-07.json) |
 | Segment order used for ties | Order in the document's context mapping | Order produced by the API's evaluation mapper | P-09 |
-| Feature hashing key | From the document | `mv_hashing_seed` `[code]` | P-11 |
+| Feature hashing key | Document key matched `mv_hashing_seed` | `mv_hashing_seed` | [P-11](../reports/s1/P-11.json) |
 | Identity overrides | In the document when enabled `[code]` | Loaded from stored identities, also for transient requests `[code]` | P-17 |
 
 Each difference is a parameterized rule. Wherever the probes show no difference, the parameter collapses.
@@ -180,10 +180,10 @@ A global term **err** is true when evaluation raises an exception (§7.10).
 
 ### 6.1 Normalization of trait values
 
-| JSON input value | SDK path (engine context mapper) | API path |
+| JSON input value | SDK condition operand | API condition operand |
 |---|---|---|
-| String matching `-?[0-9]+` | Int `[code]` | Str; evaluation-time conversion unverified (P-07) `[code]` |
-| String matching `-?[0-9]+\.[0-9]+` | Float `[code]` | Str; same caveat |
+| String fully matching `-?[0-9]+` | Int | Int |
+| String fully matching `-?[0-9]+\.[0-9]+` | Float | Float |
 | Any other string | Str | Str |
 | Integer | Int | Int |
 | Float | Float | Float |
@@ -191,9 +191,9 @@ A global term **err** is true when evaluation raises an exception (§7.10).
 | `null`, or key absent | Missing | Missing; `null` handling checked in P-18 |
 | Object or array | Str(`str(value)`) `[code]` | Unverified (P-18) |
 
-How the pattern is matched — a full match or a `$`-anchored match, and so how a string like `"10\n"` is treated — is part of P-07.
+Normalization uses a full match. `"007"` becomes integer `7` and `"1.50"` becomes float `1.5`. A final newline, leading space, leading `+` or underscore kept the tested input as a string. The API diagnostic observed the original strings in the raw trait context before operand resolution. [P-07](../reports/s1/P-07.json)
 
-**Encoding consequence.** If P-07 confirms conversion on the SDK path, a Str-kind trait on that path cannot hold a string in the converted language; the encoding adds that constraint (§7.1).
+The encoding constrains Str-kind operands to exclude the converted language on both paths (§7.1). [P-07](../reports/s1/P-07.json)
 
 ### 6.2 Casting the condition constant
 
@@ -225,7 +225,7 @@ Notation: dec(n) is Python `str(n)` for an integer; repr(x) is Python `str(x)` f
 | CONTAINS | c is a substring of s | false | false | false | false |
 | NOT_CONTAINS | c is not a substring of s | false | false | false | false |
 | REGEX | valid(c) ∧ pm(c, s) | valid(c) ∧ pm(c, dec(n)) | valid(c) ∧ pm(c, repr(x)) | valid(c) ∧ pm(c, "True" or "False") | false |
-| IN | s ∈ Set(c) | dec(n) ∈ Set(c) | x ∈ Set(c) | b ∈ Set(c) | false |
+| IN | s ∈ Set(c) | dec(n) ∈ Set(c) | false | false | false |
 | IS_SET | true | true | true | true | false |
 | IS_NOT_SET | false | false | false | false | true |
 | MODULO | false | M(c) ≠ ⊥ ∧ n % d = m | M(c) ≠ ⊥ ∧ x % d = m | per P-13 | false |
@@ -234,7 +234,7 @@ Notation: dec(n) is Python `str(n)` for an integer; repr(x) is Python `str(x)` f
 Evidence and notes:
 
 - Every row is `[code]`, with these exceptions:
-  - IN for Float and Bool traits (§6.6) is `[unmeasured]`.
+  - IN uses a set of strings, with the Float and Bool cases measured in S1 (§6.6). [P-04](../reports/s1/P-04.json)
   - MODULO for Bool traits is `[unmeasured]` (P-13).
   - The effect of an invalid REGEX pattern is `[unmeasured]` (P-10). The pattern is compiled without a handler for `re.error` `[code]`, so the encoding treats ¬valid(c) as a raising condition (§7.10).
 - CONTAINS on a non-string trait raises `TypeError`, which the engine suppresses, giving false. NOT_CONTAINS checks that the trait is a string first `[code]`.
@@ -260,14 +260,9 @@ A missing trait (`None`) makes every operator false except IS_NOT_SET, which is 
 
 ### 6.6 IN parsing and membership
 
-- **Parsing** `[code]`:
-  - If c starts with `[`, it is parsed as JSON. A list becomes a frozenset of its elements, which keep their JSON types. On a JSON error, c falls back to comma splitting.
-  - Otherwise `c.split(",")`, with no whitespace stripping. As a result `""` gives {`""`}, and `"US, UK"` gives {`"US"`, `" UK"`}.
-- **Membership.**
-  - A Str trait is tested directly.
-  - An Int trait is converted with `str()` first, so only canonical decimal strings can match: `"007"`, `"+5"` and `" 5"` never match an integer `[code]`.
-  - Float and Bool traits are not converted `[code]`. Under Python equality they can still match numeric elements of a JSON list: 1.0 equals 1, and true equals 1 `[unmeasured]` (P-04).
-  - An unhashable element in a JSON list (a nested list, for example) is checked in P-04.
+- If c starts with `[`, the engine tries to parse it as JSON. It builds a frozenset of strings, keeping string members and applying Python `str()` to other members. `[[1]]` therefore contains the string `"[1]"`. A JSON parse error falls back to CSV splitting. [P-04](../reports/s1/P-04.json)
+- CSV uses `c.split(",")` and preserves whitespace. `""` gives {`""`} and `"US, UK"` gives {`"US"`, `" UK"`}. [P-04](../reports/s1/P-04.json)
+- The resulting set is tested against a Str operand directly and the canonical decimal string of an Int operand. Float and Bool operands remain typed and miss the string set. The `[1]` fixture matched integer `1` and missed float `1.0` and boolean `true`. [P-04](../reports/s1/P-04.json)
 
 ### 6.7 MODULO parsing
 
@@ -293,12 +288,12 @@ The project brief lists SEMVER as an operator. In the engine it is the `:semver`
 | tag_k | Enumeration {MISS, STR, INT, FLT, BOOL} | Kind of trait k |
 | s_k, n_k, x_k, b_k | String, integer, binary64 float, Boolean | The component selected by tag_k; the others are unconstrained |
 | id | String | Identifier (materialized only when read as a string) |
-| κ | String | Identity key; κ = env_key ++ "_" ++ id in composite mode |
+| κ | String | Composite identity key `env_key` ++ `"_"` ++ `id`. [P-11](../reports/s1/P-11.json) |
 | h_σ | Integer, 0 ≤ h_σ ≤ 9997 | Residue at hash site σ (§7.8) |
 
 Trait variables exist only for keys referenced by a condition, an invariant atom or a `within` expression.
 
-**SDK-path constraint,** added only if P-07 confirms conversion: tag_k = STR ⇒ s_k ∉ L_num, where L_num is the converted language with the matching rule P-07 establishes.
+On both paths, `tag_k = STR ⇒ s_k ∉ L_num`, where `L_num` is the union of the fully matched integer and decimal languages in §6.1. [P-07](../reports/s1/P-07.json)
 
 ### 7.2 Encoding a condition
 
@@ -369,11 +364,13 @@ A condition that can raise (an invalid pattern, or MODULO with d = 0 if P-13 con
 
 | Trait kind | Encoding |
 |---|---|
-| Str | ⋁ over string elements e of Set(c) of (s_k = e) |
-| Int | n_k ∈ {int(e) : e a string element of Set(c), and e equals the canonical decimal form of int(e)} |
-| Float | ⋁ over numeric elements e of (x_k =_IEEE e) `[unmeasured]` |
-| Bool | b_k ∈ {elements equal to true or false under Python equality, including 1 and 0} `[unmeasured]` |
+| Str | ⋁ over e in Set(c) of (s_k = e) |
+| Int | n_k ∈ {int(e) : e ∈ Set(c), e parses as an integer, and e equals the canonical decimal form of int(e)} |
+| Float | false |
+| Bool | false |
 | Missing | false (P-05) |
+
+`Set(c)` contains the strings produced by §6.6. [P-04](../reports/s1/P-04.json)
 
 ### 7.7 MODULO
 
@@ -393,6 +390,8 @@ The condition is py_mod(n_k, d) = m.
 **Everything else** is abstracted: float traits, values beyond 2⁵³, non-integral d or m. d = 0 follows P-13, as either a raising condition or false. Bool traits follow P-13.
 
 ### 7.8 PERCENTAGE_SPLIT and the bucket grid
+
+Identity-key hash sites use the composite key from §5.1. [P-11](../reports/s1/P-11.json)
 
 **The engine's computation** `[code]`:
 
@@ -435,7 +434,7 @@ A missing source value makes the condition false `[code]`.
 - If no variant matches, the variant is `control` and the value is the payload's default value `[code]`.
 - Weights summing to less than 100 leave the remainder to control; weights above 100 truncate later variants `[code]`.
 - Variant selection applies only when an identity key exists `[code]`.
-- The hash site is the winning payload's hashing key: the environment default's, or the winning override's `[code]`.
+- The hash site uses the winning payload's hashing key and the composite identity key. In the fixture, both paths used the same `mv_hashing_seed` and agreed with composite hashing enabled. [P-11](../reports/s1/P-11.json)
 
 ### 7.10 Rules, segments and error propagation
 
@@ -504,10 +503,9 @@ A segment with no rules never matches `[code]`.
 
 ### 7.14 Experiments
 
-- An experiment's rollout is a system segment named `experiment-<id>-rollout`, with `is_system_segment` set and `managed_by` the experiment `[code]`.
-- Its rules: an ALL rule with a PERCENTAGE_SPLIT condition on `$.identity.key` whose value is the rollout percentage, followed by the audience rules `[code]`.
-- A segment override carries the enabled state, value and variant weights. On first rollout, the environment default's variant weights are set to zero `[code]`.
-- These are encoded as ordinary segments and overrides; no special semantics are needed. The annotation only enables the EXP templates (§8.6).
+- An experiment's rollout is a system segment named `experiment-<id>-rollout`, with `is_system_segment` set and `managed_by=experiment`. It has an ALL rule with PERCENTAGE_SPLIT on `$.identity.key`. When an audience is configured, use the frozen subtree in the system segment. The tested rollout used a separate ALL wrapper for that subtree. [P-12](../reports/s1/P-12.json)
+- Its segment override carries the enabled state, value and variant weights. The fixture's environment-default weights were zero in the draft document. An edit to the source audience left the running rollout's copied rules and observed assignments intact. [P-12](../reports/s1/P-12.json)
+- Encode the materialized rollout as an ordinary segment and override for API and Python SDK local assignment. Use the copied subtree for the EXP templates (§8.6). The SDK returned local variant assignments and `in_experiment` metadata in the fixture. Relative override priority and exposure event delivery remain `[unmeasured]`. [P-12](../reports/s1/P-12.json)
 
 ### 7.15 Context-path properties
 
@@ -569,7 +567,7 @@ A segment with no rules never matches `[code]`.
 
 ### 8.6 Experiment templates
 
-E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the audience formula, and O_R the experiment's override in E's precedence chain.
+E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the formula of R's frozen audience copy, and O_R the experiment's override in E's precedence chain. Evaluate EXP-1 through EXP-5 for API and Python SDK local assignment, using each path's effective configuration. Relative override priority remains `[unmeasured]`. [P-12](../reports/s1/P-12.json)
 
 | Check | Violation formula, or method |
 |---|---|
@@ -577,8 +575,8 @@ E is the experiment flag, R its rollout segment with threshold N_R at site h_R, 
 | EXP-2 | No override for E matches ∧ var_E ≠ control (the default payload must give control; its weights are set to zero on rollout `[code]`) |
 | EXP-3 | The `split` measure (§8.3) over enrolled identities, against the experiment's configured weights |
 | EXP-4 | List the identity overrides on E |
-| EXP-5 | At save time, compare EXP-1 to EXP-3 before and after a segment write while the experiment runs |
-| EXP-6 | Lint: hash_key_mode = composite |
+| EXP-5 | At save time, compare EXP-1 to EXP-3 on the materialized rollout before and after a segment write while the experiment runs. [P-12](../reports/s1/P-12.json) |
+| EXP-6 | Emit the L10 finding if composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
 
 ### 8.7 Slicing
 
@@ -671,7 +669,7 @@ Lints need no invariants. Their findings are warnings, unless an invariant or th
 | L7 | Equal priorities among one feature's overrides | Syntactic | B9 |
 | L8 | Variant weights that do not sum to 100 | Arithmetic | B11 |
 | L9 | Dead segment (unsatisfiable) or shadowed override (can never win) | SMT: for an override o, ⟦seg(o)⟧ ∧ ¬(the guards of every higher-precedence candidate) is UNSAT | — |
-| L10 | Environment hashing on internal identity ids | Setting | B11 |
+| L10 | Composite identity hashing disabled. The API and Python SDK local evaluation picked different variants in the pinned fixture. | Check `use_identity_composite_key_for_hashing` before symbolic analysis. Emit a platform-divergence finding and stop symbolic analysis for the environment. | [P-11](../reports/s1/P-11.json) |
 | L11 | Invalid REGEX, or a REGEX with catastrophic-backtracking structure | Python compile; structural heuristics, method chosen after the start `[unmeasured]` | B10 |
 | L12 | MODULO with a zero, non-numeric or malformed value | Parse | P-13 |
 | L13 | PERCENTAGE_SPLIT value outside [0, 100], or unparsable | Parse | P-15 |
@@ -712,22 +710,22 @@ The remaining certificate fields are listed in MASTER_BLUEPRINT.md §6.5.
 
 ## 15. Probe list (P-01 to P-18)
 
-Run in S1 against the pinned image three ways: the API with transient identities, flagsmith-engine in-process with SDK-style mapping, and Python SDK local evaluation. "Expected" is what the source reading predicts.
+S1 ran against the pinned image using the API with transient identities, flagsmith-engine in-process with SDK-style mapping, and Python SDK local evaluation. Linked rows show approved measurements. The other rows retain the pre-event expectations.
 
-| Probe | Behaviour | Method | Expected | If different |
+| Probe | Behaviour | Method | Expected or measured | Spec sections |
 |---|---|---|---|---|
 | P-01 | String ordering (B1) | String trait `"10.2.1"` with GREATER_THAN `"9.0.0"`; then `"9.0.0:semver"` | false; then true `[code]` | Update §6.3 and §6.5 |
 | P-02 | Boolean casting (B2) | Boolean trait true, EQUAL `"FALSE"`; boolean trait false, EQUAL `"0"` | true; false `[code]` | Update §6.2 |
 | P-03 | REGEX anchoring (B3) | `.*@acme\.com` against `"x@acme.com.evil.io"`; `b` against `"abc"`; `abc$` against `"abc\n"` | true; false; true | Update §7.4 |
-| P-04 | IN parsing (B4) | `"US, UK"` with `"UK"`; `["UK"]` with `"UK"`; `[1]` with float 1.0, boolean true and integer 1; a JSON list containing a nested list | false; true; true / true / false (per Python equality); unknown | Update §6.6 and §7.6 |
+| [P-04](../reports/s1/P-04.json) | IN parsing (B4) | Test `"UK"` against `"US, UK"` and `["UK"]`. Test float 1.0, boolean true and integer 1 against `[1]`. Test a nested list. | CSV missed and the JSON string list matched. `[1]` matched only the integer. The nested list matched its string form. | §6.3, §6.6 and §7.6 |
 | P-05 | Missing trait (B5) | Missing trait with every operator, including IN | false everywhere except IS_NOT_SET | Update §6.4 |
 | P-06 | Cast failure (B6) | Integer trait, NOT_EQUAL `"abc"`; integer trait, GREATER_THAN `"7.5"` | false; false `[code]` | Update §6.2 |
-| P-07 | Number-like strings (B7) | JSON string `"10"` with GREATER_THAN `"9"` on all three paths; also `"10\n"`, `" 10"`, `"+10"`, `"1_000"`, `"007"` | SDK path converts (true); API path unknown | Path parameter §5.3; constraint §7.1 |
+| [P-07](../reports/s1/P-07.json) | Number-like strings (B7) | Test GREATER_THAN `"9"` with `"10"`, `"10\n"`, `" 10"`, `"+10"`, `"1_000"` and `"007"` on all three paths. | `"10"` compared true on all paths. The full-match conversion left the newline, space, plus and underscore inputs as strings. `"007"` became integer `7`. | §5.3, §6.1 and §7.1 |
 | P-08 | Empty structures (B8) | Segment with no rules; rule with no conditions or sub-rules; empty NONE rule; ANY rule with conditions and no sub-rules | never matches; matches; matches; decided by its conditions | Update §7.10 |
 | P-09 | Priority ties (B9) | Two matching overrides with equal priority, on each path | First in context order wins; order source per path unknown | Update §7.11 |
 | P-10 | Invalid REGEX (B10) | Save a segment with REGEX `[` through the API; evaluate an identity | Unknown: rejected at save, an error reason, or an API error | Update §7.10 and lint L11 |
-| P-11 | Hash keys (B11) | Composite key off: bucket for one identifier on both paths; document's feature hashing key against `mv_hashing_seed` | With composite on: identical buckets | Update §7.8, §7.9 and lint L10 |
-| P-12 | Experiment shape (B12) | Create and start an experiment; inspect the document; try a segment edit while it runs | System segment and override as described; edit behaviour unknown | Update §7.14 and §8.6 |
+| [P-11](../reports/s1/P-11.json) | Hash keys (B11) | Compare buckets with composite hashing enabled and disabled. Compare the document key to `mv_hashing_seed`. | Buckets agreed with composite enabled. With it disabled, stored and fresh transient API identities diverged from SDK local variants. Both paths used `mv_hashing_seed`. | §5.1, §7.8, §7.9 and L10 |
+| [P-12](../reports/s1/P-12.json) | Experiment shape (B12) | Create and start an experiment, compare assignments, and edit the source audience while it runs. | Both paths assigned variants. The rollout used the frozen audience copy after the source edit. Priority against competing overrides and exposure delivery are `[unmeasured]`. | §7.14 and §8.6 |
 | P-13 | MODULO edges | Boolean trait; float trait; negative divisor; divisor 0 | Booleans may pass the numeric check; d = 0 may raise | Update §6.7 and §7.7 |
 | P-14 | `:semver` edges | Invalid constant `"bad:semver"`; prerelease ordering; build metadata | Unknown | Update §6.5 |
 | P-15 | PERCENTAGE_SPLIT boundaries | Values `"0"` and `"100"`; a value exactly equal to some P(n); a trait property as the source | Inclusive ≤ `[code]` | Update §7.8 |

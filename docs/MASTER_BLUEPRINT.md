@@ -68,15 +68,15 @@ These behaviours motivate the tool. Each is re-verified on the pinned image duri
 | B1 | Ordering operators on string traits compare lexicographically, so `"10.2.1" > "9.0.0"` is false unless the condition value carries the `:semver` suffix. | `[code]` | P-01 |
 | B2 | For boolean traits, the condition value is cast as "not in {`False`, `false`}"; `"FALSE"`, `"0"` and `""` all cast to true. | `[code]` | P-02 |
 | B3 | REGEX applies Python `re.match` to `str(value)`: anchored at the start only, not a full match. `.*@acme\.com` matches `x@acme.com.evil.io`. | `[code]` | P-03 |
-| B4 | IN splits the condition value on commas without trimming whitespace (`"US, UK"` never matches `UK`); a value starting with `[` is tried as JSON first. | `[code]` | P-04 |
+| B4 | IN preserves whitespace when splitting CSV and tries JSON first for a value starting with `[`. JSON list members are stringified. `[1]` matches integer `1` and misses float `1.0` and boolean `true`. | Measured | [P-04](../reports/s1/P-04.json) |
 | B5 | A missing trait makes every operator except IS_SET and IS_NOT_SET false — including NOT_EQUAL and NOT_CONTAINS. IN handles missing values on a separate code path; its result is confirmed in P-05. | `[code]` | P-05 |
 | B6 | A condition value that fails to cast to the trait's type makes the condition false, including NOT_EQUAL. | `[code]` | P-06 |
-| B7 | Number-like string traits: the engine's context mapper converts `"10"` to an integer and `"1.50"` to a float; the API stores traits by JSON type. Whether the API evaluation path applies the same conversion is unverified. If it does not, local (SDK) and remote (API) evaluation can disagree. | `[code]`, two reads that conflict | P-07 |
+| B7 | The API preserves incoming numeric strings in the raw trait context. The engine normalizes them when resolving condition operands on both evaluation paths. `"10"` becomes integer `10`, `"1.50"` becomes float `1.5`, and `"10\n"` remains a string. | Measured | [P-07](../reports/s1/P-07.json) |
 | B8 | A segment with no rules never matches; a rule with neither conditions nor sub-rules matches everything, including a NONE-type rule. | `[code]` | P-08 |
 | B9 | The lowest priority number wins across all matching segment overrides; ties keep the first segment in context order. | `[code]` | P-09 |
 | B10 | REGEX compiles the pattern without catching `re.error`; what an invalid pattern does to API evaluation is unknown. | `[code]` + `[unmeasured]` | P-10 |
-| B11 | Multivariate hashing uses the feature's hashing key and the identity key; the identity key is `"{env_key}_{identifier}"` when `use_identity_composite_key_for_hashing` is true (the model default), otherwise the internal identity id. | `[code]` | P-11 |
-| B12 | An experiment is stored as a system segment `experiment-<id>-rollout` — an ALL rule with PERCENTAGE_SPLIT on `$.identity.key` plus audience rules — and a segment override carrying the variant weights. On first rollout, the environment default's variant weights are set to zero. | `[code]` | P-12 |
+| B11 | Multivariate evaluation hashes the feature's `mv_hashing_seed` and the identity key. With composite hashing enabled, both paths used `"{env_key}_{identifier}"`. With it disabled, the API used the stored identity ID or the bare identifier for a new transient identity. SDK local evaluation still used the composite key and selected different variants for the tested identities. | Measured | [P-11](../reports/s1/P-11.json) |
+| B12 | An experiment has a system segment `experiment-<id>-rollout` with an ALL rule for PERCENTAGE_SPLIT on `$.identity.key`. The tested rollout kept a frozen audience copy in a separate ALL wrapper. Its segment override carried the variant weights, and the default weights were already zero in the draft document. | Measured | [P-12](../reports/s1/P-12.json) |
 
 **Correction to the project brief.** The brief lists SEMVER among the 14 operators. In the engine source, semver is a `:semver` suffix on the condition value that changes how comparison operators parse the trait, and the 14th operator is PERCENTAGE_SPLIT `[code]`. Both are covered in COMPILER_PIPELINE.md §6.
 
@@ -88,8 +88,9 @@ These behaviours motivate the tool. Each is re-verified on the pinned image duri
 
 - Self-hosted open-source Flagsmith at the pinned image, with flagsmith-flag-engine 11.x.
 - Identity-level evaluation semantics on two paths: the remote API path and the Python SDK local-evaluation path. The API's remote evaluation calls flagsmith-engine; no separate Django-level matcher exists on that path `[code]`.
+- Symbolic evaluation uses composite identity keys. A disabled `use_identity_composite_key_for_hashing` setting is an environment-level platform-divergence finding (L10 in COMPILER_PIPELINE.md §12). WITNESS stops symbolic analysis for that environment. [P-11](../reports/s1/P-11.json)
 - Invariants over flag enabled state, value and variant, traits, identifiers and Flagsmith segments (§5).
-- Experiment pre-checks over the experiment representation in B12 (§7).
+- Experiment pre-checks for API and Python SDK local assignment, using the rollout segment's frozen audience copy (§7). [P-12](../reports/s1/P-12.json)
 - Lints that need no invariants (COMPILER_PIPELINE.md §12).
 
 **Out of scope (v1)**
@@ -242,7 +243,7 @@ list        := "[" literal { "," literal } "]"
 
 ### 5.5 Meaning of each kind
 
-The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean, subject to the normalization of the chosen path (COMPILER_PIPELINE.md §6.1). Identity overrides are checked separately by enumeration, because they form a finite list.
+The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean. The scalar normalization in COMPILER_PIPELINE.md §6.1 applies to both evaluation paths before the DSL compares these typed values. Identity overrides are checked separately by enumeration, because they form a finite list. [P-07](../reports/s1/P-07.json)
 
 | Kind | Holds when | Violation query |
 |---|---|---|
@@ -400,21 +401,21 @@ Certificates use canonical ordering and fixed seeds, so the same inputs give byt
 
 **Basis.**
 
-- Experiments are stored as a system segment plus a segment override, and the default variant weights are set to zero (B12) `[code]`.
+- Experiments are stored as a system segment plus a segment override, and the default variant weights are zeroed when the rollout is created. For a configured audience, use the system segment's frozen copy of the audience rules (B12). In the running fixture, an edit to the source audience was accepted and the rollout continued to use its original copy. A direct edit to the system segment returned HTTP 404. [P-12](../reports/s1/P-12.json)
 - A flag can be in only one active experiment, and its configuration is locked while it runs `[docs]`.
-- Experiments use remote evaluation only `[docs]`.
-- Exposure events (`$flag_exposure`) are emitted by the SDKs, not the server `[code]`.
+- Pre-checks cover assignment through both the API and Python SDK local evaluation. The tested SDK returned the assigned variant and `in_experiment` metadata. [P-12](../reports/s1/P-12.json)
+- Exposure event delivery is `[unmeasured]`. [P-12](../reports/s1/P-12.json)
 
 | Check | Statement | Method |
 |---|---|---|
-| EXP-1 | Who gets enrolled depends only on the rollout bucket and the declared audience: no higher-precedence override for the flag matches a trait-defined part of the audience. | `never` query over the precedence chain |
+| EXP-1 | Within the rollout bucket and the frozen audience, no higher-precedence override pre-empts the experiment. | `never` query over the precedence chain on each path. [P-12](../reports/s1/P-12.json) |
 | EXP-2 | Identities outside the rollout receive control. | `always` query: not enrolled implies `variant == control` |
 | EXP-3 | The variant split inside the rollout matches the experiment's configured weights. | `split` query over the joint rollout and variant buckets |
 | EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumeration |
-| EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Gate rule on segment writes |
-| EXP-6 | The environment hashes on the composite identity key, so services that use local evaluation bucket users the same way as the API. | Lint |
+| EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Gate rule on segment writes using the materialized rollout rules before and after the edit. [P-12](../reports/s1/P-12.json) |
+| EXP-6 | The environment uses the composite identity key for hashing. | L10 finding when composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
 
-Unverified, and checked in S4 `[unmeasured]`: the priority given to the experiment's system override relative to other overrides, and whether segment edits are allowed while an experiment is running.
+The experiment's system override priority relative to competing overrides remains `[unmeasured]` and is a question for S4. [P-12](../reports/s1/P-12.json)
 
 ---
 
@@ -524,7 +525,7 @@ The human lead checks in at 08:00, 13:00, 18:00 and 23:00 each day.
 | Id | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | R1 | The save-time gate is not feasible | Medium `[unmeasured]` | High | S2 time box; reverse-proxy fallback; watch mode plus CI |
-| R2 | Local and remote evaluation diverge (P-07) | Unknown | Medium | Path parameter in the compiler; DIVERGENT verdict class |
+| R2 | Local and remote evaluation can assign different variants when composite hashing is disabled. [P-11](../reports/s1/P-11.json) | Observed | Medium | Report L10 and restrict symbolic analysis to composite hashing. |
 | R3 | Z3 string and regex queries are too slow | Medium | Medium | Slicing, per-query timeouts, abstraction with refinement |
 | R4 | An encoding defect produces a false PROVED | Medium | High | G1, G3, G4 |
 | R5 | The dashboard does not show the 409 body | Medium | Low | Notification channel; demo shows it |
@@ -590,10 +591,9 @@ Nothing below exists yet; it is created after the start.
 ## 14. Open questions
 
 1. For the Flagsmith team: does a derived image that adds middleware through a settings override count as a Track 03 plugin? Is there a video length limit? (The rules only say "short" `[docs]`.)
-2. The outcome of P-07 (local versus remote handling of number-like strings).
-3. The priority of an experiment's system override relative to other overrides, and whether segments can be edited while an experiment runs (S4).
-4. Whether the dashboard shows the 409 body (S2).
-5. Whether audit-log webhooks are available on each Cloud plan.
+2. The experiment questions listed in §7. [P-12](../reports/s1/P-12.json)
+3. Whether the dashboard shows the 409 body (S2).
+4. Whether audit-log webhooks are available on each Cloud plan.
 
 ---
 

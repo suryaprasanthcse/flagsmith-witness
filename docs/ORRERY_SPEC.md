@@ -57,7 +57,7 @@ When sources disagree, they rank as follows:
 | Disagreement | Classification | Action |
 |---|---|---|
 | Compiler ≠ engine (same path, same input) | Compiler defect | Blocking. Minimize (§8), add to the regression corpus, fix before merging. |
-| Engine with SDK mapping ≠ API, on the same document and input | Platform divergence (local versus remote) | Not a compiler defect. Record with a minimized case. The compiler supports both paths through its path parameter (COMPILER_PIPELINE.md §5.3). Consider an upstream issue. |
+| Engine with SDK mapping ≠ API, on the same document and input | Platform divergence (local versus remote) | Record a minimized case. For composite-hashing environments, use the compiler's path parameter (COMPILER_PIPELINE.md §5.3). With composite hashing disabled, report L10 and skip symbolic analysis. [P-11](../reports/s1/P-11.json) |
 | Reference specification ≠ engine | Reference-spec defect, or a version mismatch | Fix the reference specification, or correct the pin |
 | The same oracle gives different answers on repeated runs | Environment defect (caching or state) | Investigate; G2 runs with caches disabled (§11) |
 
@@ -108,7 +108,7 @@ Each case is an environment document plus K identities (default K = 20). Default
 | Conditions per rule | 0–5 |
 | Segment overrides per feature | 0–6, with tied and missing priorities included |
 | Identity overrides | 0–5 |
-| Experiment system segments | 0–1, shaped like the experiment representation (MASTER_BLUEPRINT.md B12) |
+| Experiment system segments | 0–1, with a frozen audience subtree in the rollout segment. Exercise API and Python SDK local assignment (MASTER_BLUEPRINT.md B12). [P-12](../reports/s1/P-12.json) |
 | Flag dependencies | Only once S1 has confirmed their semantics |
 | Traits per identity | 0–6 keys: referenced keys plus unreferenced noise keys |
 
@@ -123,7 +123,7 @@ Two generation modes are mixed: 70% realistic templates (plans, countries, app v
 | Semver-like strings | `"1.2.3"`, `"10.2.1"`, `"1.2.3-rc.1"`, `"1.2.3+build.5"`, `"1.2"`, `"v1.2.3"`, `"01.2.3"` | Lexicographic order; the `:semver` suffix (P-01, P-14) |
 | Emails and domains | `"x@acme.com"`, `"x@acme.com.evil.io"`, `"X@ACME.COM"`, `"x@sub.acme.com"` | Prefix-anchored REGEX (P-03) |
 | CSV-like condition values | `"US,UK"`, `"US, UK"`, `" US"`, `"US,"`, `","`, `"a,,b"` | IN splitting without trimming (P-04) |
-| JSON-like condition values | `["a","b"]`, `[1,2]`, `[true]`, `[`, `[]` | IN's JSON path and numeric-list membership (P-04) |
+| JSON-like condition values | `["a","b"]`, `[1,2]`, `[true]`, `[[1]]`, `[`, `[]` | IN member stringification, integer operand conversion, and CSV fallback. [P-04](../reports/s1/P-04.json) |
 | Regex patterns | Anchored and unanchored; `$` before a trailing newline; classes; quantifiers; lookahead; backreferences; invalid (`[`); catastrophic (`(a+)+$`) | REGEX translation, abstraction paths, invalid patterns (P-10); catastrophic patterns only under the timeout in §5.4 |
 | MODULO values | `"2\|0"`, `"2.5\|0.5"`, `"-3\|1"`, `"0\|0"`, `"a\|b"`, `"2"` | MODULO parsing and arithmetic (P-13) |
 | PERCENTAGE_SPLIT values | `"0"`, `"100"`, `"33.333"`, `"50"`, `"-1"`, `"abc"`, and boundary values derived from the bucket grid (COMPILER_PIPELINE.md §7.8) | Thresholds and boundaries (P-15) |
@@ -210,26 +210,23 @@ The input comes from compiler extraction (COMPILER_PIPELINE.md §10.1):
 - A typed trait assignment: for each referenced key, its kind (missing, string, integer, float or boolean) and its value.
 - Hash-site requirements: for each site σ (a segment key or a value-source hashing seed, plus the hashed source), an allowed set R_σ of residues in {0, …, 9997}, given as a union of integer intervals.
 - String constraints on the identifier or the identity key, when conditions reference `$.identity.identifier` or `$.identity.key`.
-- The evaluation path (API or SDK) and the environment's hash-key mode.
+- The evaluation path (API or SDK) and the environment key used to form the composite identity key. Environments with composite hashing disabled produce L10 before synthesis. [P-11](../reports/s1/P-11.json)
 
 ### 6.2 Step 1 — render traits
 
 | Kind | API path | SDK path |
 |---|---|---|
 | Missing | Key omitted | Key omitted |
-| Integer | JSON number | JSON number (a number-like string would normalize to the same value `[code]`) |
+| Integer | JSON number | JSON number |
 | Float | JSON number in a representation that round-trips exactly | Same |
 | Boolean | JSON `true` / `false` | Same |
-| String | JSON string | JSON string. If the SDK path normalizes number-like strings (P-07), the compiler has already excluded them for this kind. |
+| String | JSON string outside the converted numeric language | Same |
 
-Self-check: the rendered JSON is mapped back through the path's normalization and must equal the typed assignment.
+Map the rendered JSON back through operand normalization and check that it equals the typed assignment. Both paths convert the same full-match numeric strings, which the compiler excludes from the Str kind (COMPILER_PIPELINE.md §6.1). [P-07](../reports/s1/P-07.json)
 
 ### 6.3 Step 2 — identifier search
 
-- **Identity key per hash-key mode.**
-  - Composite: `"{env_key}_{identifier}"`; this is the model default `[code]`.
-  - Non-composite: the internal identity id for persisted identities, or the identifier itself for unsaved identities `[code]`.
-  - Witnesses are always evaluated as transient (unsaved) identities, so the identifier determines the key in both modes.
+- **Identity key.** Compute `"{env_key}_{identifier}"` for both paths. When composite hashing is disabled, the API can use the database ID of a stored identity even for `transient: true`, or the bare identifier for a new identity. The local paths still use the composite key. Treat this mode as the L10 finding. [P-11](../reports/s1/P-11.json)
 - **Candidate identifiers.**
   - By default, `w-<counter in base 36>`, with an optional user prefix.
   - When string constraints apply, variations of the solver's identifier that keep those constraints, with further solver models obtained through blocking clauses when needed.
@@ -354,7 +351,7 @@ Each base project has an invariant set written in the DSL (MASTER_BLUEPRINT.md �
 | F08 | Variant weight drift (sum ≠ 100, wrong order) | 12 | B11 |
 | F09 | PERCENTAGE_SPLIT boundary error, or overlapping rollouts | 12 | P-15 |
 | F10 | Empty rule, or empty NONE rule, matching everything | 8 | B8 |
-| F11 | Type confusion on number-like strings | 12 | B7 (path-dependent) |
+| F11 | Type confusion from shared normalization of number-like strings | 12 | B7 · [P-07](../reports/s1/P-07.json) |
 | F12 | Identity override that contradicts an invariant | 8 | — |
 | F13 | Experiment enrolment carved out by a higher-priority override | 12 | B12, EXP-1 |
 | F14 | Unsatisfiable segment that makes an override dead | 8 | Lint L9 |

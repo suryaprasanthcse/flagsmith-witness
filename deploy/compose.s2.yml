@@ -1,0 +1,18 @@
+x-s2-image: &s2-image witness-s2-flagsmith:2.295.2
+
+services:
+  migrate-db:
+    image: *s2-image
+  flagsmith:
+    image: *s2-image
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.s2
+    environment:
+      WITNESS_S2_GATE: ${WITNESS_S2_GATE:-enabled}
+      CACHE_ENVIRONMENT_SEGMENTS_SECONDS: '0'
+      CACHE_PROJECT_SEGMENTS_SECONDS: '0'
+      FLAGSMITH_ON_FLAGSMITH_API_KEY: ${S2_DASHBOARD_CLIENT_KEY:-}
+      FLAGSMITH_ON_FLAGSMITH_API_URL: ${S2_DASHBOARD_SDK_URL:-}
+  flagsmith-task-processor:
+    image: *s2-image

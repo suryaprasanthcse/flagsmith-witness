@@ -1,8 +1,8 @@
 {
   "run": {
-    "started_utc": "2026-11-26T13:57:16.605672+00:00",
-    "seconds": 22.6,
-    "code_commit": "205a31c62241f809e4230eed571a946e413b68a5",
+    "started_utc": "2026-11-26T14:55:39.503116+00:00",
+    "seconds": 14.0,
+    "code_commit": "0b23766f49d833b8fcb836177916ad2b5a385151",
     "orrery_has_uncommitted_changes": false,
     "python": "3.12.14",
     "packages": {
@@ -17,7 +17,10 @@
   "evaluations": 67,
   "agree": 65,
   "disagree": 0,
-  "unsupported": 2,
+  "refused": 2,
+  "refused_by_reason": {
+    "composite-hashing-disabled": 2
+  },
   "recordings_that_differ_on_replay": 3,
   "rows": [
     {
@@ -187,7 +190,7 @@
       "status": "unsupported",
       "recorded_matches_replay": true,
       "reference": {
-        "unsupported": "CompositeKeyDisabled"
+        "unsupported": "composite-hashing-disabled"
       },
       "engine": {
         "flags": {
@@ -210,7 +213,7 @@
       "recorded_matches_replay": false,
       "stand_in_key": "stand-in-0",
       "reference": {
-        "unsupported": "CompositeKeyDisabled"
+        "unsupported": "composite-hashing-disabled"
       },
       "engine": {
         "flags": {

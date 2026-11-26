@@ -1,91 +1,95 @@
 {
-  "generator": "wp04-interim-1",
+  "generator": "wp04-interim-2",
   "seed": 20261126,
   "cases": 20000,
   "mutants": {
     "tie goes to the last candidate": {
       "s1_disagreements": 2,
-      "random_disagreements": 838
+      "random_disagreements": 927
     },
     "missing priority ranks first": {
       "s1_disagreements": 0,
-      "random_disagreements": 913
+      "random_disagreements": 926
     },
     "split threshold is exclusive": {
       "s1_disagreements": 1,
-      "random_disagreements": 360
+      "random_disagreements": 389
     },
     "variant interval closed at the top": {
       "s1_disagreements": 0,
-      "random_disagreements": 2107
+      "random_disagreements": 2046
     },
     "variants walked in list order": {
       "s1_disagreements": 0,
-      "random_disagreements": 4635
+      "random_disagreements": 4746
     },
     "no second hash on the top residue": {
       "s1_disagreements": 0,
-      "random_disagreements": 21
+      "random_disagreements": 27
     },
     "sub-rules skipped after failed conditions": {
       "s1_disagreements": 0,
-      "random_disagreements": 62
+      "random_disagreements": 54
     },
     "context path beats a same-named trait": {
       "s1_disagreements": 0,
-      "random_disagreements": 1201
+      "random_disagreements": 1214
     },
     "context values are not normalized": {
       "s1_disagreements": 0,
-      "random_disagreements": 588
+      "random_disagreements": 570
     },
     "':semver' CONTAINS is always false": {
       "s1_disagreements": 0,
-      "random_disagreements": 34
+      "random_disagreements": 36
     },
     "':semver' applies to every kind": {
       "s1_disagreements": 1,
-      "random_disagreements": 2
+      "random_disagreements": 5
     },
     "only 'false' is false": {
       "s1_disagreements": 2,
-      "random_disagreements": 25
+      "random_disagreements": 31
     },
     "numeric match is a prefix match": {
       "s1_disagreements": 2,
-      "random_disagreements": 164
+      "random_disagreements": 168
     },
     "IN stringifies floats too": {
       "s1_disagreements": 0,
-      "random_disagreements": 189
+      "random_disagreements": 160
     },
     "IN trims CSV entries": {
       "s1_disagreements": 2,
-      "random_disagreements": 87
+      "random_disagreements": 109
     },
     "MODULO excludes booleans": {
       "s1_disagreements": 1,
-      "random_disagreements": 33
+      "random_disagreements": 19
     },
     "MODULO by zero is false": {
       "s1_disagreements": 1,
-      "random_disagreements": 55
+      "random_disagreements": 51
+    },
+    "refuses MODULO beyond 2**53": {
+      "s1_disagreements": 0,
+      "random_disagreements": 434
     },
     "REGEX searches anywhere": {
       "s1_disagreements": 2,
-      "random_disagreements": 78
+      "random_disagreements": 82
     },
     "unmatched targeted flag is STATIC": {
       "s1_disagreements": 50,
-      "random_disagreements": 10693
+      "random_disagreements": 10526
     },
     "identity override loses to priorities": {
       "s1_disagreements": 1,
-      "random_disagreements": 343
+      "random_disagreements": 348
     },
     "flag reads see the environment default": {
       "s1_disagreements": 1,
-      "random_disagreements": 70
+      "random_disagreements": 71
     }
   }
 }

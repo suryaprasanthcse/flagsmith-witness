@@ -277,6 +277,7 @@ The `split` measure assumes MD5-derived buckets are uniformly distributed over i
 - Position: after `AuthenticationMiddleware` (the gate needs `request.user`), and before `telemetry.middleware.ClientUsageLoggerMiddleware` (commented "must come last") and before the Axes middleware that is appended when `ENABLE_AXES` is on (default on; commented "must be the last item") `[code]`.
 - The open-source image runs as the `nobody` user `[code]`, so the gate's files must be world-readable.
 - This is a settings-module override, not a supported plugin API; no plugin hook exists `[code]`. Settings paths may change between releases, so the image is pinned and the override is re-checked on every upgrade.
+- **D1 requires `TASK_RUN_METHOD=TASK_PROCESSOR`.** The gate's settings guard refuses startup in other task modes. [Gate requirements](../admission/README.md) · [S2 rollback evidence](../reports/s2/S2_REPORT.md)
 
 #### 6.1.2 Request classification
 
@@ -326,7 +327,7 @@ The `split` measure assumes MD5-derived buckets are uniformly distributed over i
 | `certificate` | Certificate id |
 | `mode` | The environment's mode at decision time |
 
-Whether the dashboard displays this body is `[unmeasured]` and checked in S2. If it does not, the sidecar also publishes the verdict to a notification channel, and the demo shows that channel.
+The stock dashboard showed a generic error toast in S2. D1 uses the sidecar's notification channel to show the structured denial details after rollback. The demo shows the notification beside the dashboard. [S2 screenshot](../reports/s2/dashboard-409.png) · [S2 response body](../reports/s2/dashboard.json)
 
 #### 6.1.6 Mode control through a Flagsmith flag
 
@@ -562,7 +563,7 @@ Nothing below exists yet; it is created after the start.
 
 | Time | Screen | Action | Narration (summary) | Flagsmith element shown |
 |---|---|---|---|---|
-| 0:00–0:15 | Dashboard | Edit the `staff` segment's REGEX to add a contractor domain, without an end anchor; Save → 409 | A teammate's save is blocked; the message names an identity who would get the admin panel | Segment editor; save response |
+| 0:00–0:15 | Dashboard and notification channel | Edit the `staff` segment's REGEX to add a contractor domain without an end anchor and save. The gate returns HTTP 409. | The notification names a witness who would get the admin panel. | Segment editor, generic toast and structured notification |
 | 0:15–0:35 | Slides | B1, B3 and B4, one line each | Flag changes take effect immediately, and a few evaluation rules are easy to misjudge | — |
 | 0:35–1:00 | Diagram | Section 4.3 | How the gate, compiler, prover and confirmation fit together | Self-hosted stack |
 | 1:00–1:25 | Terminal, then dashboard | Send the witness to the live API as a transient identity → `admin_panel` is on. Add the end anchor → Save → accepted; certificate shows PROVED | The counterexample is real behaviour; the fix is proved for every identity | Identities API; save |

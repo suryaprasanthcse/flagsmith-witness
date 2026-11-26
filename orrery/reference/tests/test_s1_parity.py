@@ -10,7 +10,9 @@ def test_s1_cases():
     statuses = Counter(row["status"] for row in rows)
     assert statuses == {"agree": 65, "unsupported": 2}
     # Only the composite-key-off fixture (lint L10) is refused.
-    assert all("composite_off" in row["id"] for row in rows if row["status"] == "unsupported")
+    refused = [row for row in rows if row["status"] == "unsupported"]
+    assert all("composite_off" in row["id"] for row in refused)
+    assert {row["reference"]["unsupported"] for row in refused} == {"composite-hashing-disabled"}
     # A replay may differ from its recording only because the captures redact the environment key.
     changed = [row for row in rows if not row["recorded_matches_replay"]]
     assert all(row["stand_in_key"] for row in changed)

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from orrery import reference
-from orrery.reference import CompositeKeyDisabled, Unsupported, evaluate
+from orrery.reference import CompositeKeyDisabled, Reason, Unsupported, evaluate
 from orrery.reference.hashing import percentage
 
 from .builders import (
@@ -226,22 +226,33 @@ def test_circular_dependency_is_unsupported():
         [state(1, "f", 100)],
         [segment(1, [rule(condition("EQUAL", "true", "$.flags.f.enabled"))], [state(1, "f", 200, priority=0)])],
     )
-    with pytest.raises(Unsupported):
+    with pytest.raises(Unsupported) as refusal:
         evaluate(doc, "id")
+    assert refusal.value.reason == Reason.CIRCULAR_FLAG_DEPENDENCY
 
 
-@pytest.mark.parametrize("prop", ["$.identity['key']", "$.features.f.enabled", "$.flags.f.metadata.id"])
-def test_unmodelled_paths_are_refused(prop):
+@pytest.mark.parametrize(
+    ("prop", "reason"),
+    [
+        ("$.identity['key']", Reason.UNSUPPORTED_JSONPATH),
+        ("$.features.f.enabled", Reason.UNMODELLED_CONTEXT_ROOT),
+        ("$.segments", Reason.UNMODELLED_CONTEXT_ROOT),
+        ("$.flags.f.metadata.id", Reason.FLAG_METADATA),
+    ],
+)
+def test_unmodelled_paths_are_refused(prop, reason):
     doc = one_condition_document("EQUAL", "x", prop)
-    with pytest.raises(Unsupported):
+    with pytest.raises(Unsupported) as refusal:
         evaluate(doc, "id")
+    assert refusal.value.reason == reason
 
 
 def test_composite_hashing_disabled_is_refused():
     doc = document([state(1, "f", 100)])
     doc["use_identity_composite_key_for_hashing"] = False
-    with pytest.raises(CompositeKeyDisabled):
+    with pytest.raises(CompositeKeyDisabled) as refusal:
         evaluate(doc, "id")
+    assert refusal.value.reason == Reason.COMPOSITE_HASHING_DISABLED
 
 
 def test_reference_imports_neither_the_engine_nor_the_compiler():

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import jsonpath_rfc9535
 
 from . import operators
-from .errors import Unsupported
+from .errors import Reason, Unsupported
 from .hashing import percentage
 from .model import load_environment
 from .values import is_scalar, kind_of, normalize
@@ -162,12 +162,12 @@ class _Evaluation:
                 jsonpath_rfc9535.compile(path)
             except jsonpath_rfc9535.JSONPathSyntaxError:
                 return None  # Not JSONPath, so only a trait name, which was already looked up.
-            raise Unsupported(f"JSONPath syntax beyond dotted names: {path!r}")
+            raise Unsupported(Reason.UNSUPPORTED_JSONPATH, f"syntax beyond dotted names: {path!r}")
         root, *names = path[2:].split(".")
         if root == "flags":
             return self.flag_field(names)
         if root in ("features", "segments"):
-            raise Unsupported(f"context root $.{root} is not modelled")
+            raise Unsupported(Reason.UNMODELLED_CONTEXT_ROOT, f"$.{root}")
         node = {
             "environment": {"key": self.environment.key, "name": self.environment.name},
             "identity": {"identifier": self.identifier, "key": self.identity_key, "traits": self.traits},
@@ -183,7 +183,7 @@ class _Evaluation:
         if flag is None or len(names) == 1:
             return None
         if names[1] == "metadata":
-            raise Unsupported("flag metadata is not modelled")
+            raise Unsupported(Reason.FLAG_METADATA, ".".join(["$.flags", *names]))
         if len(names) > 2 or names[1] not in _FLAG_FIELDS:
             return None
         value = getattr(flag, names[1])
@@ -195,7 +195,7 @@ class _Evaluation:
             return self.resolved[feature]
         if feature in self.resolving:
             # The engine reports CIRCULAR_DEPENDENCY. Not modelled (section 7.13).
-            raise Unsupported(f"circular flag dependency through {feature!r}")
+            raise Unsupported(Reason.CIRCULAR_FLAG_DEPENDENCY, f"through {feature!r}")
         default = self.environment.features.get(feature)
         if default is None:
             return None

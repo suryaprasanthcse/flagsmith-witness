@@ -52,7 +52,7 @@ def reference_outcome(document, identifier, traits, *, reverse_segments=False, o
     try:
         result = evaluate(document, identifier, traits, observer=observer)
     except Unsupported as error:
-        return {"unsupported": type(error).__name__}
+        return {"unsupported": str(error.reason)}
     except Exception as error:  # Compared with the engine's exception type.
         return {"error": type(error).__name__}
     return {

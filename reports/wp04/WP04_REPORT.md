@@ -10,9 +10,9 @@ Run on 2026-11-26 IST with Python `3.12.14`, `flagsmith-flag-engine` `11.1.2` an
 | --- | --- |
 | `orrery/reference/` | The evaluator: `values.py`, `hashing.py`, `operators.py`, `model.py`, `evaluator.py`. It imports neither the engine, the SDK nor the compiler (a test checks this). It does use `semver` and `jsonpath-rfc9535`, which the engine also uses. |
 | `orrery/reference/tests/parity.py` | O-R against O-E, the S1 case loader and a shrinker for disagreements |
-| `orrery/reference/tests/generator.py` | Seeded random cases, `wp04-interim-2`. Not the WP05 grammar generator. |
-| `orrery/reference/tests/mutation_check.py` | Plants 22 misreadings in the reference and checks that parity reports each one |
-| `orrery/reference/tests/test_*.py` | 172 pytest tests, all passing |
+| `orrery/reference/tests/generator.py` | Seeded random cases, `wp04-interim-3`. Not the WP05 grammar generator. |
+| `orrery/reference/tests/mutation_check.py` | Plants 23 misreadings in the reference and checks that parity reports each one |
+| `orrery/reference/tests/test_*.py` | 179 pytest tests, all passing |
 
 The entry point is `orrery.reference.evaluate(document, identifier, traits)`.
 
@@ -27,7 +27,7 @@ The entry point is `orrery.reference.evaluate(document, identifier, traits)`.
 | `unsupported-jsonpath` | JSONPath beyond dotted names |
 | `unmodelled-context-root` | `$.features` or `$.segments` |
 | `flag-metadata` | A flag's `metadata` |
-| `integer-out-of-range` | A MODULO operand too large for a float, or more than 4,300 digits (F4) |
+| `integer-out-of-range` | A MODULO operand too large for a float, or an integer or `:semver` part with more than 4,300 digits (F4) |
 
 **Not modelled:**
 
@@ -37,27 +37,27 @@ The entry point is `orrery.reference.evaluate(document, identifier, traits)`.
 
 ## Parity results
 
-Each comparison covers, per feature, the enabled state, the value with its JSON type, the variant key and the reason class. It also compares the ordered list of matched segments, which is stricter than ORRERY_SPEC §3. Where the engine raises, the reference must raise the same exception type, or refuse as `integer-out-of-range`. Such a refusal counts as a disagreement unless the engine raises `OverflowError` or `ValueError`.
+Each comparison covers, per feature, the enabled state, the value with its JSON type, the variant key and the reason class. It also compares the ordered list of matched segments, which is stricter than ORRERY_SPEC §3. Where the engine raises, the reference must raise the same exception type, or refuse as `integer-out-of-range`. Such a refusal counts as a disagreement unless the engine raises `OverflowError` or `ValueError`, or `semver` hits the digit limit inside it. A case where it hits the limit and the reference does not refuse is a disagreement too.
 
 | Set | Total | Compared | Agree | Disagree | Refused |
 | --- | --- | --- | --- | --- | --- |
 | S1 captures | 67 | 65 | 65 | 0 | 2 |
-| Random, seed `20261126` | 20,000 | 19,960 | 19,960 | 0 | 40 |
+| Random, seed `20261126` | 20,000 | 19,755 | 19,755 | 0 | 245 |
 
 Refused cases are not compared and, by decision, do not count toward G0.
 
 | Set | Refusal reason | Cases | Rate of all cases |
 | --- | --- | --- | --- |
 | S1 | `composite-hashing-disabled` | 2 | 3.0% |
-| Random | `integer-out-of-range` | 40 | 0.2% |
+| Random | `integer-out-of-range` | 245 | 1.2% |
 
-The random rate is a property of this generator, which makes no dependency cycles or complex JSONPath. It says nothing about how often real configurations are refused.
+The random rate is a property of this generator, which targets long integers and version parts and makes no dependency cycles or complex JSONPath. It says nothing about how often real configurations are refused.
 
 - **S1.** The 67 are the 62 primary cases, the P-09 reversed order, the P-10 case before the override was attached and the three P-12 cases before the edits. The two refused are P-11 `composite_off` (L10).
 - **Recordings.** Three replays differ from the recorded engine result because the captures redact the environment key, which composite identity keys hash. For each, a stand-in key reproduces the recording; where the case is in scope, the reference matches it too. [parity_s1.json](parity_s1.json)
-- **Random.** One case is one document and one identity. The run repeated with the same corpus hash and counts. Among compared cases, both sides raised in 245: `re.error` 119, `ZeroDivisionError` 51, `KeyError` 35, `TypeError` 23, `AttributeError` 17. Condition coverage by operator, operand kind and outcome is in [parity_random.json](parity_random.json).
+- **Random.** One case is one document and one identity. The run repeated with the same corpus hash and counts. Among compared cases, both sides raised in 265: `re.error` 114, `ZeroDivisionError` 59, `KeyError` 40, `AttributeError` 26, `TypeError` 26. Condition coverage by operator, operand kind and outcome is in [parity_random.json](parity_random.json).
 - **Disagreements.** None in the saved runs, so [disagreements.json](disagreements.json) is empty and nothing needed shrinking.
-- **Sensitivity.** All 22 planted faults were reported by the random set, including one that refuses too much. The S1 set alone reported 12. The weakest signal was "`:semver` applies to every kind", with 5 random cases. [mutation_check.json](mutation_check.json)
+- **Sensitivity.** All 23 planted faults were reported by the random set, including one that refuses too much. The S1 set alone reported 12. The weakest signal was "`:semver` applies to every kind", with 3 random cases. [mutation_check.json](mutation_check.json)
 
 Found and fixed while building, before the saved runs:
 
@@ -72,7 +72,7 @@ One author read the engine source, then wrote both the reference and the generat
 
 ## Where the spec and the engine disagree
 
-Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. The specs were later updated for F1 to F4 (`e128501`); F5 to F9 are not applied. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
+Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. The specs were later updated for F1 to F4 (`e128501`, `2bb0555`); F5 to F9 are not applied. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
 
 | Id | Spec said | Engine 11.1.2 does |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ The first run of the switched-off check was invalid and was replaced. The probe 
 
 [unmeasured]: Flagsmith SaaS, the Edge API and DynamoDB identity storage, client-side SDKs (requests were plain HTTP), exposure events, the dashboard.
 
-> **Before this repository is pushed or made public:** F3 is described in this report, in the specs (`e128501`), in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
+> **Before this repository is pushed or made public:** F3 is described in this report, in the specs (`e128501`, `2bb0555`), in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
 
 ## Decisions from the human lead (2026-11-26)
 
@@ -141,10 +141,14 @@ The first run of the switched-off check was invalid and was replaced. The probe 
 7. F4: UNKNOWN only when the answer depends on an out-of-range input.
 8. F4 covers the `ValueError` beyond 4,300 digits. The reference refuses those cases under the same reason.
 9. Refused cases do not count toward G0's 100,000. They are reported separately, with the rate per reason.
+10. The F3 default, label and `trusted_traits` opt-out apply to `split` and the experiment checks too.
+11. An evaluation that raises is a counterexample to `always`, reported with the outcome `raises` and the exception class.
+12. An oversized `:semver` part is treated like F4: UNKNOWN only when the answer depends on it. The reference refuses it.
+13. F5 to F9 wait for approval.
 
 ## Spec changes
 
-Applied in one commit, `e128501`, to COMPILER_PIPELINE.md, ORRERY_SPEC.md and MASTER_BLUEPRINT.md. I read the instruction to cover decisions 6 to 9 and the changes that decisions 1 to 5 imply. F5 to F9 are not applied.
+Applied in `e128501` (decisions 1 to 9) and `2bb0555` (10 to 12), to COMPILER_PIPELINE.md, ORRERY_SPEC.md and MASTER_BLUEPRINT.md. F5 to F9 are not applied.
 
 Choices made while writing them, for you to check:
 
@@ -152,13 +156,26 @@ Choices made while writing them, for you to check:
 - "Only witness" is implemented as a two-step solve: first without `$.` traits, then with them (COMPILER §8.8).
 - "Depends on an out-of-range input" is a two-step solve too: restricted to the supported range, then unrestricted (§8.9).
 - New lints L15 (dropped identity override) and L16 (segment steerable through a `$.` property).
+- An oversized `:semver` part uses the F4 name, `integer-out-of-range`.
+- `raises` is an outcome of its own that blocks and exits like VIOLATED.
+- The opt-out and label cover EXP-1, EXP-2, EXP-3 and EXP-5. EXP-4 and EXP-6 search for no witness.
+
+## F5 to F9: recommendations awaiting approval
+
+| Id | Recommended decision | Evidence |
+| --- | --- | --- |
+| F5 | Adopt: conditions, then sub-rules, which run even when conditions fail. Make `err` exact in §7.10, since `raises` now decides verdicts. | [test_findings.py](../../orrery/reference/tests/test_findings.py) (`test_f5`) |
+| F6 | Adopt per path: the API maps null to `""` (read from API source), the SDK path passes null through. Probe whether a document can carry null. | [test_findings.py](../../orrery/reference/tests/test_findings.py) (`test_f6`) |
+| F7 | Adopt: the class is SPLIT only when a variant is selected. | [P-11.json](../s1/P-11.json) |
+| F8 | Adopt as a clarification: the split hashes the normalized operand. | [test_findings.py](../../orrery/reference/tests/test_findings.py) (`test_f8`) |
+| F9 | Adopt: on the SDK path a dict without `value` raises `KeyError`; correct the §6.1 row. | [P-18.json](../s1/P-18.json) |
+
+§7.13 also still calls the dependency representation unread. I recommend correcting it from [P-16.json](../s1/P-16.json).
 
 ## Open questions for the human lead
 
-1. **`split` and EXP checks:** decision 6 names invariants with witnesses. A `$.identity.key` trait also changes split and experiment results. Do the same default and opt-out apply?
-2. **Raising evaluations:** the spec does not say how an evaluation that raises counts against `always`. This predates F4 (invalid REGEX, MODULO by zero).
-3. **A related case that does not raise:** a `:semver` comparison on a trait whose version part has more than 4,300 digits is silently false. O-R predicts it exactly. The compiler's SemVer encoding would accept the string as a version, so should it refuse these under `integer-out-of-range`?
-4. **F5 to F9** still await a decision.
+1. **Raising and the other kinds:** decision 11 names `always`. The specs do not yet say how a raising evaluation counts for `never`, `split` or the EXP checks.
+2. **Long constants:** a condition constant with more than 4,300 digits still gives silent answers, for example NOT_EQUAL false against an integer trait. This depends only on the configuration, so the compiler can compute it exactly, and the reference still models it. Whether the API accepts such a constant is [unmeasured].
 
 ## Replay
 
@@ -184,7 +201,7 @@ uv pip sync --python .venv\Scripts\python.exe orrery/reference/requirements.txt
 .\.venv\Scripts\python.exe -m orrery.reference.tests.mutation_check --seed 20261126 --cases 20000
 ```
 
-The saved parity files record code commit `205a31c`. Parity needs no Docker.
+The saved parity files record code commit `8f39d7d`. Parity needs no Docker.
 
 The live probes need the stack. Set a separate project and port first.
 

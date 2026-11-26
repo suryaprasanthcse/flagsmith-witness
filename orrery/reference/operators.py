@@ -1,0 +1,71 @@
+"""The condition operators (COMPILER_PIPELINE.md section 6.3).
+
+PERCENTAGE_SPLIT and the choice of operand live in evaluator.py because they
+need the segment key and the context.
+"""
+
+import operator
+import re
+
+from .values import cast_constant, in_members, is_semver_constant, kind_of, semver_operands
+
+_COMPARISONS = {
+    "EQUAL": operator.eq,
+    "NOT_EQUAL": operator.ne,
+    "GREATER_THAN": operator.gt,
+    "GREATER_THAN_INCLUSIVE": operator.ge,
+    "LESS_THAN": operator.lt,
+    "LESS_THAN_INCLUSIVE": operator.le,
+    # contains(left, right) asks whether right is in left. On a number it raises
+    # TypeError. On a semver Version it searches the version's parts.
+    "CONTAINS": operator.contains,
+}
+
+
+def apply(name, constant, operand):
+    """Whether `operand <name> constant` holds. Covers every operator but PERCENTAGE_SPLIT."""
+    if name == "IN":
+        members = in_members(constant)
+        # Only an exact int is stringified; float and bool operands miss the set.
+        return (str(operand) if type(operand) is int else operand) in members
+    if name == "IS_SET":
+        return operand is not None
+    if name == "IS_NOT_SET":
+        return operand is None
+    if operand is None:
+        return False
+    if name == "NOT_CONTAINS":
+        return isinstance(operand, str) and str(constant) not in operand
+    if name == "REGEX":
+        # Not guarded: an invalid pattern raises re.error.
+        return re.compile(str(constant)).match(str(operand)) is not None
+    if name == "MODULO":
+        return _modulo(constant, operand)
+    if name in _COMPARISONS:
+        return _compare(_COMPARISONS[name], constant, operand)
+    return False
+
+
+def _compare(compare, constant, operand):
+    kind = kind_of(operand)
+    try:
+        if kind == "str" and is_semver_constant(constant):
+            left, right = semver_operands(operand, constant)
+        else:
+            left, right = operand, cast_constant(kind, constant)
+        return compare(left, right)
+    except (TypeError, ValueError):
+        return False
+
+
+def _modulo(constant, operand):
+    if not isinstance(operand, (int, float)) or not constant:
+        return False
+    try:
+        divisor_text, remainder_text = constant.split("|")
+        divisor, remainder = float(divisor_text), float(remainder_text)
+    except ValueError:
+        return False
+    # Not guarded: a zero divisor raises ZeroDivisionError, and an integer too
+    # large for a float raises OverflowError.
+    return operand % divisor == remainder

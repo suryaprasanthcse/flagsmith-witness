@@ -1,0 +1,1628 @@
+[
+  {
+    "identifier": "007",
+    "has_identity_override": true,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"007\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"007\",\"traits\":[],\"flags\":[{\"id\":25,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":11,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"007\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"007\",\"traits\":[],\"flags\":[{\"id\":25,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":11,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"007\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"007\",\"traits\":[],\"flags\":[{\"id\":25,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":11,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=007",
+        "status": 200,
+        "body": "{\"identifier\":\"007\",\"traits\":[],\"flags\":[{\"id\":25,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":11,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      }
+    }
+  },
+  {
+    "identifier": "1.50",
+    "has_identity_override": true,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"1.50\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"1.50\",\"traits\":[],\"flags\":[{\"id\":26,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":12,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":39,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"1.50\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"1.50\",\"traits\":[],\"flags\":[{\"id\":26,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":12,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":39,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"1.50\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"1.50\",\"traits\":[],\"flags\":[{\"id\":26,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":12,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":39,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=1.50",
+        "status": 200,
+        "body": "{\"identifier\":\"1.50\",\"traits\":[],\"flags\":[{\"id\":26,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":12,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":39,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      }
+    }
+  },
+  {
+    "identifier": "-0",
+    "has_identity_override": true,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"-0\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"-0\",\"traits\":[],\"flags\":[{\"id\":27,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":13,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"-0\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"-0\",\"traits\":[],\"flags\":[{\"id\":27,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":13,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"-0\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"-0\",\"traits\":[],\"flags\":[{\"id\":27,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":13,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=-0",
+        "status": 200,
+        "body": "{\"identifier\":\"-0\",\"traits\":[],\"flags\":[{\"id\":27,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":13,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":43,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":false}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "control",
+            "variant": "control",
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      }
+    }
+  },
+  {
+    "identifier": "42",
+    "has_identity_override": true,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"42\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"42\",\"traits\":[],\"flags\":[{\"id\":28,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":14,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"42\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"42\",\"traits\":[],\"flags\":[{\"id\":28,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":14,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"42\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"42\",\"traits\":[],\"flags\":[{\"id\":28,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":14,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=42",
+        "status": 200,
+        "body": "{\"identifier\":\"42\",\"traits\":[],\"flags\":[{\"id\":28,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":14,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "green",
+            "variant": "green",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      }
+    }
+  },
+  {
+    "identifier": "wp04-plain-name",
+    "has_identity_override": true,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-plain-name\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-plain-name\",\"traits\":[],\"flags\":[{\"id\":29,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":15,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-plain-name\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-plain-name\",\"traits\":[],\"flags\":[{\"id\":29,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":15,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-plain-name\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-plain-name\",\"traits\":[],\"flags\":[{\"id\":29,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":15,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=wp04-plain-name",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-plain-name\",\"traits\":[],\"flags\":[{\"id\":29,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":3,\"identity\":15,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "identity",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "identity",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=identity_overrides"
+        }
+      }
+    }
+  },
+  {
+    "identifier": "wp04-no-override",
+    "has_identity_override": false,
+    "api": {
+      "server_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-no-override\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-no-override\",\"traits\":[],\"flags\":[{\"id\":24,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"segment\",\"environment\":3,\"identity\":null,\"feature_segment\":8,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=everyone\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:server-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "segment",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=everyone"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_transient": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-no-override\", \"transient\": true}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-no-override\",\"traits\":[],\"flags\":[{\"id\":24,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"segment\",\"environment\":3,\"identity\":null,\"feature_segment\":8,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=everyone\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "segment",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=everyone"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_post_persisting": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"wp04-no-override\", \"transient\": false}",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-no-override\",\"traits\":[],\"flags\":[{\"id\":24,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"segment\",\"environment\":3,\"identity\":null,\"feature_segment\":8,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=everyone\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "segment",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=everyone"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      },
+      "client_key_get": {
+        "method": "GET",
+        "path": "/identities/?identifier=wp04-no-override",
+        "status": 200,
+        "body": "{\"identifier\":\"wp04-no-override\",\"traits\":[],\"flags\":[{\"id\":24,\"feature\":{\"id\":9,\"name\":\"f2_override\",\"created_date\":\"2026-11-26T14:10:47.779275Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"segment\",\"environment\":3,\"identity\":null,\"feature_segment\":8,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=everyone\",\"variant\":null},{\"id\":30,\"feature\":{\"id\":10,\"name\":\"f3_paid\",\"created_date\":\"2026-11-26T14:10:47.873074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null},{\"id\":31,\"feature\":{\"id\":11,\"name\":\"f3_identifier\",\"created_date\":\"2026-11-26T14:10:47.888128Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":33,\"feature\":{\"id\":12,\"name\":\"f3_key\",\"created_date\":\"2026-11-26T14:10:47.916685Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":35,\"feature\":{\"id\":13,\"name\":\"f3_environment\",\"created_date\":\"2026-11-26T14:10:47.945172Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":37,\"feature\":{\"id\":14,\"name\":\"f3_dependency\",\"created_date\":\"2026-11-26T14:10:47.975112Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":3,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":40,\"feature\":{\"id\":15,\"name\":\"f3_legacy_split\",\"created_date\":\"2026-11-26T14:10:48.004899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":3,\"identity\":null,\"feature_segment\":13,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=f3_legacy_split\",\"variant\":null},{\"id\":44,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"created_date\":\"2026-11-26T14:10:48.046997Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":3,\"identity\":null,\"feature_segment\":14,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":2,\"name\":\"WP04 rollout\",\"in_experiment\":true}}}]}",
+        "headers": {
+          "X-Environment-Key": "<redacted:client-side-key>"
+        },
+        "flags": {
+          "f2_override": {
+            "enabled": true,
+            "value": "segment",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=everyone"
+          },
+          "f3_paid": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "STATIC"
+          },
+          "f3_identifier": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_key": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_environment": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_dependency": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          },
+          "f3_legacy_split": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=f3_legacy_split"
+          },
+          "f3_experiment": {
+            "enabled": true,
+            "value": "blue",
+            "variant": "blue",
+            "reason": "SPLIT; weight=50.0"
+          }
+        }
+      }
+    },
+    "local": {
+      "engine": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "python_sdk": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      },
+      "reference": {
+        "f2_override": {
+          "enabled": true,
+          "value": "segment",
+          "variant": null,
+          "reason": "TARGETING_MATCH; segment=everyone"
+        }
+      }
+    }
+  }
+]

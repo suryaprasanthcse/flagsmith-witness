@@ -1,0 +1,3112 @@
+{
+  "browser": "158.0.8127.88",
+  "flows": {
+    "override-add": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 2,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 2,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 3
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 3,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 3
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 3,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "environmentId": 1,
+          "featureId": 1,
+          "feature_states_to_create": [
+            {
+              "feature": 1,
+              "feature_segment": {
+                "priority": 2,
+                "segment": 3
+              },
+              "feature_state_value": {
+                "boolean_value": null,
+                "integer_value": null,
+                "string_value": "control",
+                "type": "unicode"
+              }
+            }
+          ],
+          "feature_states_to_update": [],
+          "publish_immediately": true,
+          "segment_ids_to_delete_overrides": []
+        },
+        "response_body": {
+          "created_at": "2026-11-26T12:55:54.263419Z",
+          "created_by": 1,
+          "description": null,
+          "is_live": true,
+          "live_from": "2026-11-26T12:55:54.331806Z",
+          "published": true,
+          "published_by": 1,
+          "updated_at": "2026-11-26T12:55:54.331919Z",
+          "uuid": "868ccd05-bb87-4df9-b151-db597ab5df9a"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": {
+            "environment_ids": [
+              1
+            ],
+            "feature_belongs_to_project": true,
+            "kind": "explicit_environment",
+            "version_belongs_to_environment_and_feature": null
+          },
+          "route": "api-v1:versioning:environment-feature-versions-list"
+        },
+        "url": "/api/v1/environments/1/features/1/versions/"
+      }
+    ],
+    "override-reorder": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 3,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 3,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 4
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 4,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 4
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 4,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "environmentId": 1,
+          "featureId": 1,
+          "feature_states_to_create": [],
+          "feature_states_to_update": [
+            {
+              "enabled": true,
+              "feature_segment": {
+                "id": 4,
+                "priority": 0,
+                "segment": 2,
+                "uuid": "7b98474a-0241-4e59-99bd-36d578458938"
+              },
+              "feature_state_value": {
+                "boolean_value": null,
+                "integer_value": null,
+                "string_value": "fallback-access",
+                "type": "unicode"
+              },
+              "multivariate_feature_state_values": []
+            },
+            {
+              "enabled": true,
+              "feature_segment": {
+                "id": 3,
+                "priority": 1,
+                "segment": 1,
+                "uuid": "fedf416f-0c28-44e6-9f71-887b20e823f6"
+              },
+              "feature_state_value": {
+                "boolean_value": null,
+                "integer_value": null,
+                "string_value": "staff-access",
+                "type": "unicode"
+              },
+              "multivariate_feature_state_values": []
+            }
+          ],
+          "publish_immediately": true,
+          "segment_ids_to_delete_overrides": []
+        },
+        "response_body": {
+          "created_at": "2026-11-26T12:56:32.895504Z",
+          "created_by": 1,
+          "description": null,
+          "is_live": true,
+          "live_from": "2026-11-26T12:56:33.029682Z",
+          "published": true,
+          "published_by": 1,
+          "updated_at": "2026-11-26T12:56:33.029824Z",
+          "uuid": "c9b0ec77-b3a3-49a8-a01c-88dda81f42e5"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": {
+            "environment_ids": [
+              1
+            ],
+            "feature_belongs_to_project": true,
+            "kind": "explicit_environment",
+            "version_belongs_to_environment_and_feature": null
+          },
+          "route": "api-v1:versioning:environment-feature-versions-list"
+        },
+        "url": "/api/v1/environments/1/features/1/versions/"
+      }
+    ],
+    "publish": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 5,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 5,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 6
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 6,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 6
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 6,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "environmentId": 1,
+          "featureId": 4,
+          "feature_states_to_create": [],
+          "feature_states_to_update": [
+            {
+              "enabled": true,
+              "environment": 1,
+              "feature": 4,
+              "feature_segment": null,
+              "feature_state_value": {
+                "boolean_value": null,
+                "integer_value": null,
+                "string_value": "before",
+                "type": "unicode"
+              },
+              "identity": null,
+              "multivariate_feature_state_values": []
+            }
+          ],
+          "publish_immediately": true,
+          "segment_ids_to_delete_overrides": []
+        },
+        "response_body": {
+          "created_at": "2026-11-26T12:57:01.970908Z",
+          "created_by": 1,
+          "description": null,
+          "is_live": true,
+          "live_from": "2026-11-26T12:57:02.005454Z",
+          "published": true,
+          "published_by": 1,
+          "updated_at": "2026-11-26T12:57:02.005586Z",
+          "uuid": "80ba9e3e-428f-429f-9242-b25c06e032cc"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": {
+            "environment_ids": [
+              1
+            ],
+            "feature_belongs_to_project": true,
+            "kind": "explicit_environment",
+            "version_belongs_to_environment_and_feature": null
+          },
+          "route": "api-v1:versioning:environment-feature-versions-list"
+        },
+        "url": "/api/v1/environments/1/features/4/versions/"
+      }
+    ],
+    "scheduled-publish": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 6,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 6,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 7
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 7,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 7
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 7,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 405,
+        "method": "POST",
+        "request_body": {
+          "approvals": [],
+          "change_sets": [
+            {
+              "feature": 5,
+              "feature_states_to_create": [],
+              "feature_states_to_update": [
+                {
+                  "enabled": true,
+                  "environment": 1,
+                  "feature": 5,
+                  "feature_segment": null,
+                  "feature_state_value": {
+                    "boolean_value": null,
+                    "integer_value": null,
+                    "string_value": "before",
+                    "type": "unicode"
+                  },
+                  "identity": null,
+                  "multivariate_feature_state_values": []
+                }
+              ],
+              "live_from": "2026-11-28T14:30:00.000Z",
+              "segment_ids_to_delete_overrides": []
+            }
+          ],
+          "description": "",
+          "feature_states": [],
+          "group_assignments": [],
+          "live_from": "2026-11-28T14:30:00.000Z",
+          "title": "S3 scheduled publication"
+        },
+        "response_body": "",
+        "trace": {
+          "authenticator": null,
+          "mapping": null,
+          "route": null
+        },
+        "url": "/api/v1/environments/<redacted:s3_demo_client_key>/create-change-request/"
+      }
+    ],
+    "segment-edit": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 1,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 1,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 2
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 2,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 2
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 2,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 200,
+        "method": "PUT",
+        "request_body": {
+          "description": null,
+          "id": 1,
+          "metadata": [],
+          "name": "staff-s3-edited",
+          "project": 1,
+          "rules": [
+            {
+              "conditions": [],
+              "id": 1,
+              "rules": [
+                {
+                  "conditions": [
+                    {
+                      "description": null,
+                      "id": 1,
+                      "operator": "EQUAL",
+                      "property": "role",
+                      "value": "staff"
+                    }
+                  ],
+                  "id": 2,
+                  "type": "ALL"
+                }
+              ],
+              "type": "ALL"
+            }
+          ],
+          "uuid": "2127f3da-01b8-417f-949c-9bdf606ce20e"
+        },
+        "response_body": {
+          "cohort": null,
+          "created_at": "2026-11-26T12:53:18.604603Z",
+          "description": null,
+          "feature": null,
+          "has_overrides": true,
+          "id": 1,
+          "managed_by": "",
+          "membership_counts": [],
+          "metadata": [],
+          "name": "staff-s3-edited",
+          "project": 1,
+          "rules": [
+            {
+              "conditions": [],
+              "id": 1,
+              "rules": [
+                {
+                  "conditions": [
+                    {
+                      "description": null,
+                      "id": 1,
+                      "operator": "EQUAL",
+                      "property": "role",
+                      "value": "staff"
+                    }
+                  ],
+                  "id": 2,
+                  "type": "ALL"
+                }
+              ],
+              "type": "ALL"
+            }
+          ],
+          "updated_at": "2026-11-26T12:54:33.720316Z",
+          "uuid": "2127f3da-01b8-417f-949c-9bdf606ce20e",
+          "version_of": 1
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": {
+            "environment_ids": [
+              1,
+              2
+            ],
+            "kind": "project_environments",
+            "project_id": 1,
+            "segment_exists": true
+          },
+          "route": "api-v1:projects:project-segments-detail"
+        },
+        "url": "/api/v1/projects/1/segments/1/"
+      }
+    ],
+    "sign-in": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": "<redacted:login-body>",
+        "response_body": "<redacted:login-response>",
+        "trace": {
+          "authenticator": "none",
+          "mapping": null,
+          "route": "api-v1:custom_auth:custom-mfa-authtoken-login"
+        },
+        "url": "/api/v1/auth/login/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 1
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": null,
+              "trait_key": "logins",
+              "trait_value": 1,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 1
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 1,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 1
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 1,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "role": "USER"
+        },
+        "response_body": {
+          "date_created": "2026-11-26T12:54:16.805560Z",
+          "expires_at": null,
+          "hash": "<redacted:invite-hash>",
+          "id": 1,
+          "role": "USER"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": null,
+          "route": "api-v1:organisations:organisation-invite-links-list"
+        },
+        "url": "/api/v1/organisations/1/invite-links/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "role": "ADMIN"
+        },
+        "response_body": {
+          "date_created": "2026-11-26T12:54:16.806503Z",
+          "expires_at": null,
+          "hash": "<redacted:invite-hash>",
+          "id": 2,
+          "role": "ADMIN"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": null,
+          "route": "api-v1:organisations:organisation-invite-links-list"
+        },
+        "url": "/api/v1/organisations/1/invite-links/"
+      }
+    ],
+    "weight-change": [
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 4,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid"
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1"
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3"
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free"
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 4,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 5
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 5,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": null,
+        "has_cookie": true,
+        "has_sdk_environment_key": true,
+        "http_status": 200,
+        "method": "POST",
+        "request_body": {
+          "identifier": "1",
+          "traits": [
+            {
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "trait_key": "logins",
+              "trait_value": 5
+            }
+          ]
+        },
+        "response_body": {
+          "flags": [],
+          "identifier": "1",
+          "traits": [
+            {
+              "id": 1,
+              "trait_key": "email",
+              "trait_value": "s2-admin@example.invalid",
+              "transient": false
+            },
+            {
+              "id": 2,
+              "trait_key": "organisations",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 3,
+              "trait_key": "organisation.id",
+              "trait_value": "1",
+              "transient": false
+            },
+            {
+              "id": 4,
+              "trait_key": "organisation.name",
+              "trait_value": "WITNESS S3",
+              "transient": false
+            },
+            {
+              "id": 5,
+              "trait_key": "subscription.plan",
+              "trait_value": "free",
+              "transient": false
+            },
+            {
+              "id": 6,
+              "trait_key": "logins",
+              "trait_value": 5,
+              "transient": false
+            }
+          ]
+        },
+        "trace": {
+          "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+          "mapping": {
+            "environment_ids": [
+              3
+            ],
+            "kind": "sdk_environment"
+          },
+          "route": "api-v1:sdk-identities"
+        },
+        "url": "/api/v1/identities/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 200,
+        "method": "PUT",
+        "request_body": {
+          "boolean_value": null,
+          "default_percentage_allocation": 0,
+          "feature": 2,
+          "id": 1,
+          "integer_value": null,
+          "key": "blue",
+          "string_value": "blue",
+          "type": "unicode",
+          "uuid": "16bd7b73-3568-4f83-97b5-9b51664bc9b4"
+        },
+        "response_body": {
+          "boolean_value": null,
+          "default_percentage_allocation": 0.0,
+          "feature": 2,
+          "id": 1,
+          "integer_value": null,
+          "key": "blue",
+          "string_value": "blue",
+          "type": "unicode",
+          "uuid": "16bd7b73-3568-4f83-97b5-9b51664bc9b4"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": null,
+          "route": "api-v1:projects:feature-mv-options-detail"
+        },
+        "url": "/api/v1/projects/1/features/2/mv-options/1/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 200,
+        "method": "PUT",
+        "request_body": {
+          "boolean_value": null,
+          "default_percentage_allocation": 0,
+          "feature": 2,
+          "id": 2,
+          "integer_value": null,
+          "key": "green",
+          "string_value": "green",
+          "type": "unicode",
+          "uuid": "9175b4ab-0017-4845-ba0b-0d47cc1c8d5b"
+        },
+        "response_body": {
+          "boolean_value": null,
+          "default_percentage_allocation": 0.0,
+          "feature": 2,
+          "id": 2,
+          "integer_value": null,
+          "key": "green",
+          "string_value": "green",
+          "type": "unicode",
+          "uuid": "9175b4ab-0017-4845-ba0b-0d47cc1c8d5b"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": null,
+          "route": "api-v1:projects:feature-mv-options-detail"
+        },
+        "url": "/api/v1/projects/1/features/2/mv-options/2/"
+      },
+      {
+        "authorization_scheme": "Token",
+        "has_cookie": true,
+        "has_sdk_environment_key": false,
+        "http_status": 201,
+        "method": "POST",
+        "request_body": {
+          "environmentId": 1,
+          "featureId": 2,
+          "feature_states_to_create": [],
+          "feature_states_to_update": [
+            {
+              "enabled": true,
+              "environment": 1,
+              "feature": 2,
+              "feature_segment": null,
+              "feature_state_value": {
+                "boolean_value": null,
+                "integer_value": null,
+                "string_value": "control",
+                "type": "unicode"
+              },
+              "identity": null,
+              "multivariate_feature_state_values": [
+                {
+                  "multivariate_feature_option": 1,
+                  "percentage_allocation": 40
+                },
+                {
+                  "multivariate_feature_option": 2,
+                  "percentage_allocation": 60
+                }
+              ]
+            }
+          ],
+          "publish_immediately": true,
+          "segment_ids_to_delete_overrides": []
+        },
+        "response_body": {
+          "created_at": "2026-11-26T12:56:58.606671Z",
+          "created_by": 1,
+          "description": null,
+          "is_live": true,
+          "live_from": "2026-11-26T12:56:58.655138Z",
+          "published": true,
+          "published_by": 1,
+          "updated_at": "2026-11-26T12:56:58.655251Z",
+          "uuid": "6c402bd0-1d3e-4c4f-9747-0bbe6dada09d"
+        },
+        "trace": {
+          "authenticator": "rest_framework.authentication.TokenAuthentication",
+          "mapping": {
+            "environment_ids": [
+              1
+            ],
+            "feature_belongs_to_project": true,
+            "kind": "explicit_environment",
+            "version_belongs_to_environment_and_feature": null
+          },
+          "route": "api-v1:versioning:environment-feature-versions-list"
+        },
+        "url": "/api/v1/environments/1/features/2/versions/"
+      }
+    ]
+  }
+}

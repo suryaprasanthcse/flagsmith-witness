@@ -1,0 +1,64 @@
+name: flagsmith-witness
+
+x-flagsmith-image: &flagsmith-image docker.io/flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?Run examples/bootstrap.py}@postgres:5432/flagsmith
+  USE_POSTGRES_FOR_ANALYTICS: 'true'
+  ENVIRONMENT: production
+  DJANGO_ALLOWED_HOSTS: 'localhost,127.0.0.1'
+  FLAGSMITH_DOMAIN: localhost:18000
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run examples/bootstrap.py}
+  WAREHOUSE_CREDENTIALS_SECRET: ${WAREHOUSE_CREDENTIALS_SECRET:?Run examples/bootstrap.py}
+  TASK_RUN_METHOD: TASK_PROCESSOR
+  PROMETHEUS_ENABLED: 'true'
+  ENABLE_TELEMETRY: 'false'
+  EXPERIMENTATION_ENABLED: 'true'
+  CACHE_FLAGS_SECONDS: '0'
+  CACHE_ENVIRONMENT_DOCUMENT_SECONDS: '0'
+  GET_IDENTITIES_ENDPOINT_CACHE_SECONDS: '0'
+
+services:
+  postgres:
+    image: docker.io/library/postgres:15.5-alpine@sha256:934be6ae0a5bce0f607a5edc437e6bd606c074e595c28d4897845d6502823104
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run examples/bootstrap.py}
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-d', 'flagsmith', '-U', 'postgres']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 20s
+
+  migrate-db:
+    image: *flagsmith-image
+    command: [migrate]
+    environment: *flagsmith-env
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    image: *flagsmith-image
+    command: [serve]
+    environment: *flagsmith-env
+    ports:
+      - '127.0.0.1:18000:8000'
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  flagsmith-task-processor:
+    image: *flagsmith-image
+    command: [run-task-processor]
+    environment: *flagsmith-env
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

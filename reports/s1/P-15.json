@@ -1,0 +1,917 @@
+[
+  {
+    "fixture_name": "percentage",
+    "fixture": {
+      "probe": "P-15",
+      "flags": [
+        {
+          "name": "zero",
+          "segments": [
+            {
+              "name": "zero",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "property": "$.identity.key",
+                      "value": "0"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hundred",
+          "segments": [
+            {
+              "name": "hundred",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "property": "$.identity.key",
+                      "value": "100"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "at_bucket",
+          "segments": [
+            {
+              "name": "at_bucket",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "property": "t",
+                      "value": "73.25465093018605"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "below_bucket",
+          "segments": [
+            {
+              "name": "below_bucket",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "property": "t",
+                      "value": "41.95839167833566"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legacy_empty",
+          "segments": [
+            {
+              "name": "legacy_empty",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "property": "",
+                      "value": "100"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "boundary",
+          "identifier": "s1-boundary",
+          "traits": {
+            "t": "bucket-source"
+          }
+        },
+        {
+          "label": "absent_source",
+          "identifier": "s1-absent_source",
+          "traits": {}
+        },
+        {
+          "label": "exact_zero",
+          "identifier": "s1-zero-4782",
+          "traits": {}
+        }
+      ],
+      "setup": "percentage"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "zero": 278,
+        "hundred": 279,
+        "at_bucket": 280,
+        "below_bucket": 281,
+        "legacy_empty": 282
+      },
+      "segments": {
+        "zero": {
+          "id": 282,
+          "threshold": null
+        },
+        "hundred": {
+          "id": 283,
+          "threshold": null
+        },
+        "at_bucket": {
+          "id": 284,
+          "threshold": 73.25465093018605,
+          "bucket": 73.25465093018605
+        },
+        "below_bucket": {
+          "id": 285,
+          "threshold": 41.95839167833566,
+          "bucket": 41.958391678335666
+        },
+        "legacy_empty": {
+          "id": 286,
+          "threshold": null
+        }
+      },
+      "variant_ids": {},
+      "zero_bucket": 0
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 82,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 82,
+        "name": "P-15 percentage",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 282,
+            "name": "zero",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "0",
+                    "property_": "$.identity.key"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 278,
+                  "name": "zero",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 564,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "cd0cf72f-222b-4fa1-a20a-eff0ffdad531",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 283,
+            "name": "hundred",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "100",
+                    "property_": "$.identity.key"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 279,
+                  "name": "hundred",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 566,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "581dd72b-65a2-424a-93f4-a661d2d7f2b9",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 284,
+            "name": "at_bucket",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "73.25465093018605",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 280,
+                  "name": "at_bucket",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 568,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "196967ff-a588-4d84-a619-e1021ba6135c",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 285,
+            "name": "below_bucket",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "41.95839167833566",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 281,
+                  "name": "below_bucket",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 570,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "bfe71bfd-0070-44cc-b2a2-c0f8a268b05f",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 286,
+            "name": "legacy_empty",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "100",
+                    "property_": ""
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 282,
+                  "name": "legacy_empty",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 572,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "dd4012a7-bea1-4919-acb4-c04045ca262a",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 278,
+            "name": "zero",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 563,
+          "feature_segment": null,
+          "featurestate_uuid": "56cd2865-e3d0-4a42-b8d4-0e318316e7c5",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 279,
+            "name": "hundred",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 565,
+          "feature_segment": null,
+          "featurestate_uuid": "a7c784b5-011f-4c85-9466-5b753fbd9131",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 280,
+            "name": "at_bucket",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 567,
+          "feature_segment": null,
+          "featurestate_uuid": "67e134fb-2f3a-42bb-91fe-ba169807bf34",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 281,
+            "name": "below_bucket",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 569,
+          "feature_segment": null,
+          "featurestate_uuid": "9689bf72-2586-4ce5-aa2d-b213f2eca092",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 282,
+            "name": "legacy_empty",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 571,
+          "feature_segment": null,
+          "featurestate_uuid": "5657c205-239a-438a-b123-c073cf6fa564",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.665720+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "boundary",
+          "identifier": "s1-boundary",
+          "traits": {
+            "t": "bucket-source"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-boundary\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"bucket-source\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-boundary\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"bucket-source\",\"transient\":true}],\"flags\":[{\"id\":563,\"feature\":{\"id\":278,\"name\":\"zero\",\"created_date\":\"2026-11-26T10:27:19.670199Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":566,\"feature\":{\"id\":279,\"name\":\"hundred\",\"created_date\":\"2026-11-26T10:27:19.699950Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":274,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=hundred\",\"variant\":null},{\"id\":568,\"feature\":{\"id\":280,\"name\":\"at_bucket\",\"created_date\":\"2026-11-26T10:27:19.730223Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":275,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=at_bucket\",\"variant\":null},{\"id\":569,\"feature\":{\"id\":281,\"name\":\"below_bucket\",\"created_date\":\"2026-11-26T10:27:19.762742Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":572,\"feature\":{\"id\":282,\"name\":\"legacy_empty\",\"created_date\":\"2026-11-26T10:27:19.795360Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":277,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=legacy_empty\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-boundary",
+            "traits": {
+              "t": "bucket-source"
+            },
+            "key": "<redacted:environment-key>_s1-boundary"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "zero",
+            "hundred",
+            "at_bucket",
+            "below_bucket",
+            "legacy_empty"
+          ],
+          "result": {
+            "flags": {
+              "zero": {
+                "enabled": false,
+                "name": "zero",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 278
+                }
+              },
+              "hundred": {
+                "enabled": true,
+                "name": "hundred",
+                "reason": "TARGETING_MATCH; segment=hundred",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 279
+                }
+              },
+              "at_bucket": {
+                "enabled": true,
+                "name": "at_bucket",
+                "reason": "TARGETING_MATCH; segment=at_bucket",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 280
+                }
+              },
+              "below_bucket": {
+                "enabled": false,
+                "name": "below_bucket",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 281
+                }
+              },
+              "legacy_empty": {
+                "enabled": true,
+                "name": "legacy_empty",
+                "reason": "TARGETING_MATCH; segment=legacy_empty",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 282
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "hundred",
+                "metadata": {
+                  "id": 283,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "at_bucket",
+                "metadata": {
+                  "id": 284,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "legacy_empty",
+                "metadata": {
+                  "id": 286,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 278,
+              "feature_name": "zero",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 279,
+              "feature_name": "hundred",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=hundred",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 280,
+              "feature_name": "at_bucket",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=at_bucket",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 281,
+              "feature_name": "below_bucket",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 282,
+              "feature_name": "legacy_empty",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=legacy_empty",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "absent_source",
+          "identifier": "s1-absent_source",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-absent_source\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-absent_source\",\"traits\":[],\"flags\":[{\"id\":563,\"feature\":{\"id\":278,\"name\":\"zero\",\"created_date\":\"2026-11-26T10:27:19.670199Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":566,\"feature\":{\"id\":279,\"name\":\"hundred\",\"created_date\":\"2026-11-26T10:27:19.699950Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":274,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=hundred\",\"variant\":null},{\"id\":567,\"feature\":{\"id\":280,\"name\":\"at_bucket\",\"created_date\":\"2026-11-26T10:27:19.730223Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":569,\"feature\":{\"id\":281,\"name\":\"below_bucket\",\"created_date\":\"2026-11-26T10:27:19.762742Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":572,\"feature\":{\"id\":282,\"name\":\"legacy_empty\",\"created_date\":\"2026-11-26T10:27:19.795360Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":277,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=legacy_empty\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-absent_source",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-absent_source"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "zero",
+            "hundred",
+            "at_bucket",
+            "below_bucket",
+            "legacy_empty"
+          ],
+          "result": {
+            "flags": {
+              "zero": {
+                "enabled": false,
+                "name": "zero",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 278
+                }
+              },
+              "hundred": {
+                "enabled": true,
+                "name": "hundred",
+                "reason": "TARGETING_MATCH; segment=hundred",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 279
+                }
+              },
+              "at_bucket": {
+                "enabled": false,
+                "name": "at_bucket",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 280
+                }
+              },
+              "below_bucket": {
+                "enabled": false,
+                "name": "below_bucket",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 281
+                }
+              },
+              "legacy_empty": {
+                "enabled": true,
+                "name": "legacy_empty",
+                "reason": "TARGETING_MATCH; segment=legacy_empty",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 282
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "hundred",
+                "metadata": {
+                  "id": 283,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "legacy_empty",
+                "metadata": {
+                  "id": 286,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 278,
+              "feature_name": "zero",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 279,
+              "feature_name": "hundred",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=hundred",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 280,
+              "feature_name": "at_bucket",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 281,
+              "feature_name": "below_bucket",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 282,
+              "feature_name": "legacy_empty",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=legacy_empty",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "exact_zero",
+          "identifier": "s1-zero-4782",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-zero-4782\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-zero-4782\",\"traits\":[],\"flags\":[{\"id\":564,\"feature\":{\"id\":278,\"name\":\"zero\",\"created_date\":\"2026-11-26T10:27:19.670199Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":273,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=zero\",\"variant\":null},{\"id\":566,\"feature\":{\"id\":279,\"name\":\"hundred\",\"created_date\":\"2026-11-26T10:27:19.699950Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":274,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=hundred\",\"variant\":null},{\"id\":567,\"feature\":{\"id\":280,\"name\":\"at_bucket\",\"created_date\":\"2026-11-26T10:27:19.730223Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":569,\"feature\":{\"id\":281,\"name\":\"below_bucket\",\"created_date\":\"2026-11-26T10:27:19.762742Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":82,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":572,\"feature\":{\"id\":282,\"name\":\"legacy_empty\",\"created_date\":\"2026-11-26T10:27:19.795360Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":82,\"identity\":null,\"feature_segment\":277,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=legacy_empty\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-zero-4782",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-zero-4782"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "zero",
+            "hundred",
+            "at_bucket",
+            "below_bucket",
+            "legacy_empty"
+          ],
+          "result": {
+            "flags": {
+              "zero": {
+                "enabled": true,
+                "name": "zero",
+                "reason": "TARGETING_MATCH; segment=zero",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 278
+                }
+              },
+              "hundred": {
+                "enabled": true,
+                "name": "hundred",
+                "reason": "TARGETING_MATCH; segment=hundred",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 279
+                }
+              },
+              "at_bucket": {
+                "enabled": false,
+                "name": "at_bucket",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 280
+                }
+              },
+              "below_bucket": {
+                "enabled": false,
+                "name": "below_bucket",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 281
+                }
+              },
+              "legacy_empty": {
+                "enabled": true,
+                "name": "legacy_empty",
+                "reason": "TARGETING_MATCH; segment=legacy_empty",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 282
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "zero",
+                "metadata": {
+                  "id": 282,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "hundred",
+                "metadata": {
+                  "id": 283,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "legacy_empty",
+                "metadata": {
+                  "id": 286,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 278,
+              "feature_name": "zero",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=zero",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 279,
+              "feature_name": "hundred",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=hundred",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 280,
+              "feature_name": "at_bucket",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 281,
+              "feature_name": "below_bucket",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 282,
+              "feature_name": "legacy_empty",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=legacy_empty",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

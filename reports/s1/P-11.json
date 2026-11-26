@@ -1,0 +1,472 @@
+[
+  {
+    "fixture_name": "composite_on",
+    "fixture": {
+      "probe": "P-11",
+      "flags": [
+        {
+          "name": "multivariate",
+          "segments": [],
+          "variants": [
+            [
+              "treatment",
+              50
+            ]
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "stored",
+          "identifier": "s1-bucket-1",
+          "traits": {}
+        },
+        {
+          "label": "unpersisted",
+          "identifier": "s1-unpersisted-0",
+          "traits": {}
+        }
+      ],
+      "setup": "hash_keys"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "multivariate": 265
+      },
+      "segments": {},
+      "variant_ids": {
+        "treatment": 19
+      },
+      "hash": {
+        "mv_hashing_seed": 73017,
+        "state_id": 540,
+        "stored_identity_id": 17,
+        "stored_buckets": {
+          "internal": 33.09661932386477,
+          "composite": 67.69353870774155,
+          "bare": 88.22764552910583
+        },
+        "unpersisted_buckets": {
+          "composite": 53.01060212042409,
+          "bare": 46.15923184636927
+        },
+        "composite_enabled": true
+      }
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 76,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 76,
+        "name": "P-11 composite_on",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 265,
+            "name": "multivariate",
+            "type": "MULTIVARIATE"
+          },
+          "enabled": true,
+          "django_id": 73017,
+          "feature_segment": null,
+          "featurestate_uuid": "3ea7dc7b-ce5f-4942-a6b7-4b826c8aa9ab",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": [
+            {
+              "multivariate_feature_option": {
+                "value": "treatment",
+                "id": 19,
+                "key": "treatment"
+              },
+              "percentage_allocation": 50.0,
+              "id": 37,
+              "mv_fs_value_uuid": "cf43a02f-60a5-4d91-937f-01d51278ae50"
+            }
+          ]
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.223181+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "stored",
+          "identifier": "s1-bucket-1",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-bucket-1\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-bucket-1\",\"traits\":[],\"flags\":[{\"id\":540,\"feature\":{\"id\":265,\"name\":\"multivariate\",\"created_date\":\"2026-11-26T10:27:19.228761Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":76,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"STATIC\",\"variant\":\"control\"}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-bucket-1",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-bucket-1"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [],
+          "hashing_key": "73017",
+          "bucket": 67.69353870774155,
+          "result": {
+            "flags": {
+              "multivariate": {
+                "enabled": true,
+                "name": "multivariate",
+                "reason": "STATIC",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 265
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 265,
+              "feature_name": "multivariate",
+              "variant": "control",
+              "reason": "STATIC",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "unpersisted",
+          "identifier": "s1-unpersisted-0",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-unpersisted-0\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-unpersisted-0\",\"traits\":[],\"flags\":[{\"id\":540,\"feature\":{\"id\":265,\"name\":\"multivariate\",\"created_date\":\"2026-11-26T10:27:19.228761Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":76,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"STATIC\",\"variant\":\"control\"}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-unpersisted-0",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-unpersisted-0"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [],
+          "hashing_key": "73017",
+          "bucket": 53.01060212042409,
+          "result": {
+            "flags": {
+              "multivariate": {
+                "enabled": true,
+                "name": "multivariate",
+                "reason": "STATIC",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 265
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 265,
+              "feature_name": "multivariate",
+              "variant": "control",
+              "reason": "STATIC",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ],
+    "api_hashing_diagnostic": [
+      {
+        "label": "stored",
+        "identity_database_id": 17,
+        "identity_key": "<redacted:environment-key>_s1-bucket-1",
+        "feature_hashing_key": "73017",
+        "bucket": 67.69353870774155
+      },
+      {
+        "label": "unpersisted",
+        "identity_database_id": null,
+        "identity_key": "<redacted:environment-key>_s1-unpersisted-0",
+        "feature_hashing_key": "73017",
+        "bucket": 53.01060212042409
+      }
+    ]
+  },
+  {
+    "fixture_name": "composite_off",
+    "fixture": {
+      "probe": "P-11",
+      "flags": [
+        {
+          "name": "multivariate",
+          "segments": [],
+          "variants": [
+            [
+              "treatment",
+              50
+            ]
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "stored",
+          "identifier": "s1-bucket-0",
+          "traits": {}
+        },
+        {
+          "label": "unpersisted",
+          "identifier": "s1-unpersisted-0",
+          "traits": {}
+        }
+      ],
+      "setup": "hash_keys"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "multivariate": 266
+      },
+      "segments": {},
+      "variant_ids": {
+        "treatment": 20
+      },
+      "hash": {
+        "mv_hashing_seed": 73017,
+        "state_id": 541,
+        "stored_identity_id": 18,
+        "stored_buckets": {
+          "internal": 14.172834566913384,
+          "composite": 68.68373674734947,
+          "bare": 72.7245449089818
+        },
+        "unpersisted_buckets": {
+          "composite": 68.17363472694538,
+          "bare": 46.15923184636927
+        },
+        "composite_enabled": false
+      }
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 77,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 77,
+        "name": "P-11 composite_off",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 266,
+            "name": "multivariate",
+            "type": "MULTIVARIATE"
+          },
+          "enabled": true,
+          "django_id": 73017,
+          "feature_segment": null,
+          "featurestate_uuid": "6b9d1b59-1bfe-4e47-b71f-011a49b126ce",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": [
+            {
+              "multivariate_feature_option": {
+                "value": "treatment",
+                "id": 20,
+                "key": "treatment"
+              },
+              "percentage_allocation": 50.0,
+              "id": 38,
+              "mv_fs_value_uuid": "831c822e-6356-42b0-8e63-624a5c7aba8b"
+            }
+          ]
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.263825+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": false,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "stored",
+          "identifier": "s1-bucket-0",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-bucket-0\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-bucket-0\",\"traits\":[],\"flags\":[{\"id\":541,\"feature\":{\"id\":266,\"name\":\"multivariate\",\"created_date\":\"2026-11-26T10:27:19.268594Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"treatment\",\"environment\":77,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"treatment\"}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-bucket-0",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-bucket-0"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [],
+          "hashing_key": "73017",
+          "bucket": 68.68373674734947,
+          "result": {
+            "flags": {
+              "multivariate": {
+                "enabled": true,
+                "name": "multivariate",
+                "reason": "STATIC",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 266
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 266,
+              "feature_name": "multivariate",
+              "variant": "control",
+              "reason": "STATIC",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "unpersisted",
+          "identifier": "s1-unpersisted-0",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-unpersisted-0\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-unpersisted-0\",\"traits\":[],\"flags\":[{\"id\":541,\"feature\":{\"id\":266,\"name\":\"multivariate\",\"created_date\":\"2026-11-26T10:27:19.268594Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"treatment\",\"environment\":77,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"SPLIT; weight=50.0\",\"variant\":\"treatment\"}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-unpersisted-0",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-unpersisted-0"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [],
+          "hashing_key": "73017",
+          "bucket": 68.17363472694538,
+          "result": {
+            "flags": {
+              "multivariate": {
+                "enabled": true,
+                "name": "multivariate",
+                "reason": "STATIC",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 266
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 266,
+              "feature_name": "multivariate",
+              "variant": "control",
+              "reason": "STATIC",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ],
+    "api_hashing_diagnostic": [
+      {
+        "label": "stored",
+        "identity_database_id": 18,
+        "identity_key": "18",
+        "feature_hashing_key": "73017",
+        "bucket": 14.172834566913384
+      },
+      {
+        "label": "unpersisted",
+        "identity_database_id": null,
+        "identity_key": "s1-unpersisted-0",
+        "feature_hashing_key": "73017",
+        "bucket": 46.15923184636927
+      }
+    ]
+  }
+]

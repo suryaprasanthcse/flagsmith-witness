@@ -1,0 +1,295 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-01",
+      "flags": [
+        {
+          "name": "plain",
+          "segments": [
+            {
+              "name": "plain",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "9.0.0"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "semver",
+          "segments": [
+            {
+              "name": "semver",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "9.0.0:semver"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "version",
+          "identifier": "s1-version",
+          "traits": {
+            "t": "10.2.1"
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "plain": 215,
+        "semver": 216
+      },
+      "segments": {
+        "plain": {
+          "id": 220,
+          "threshold": null
+        },
+        "semver": {
+          "id": 221,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 66,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 66,
+        "name": "P-01 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 220,
+            "name": "plain",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "9.0.0",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 215,
+                  "name": "plain",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 440,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "a3aa107b-67af-4468-8627-9196e756920d",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 221,
+            "name": "semver",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "9.0.0:semver",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 216,
+                  "name": "semver",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 442,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "a8ee08ee-014e-4d4e-bdf7-edc0561420c0",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 215,
+            "name": "plain",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 439,
+          "feature_segment": null,
+          "featurestate_uuid": "2b47956d-e9c6-492c-b57b-381ebf3db046",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 216,
+            "name": "semver",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 441,
+          "feature_segment": null,
+          "featurestate_uuid": "2fe89d1b-6c22-4bd6-94d1-38a4b1756ca7",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:17.318364+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "version",
+          "identifier": "s1-version",
+          "traits": {
+            "t": "10.2.1"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-version\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"10.2.1\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-version\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"10.2.1\",\"transient\":true}],\"flags\":[{\"id\":439,\"feature\":{\"id\":215,\"name\":\"plain\",\"created_date\":\"2026-11-26T10:27:17.620371Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":66,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":442,\"feature\":{\"id\":216,\"name\":\"semver\",\"created_date\":\"2026-11-26T10:27:17.669899Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":66,\"identity\":null,\"feature_segment\":213,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=semver\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-version",
+            "traits": {
+              "t": "10.2.1"
+            },
+            "key": "<redacted:environment-key>_s1-version"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "plain",
+            "semver"
+          ],
+          "result": {
+            "flags": {
+              "plain": {
+                "enabled": false,
+                "name": "plain",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 215
+                }
+              },
+              "semver": {
+                "enabled": true,
+                "name": "semver",
+                "reason": "TARGETING_MATCH; segment=semver",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 216
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "semver",
+                "metadata": {
+                  "id": 221,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 215,
+              "feature_name": "plain",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 216,
+              "feature_name": "semver",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=semver",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

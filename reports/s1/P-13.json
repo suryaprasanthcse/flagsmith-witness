@@ -1,0 +1,1077 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-13",
+      "flags": [
+        {
+          "name": "bool_mod",
+          "segments": [
+            {
+              "name": "bool_mod",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "MODULO",
+                      "property": "t",
+                      "value": "2|1"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "float_mod",
+          "segments": [
+            {
+              "name": "float_mod",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "MODULO",
+                      "property": "t",
+                      "value": "2|1.5"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "negative_divisor",
+          "segments": [
+            {
+              "name": "negative_divisor",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "MODULO",
+                      "property": "t",
+                      "value": "-2|-1"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "malformed",
+          "segments": [
+            {
+              "name": "malformed",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "MODULO",
+                      "property": "t",
+                      "value": "bad"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        {
+          "label": "false",
+          "identifier": "s1-false",
+          "traits": {
+            "t": false
+          }
+        },
+        {
+          "label": "float",
+          "identifier": "s1-float",
+          "traits": {
+            "t": 3.5
+          }
+        },
+        {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 3
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "bool_mod": 268,
+        "float_mod": 269,
+        "negative_divisor": 270,
+        "malformed": 271
+      },
+      "segments": {
+        "bool_mod": {
+          "id": 272,
+          "threshold": null
+        },
+        "float_mod": {
+          "id": 273,
+          "threshold": null
+        },
+        "negative_divisor": {
+          "id": 274,
+          "threshold": null
+        },
+        "malformed": {
+          "id": 275,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 79,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 79,
+        "name": "P-13 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 272,
+            "name": "bool_mod",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "MODULO",
+                    "value": "2|1",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 268,
+                  "name": "bool_mod",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 544,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "157052ca-2879-4978-9854-070373ddf2f5",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 273,
+            "name": "float_mod",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "MODULO",
+                    "value": "2|1.5",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 269,
+                  "name": "float_mod",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 546,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "6a2149ee-c0f6-4cd6-a6ae-50a36e04fe7f",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 274,
+            "name": "negative_divisor",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "MODULO",
+                    "value": "-2|-1",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 270,
+                  "name": "negative_divisor",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 548,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "499e1b40-ec6f-4a2d-b1d6-a9209f570941",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 275,
+            "name": "malformed",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "MODULO",
+                    "value": "bad",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 271,
+                  "name": "malformed",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 550,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "691ecab3-ce0a-40bd-a83a-d2816ffedb74",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 268,
+            "name": "bool_mod",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 543,
+          "feature_segment": null,
+          "featurestate_uuid": "27c34f17-7027-489b-85c8-ed52c4fe750e",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 269,
+            "name": "float_mod",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 545,
+          "feature_segment": null,
+          "featurestate_uuid": "382744a0-3758-43dc-aba8-f5af0863198b",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 270,
+            "name": "negative_divisor",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 547,
+          "feature_segment": null,
+          "featurestate_uuid": "7e1e897b-1ff5-4c76-8282-20b4799c0c98",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 271,
+            "name": "malformed",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 549,
+          "feature_segment": null,
+          "featurestate_uuid": "9164c4bd-3335-40df-85c2-2c58754273e5",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.348733+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-true\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": true}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-true\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":true,\"transient\":true}],\"flags\":[{\"id\":544,\"feature\":{\"id\":268,\"name\":\"bool_mod\",\"created_date\":\"2026-11-26T10:27:19.353074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":79,\"identity\":null,\"feature_segment\":263,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=bool_mod\",\"variant\":null},{\"id\":545,\"feature\":{\"id\":269,\"name\":\"float_mod\",\"created_date\":\"2026-11-26T10:27:19.381586Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":548,\"feature\":{\"id\":270,\"name\":\"negative_divisor\",\"created_date\":\"2026-11-26T10:27:19.411039Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":79,\"identity\":null,\"feature_segment\":265,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=negative_divisor\",\"variant\":null},{\"id\":549,\"feature\":{\"id\":271,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:19.440461Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-true",
+            "traits": {
+              "t": true
+            },
+            "key": "<redacted:environment-key>_s1-true"
+          },
+          "condition_operand_types": {
+            "t": "bool"
+          },
+          "segment_context_order": [
+            "bool_mod",
+            "float_mod",
+            "negative_divisor",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "bool_mod": {
+                "enabled": true,
+                "name": "bool_mod",
+                "reason": "TARGETING_MATCH; segment=bool_mod",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 268
+                }
+              },
+              "float_mod": {
+                "enabled": false,
+                "name": "float_mod",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 269
+                }
+              },
+              "negative_divisor": {
+                "enabled": true,
+                "name": "negative_divisor",
+                "reason": "TARGETING_MATCH; segment=negative_divisor",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 270
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 271
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "bool_mod",
+                "metadata": {
+                  "id": 272,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "negative_divisor",
+                "metadata": {
+                  "id": 274,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 268,
+              "feature_name": "bool_mod",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=bool_mod",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 269,
+              "feature_name": "float_mod",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 270,
+              "feature_name": "negative_divisor",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=negative_divisor",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 271,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "false",
+          "identifier": "s1-false",
+          "traits": {
+            "t": false
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-false\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": false}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-false\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":false,\"transient\":true}],\"flags\":[{\"id\":543,\"feature\":{\"id\":268,\"name\":\"bool_mod\",\"created_date\":\"2026-11-26T10:27:19.353074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":545,\"feature\":{\"id\":269,\"name\":\"float_mod\",\"created_date\":\"2026-11-26T10:27:19.381586Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":547,\"feature\":{\"id\":270,\"name\":\"negative_divisor\",\"created_date\":\"2026-11-26T10:27:19.411039Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":549,\"feature\":{\"id\":271,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:19.440461Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-false",
+            "traits": {
+              "t": false
+            },
+            "key": "<redacted:environment-key>_s1-false"
+          },
+          "condition_operand_types": {
+            "t": "bool"
+          },
+          "segment_context_order": [
+            "bool_mod",
+            "float_mod",
+            "negative_divisor",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "bool_mod": {
+                "enabled": false,
+                "name": "bool_mod",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 268
+                }
+              },
+              "float_mod": {
+                "enabled": false,
+                "name": "float_mod",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 269
+                }
+              },
+              "negative_divisor": {
+                "enabled": false,
+                "name": "negative_divisor",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 270
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 271
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 268,
+              "feature_name": "bool_mod",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 269,
+              "feature_name": "float_mod",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 270,
+              "feature_name": "negative_divisor",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 271,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "float",
+          "identifier": "s1-float",
+          "traits": {
+            "t": 3.5
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-float\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 3.5}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-float\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":3.5,\"transient\":true}],\"flags\":[{\"id\":543,\"feature\":{\"id\":268,\"name\":\"bool_mod\",\"created_date\":\"2026-11-26T10:27:19.353074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":546,\"feature\":{\"id\":269,\"name\":\"float_mod\",\"created_date\":\"2026-11-26T10:27:19.381586Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":79,\"identity\":null,\"feature_segment\":264,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=float_mod\",\"variant\":null},{\"id\":547,\"feature\":{\"id\":270,\"name\":\"negative_divisor\",\"created_date\":\"2026-11-26T10:27:19.411039Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":549,\"feature\":{\"id\":271,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:19.440461Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-float",
+            "traits": {
+              "t": 3.5
+            },
+            "key": "<redacted:environment-key>_s1-float"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "bool_mod",
+            "float_mod",
+            "negative_divisor",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "bool_mod": {
+                "enabled": false,
+                "name": "bool_mod",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 268
+                }
+              },
+              "float_mod": {
+                "enabled": true,
+                "name": "float_mod",
+                "reason": "TARGETING_MATCH; segment=float_mod",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 269
+                }
+              },
+              "negative_divisor": {
+                "enabled": false,
+                "name": "negative_divisor",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 270
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 271
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "float_mod",
+                "metadata": {
+                  "id": 273,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 268,
+              "feature_name": "bool_mod",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 269,
+              "feature_name": "float_mod",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=float_mod",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 270,
+              "feature_name": "negative_divisor",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 271,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 3
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-int\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 3}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-int\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":3,\"transient\":true}],\"flags\":[{\"id\":544,\"feature\":{\"id\":268,\"name\":\"bool_mod\",\"created_date\":\"2026-11-26T10:27:19.353074Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":79,\"identity\":null,\"feature_segment\":263,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=bool_mod\",\"variant\":null},{\"id\":545,\"feature\":{\"id\":269,\"name\":\"float_mod\",\"created_date\":\"2026-11-26T10:27:19.381586Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":548,\"feature\":{\"id\":270,\"name\":\"negative_divisor\",\"created_date\":\"2026-11-26T10:27:19.411039Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":79,\"identity\":null,\"feature_segment\":265,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=negative_divisor\",\"variant\":null},{\"id\":549,\"feature\":{\"id\":271,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:19.440461Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":79,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-int",
+            "traits": {
+              "t": 3
+            },
+            "key": "<redacted:environment-key>_s1-int"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "bool_mod",
+            "float_mod",
+            "negative_divisor",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "bool_mod": {
+                "enabled": true,
+                "name": "bool_mod",
+                "reason": "TARGETING_MATCH; segment=bool_mod",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 268
+                }
+              },
+              "float_mod": {
+                "enabled": false,
+                "name": "float_mod",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 269
+                }
+              },
+              "negative_divisor": {
+                "enabled": true,
+                "name": "negative_divisor",
+                "reason": "TARGETING_MATCH; segment=negative_divisor",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 270
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 271
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "bool_mod",
+                "metadata": {
+                  "id": 272,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "negative_divisor",
+                "metadata": {
+                  "id": 274,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 268,
+              "feature_name": "bool_mod",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=bool_mod",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 269,
+              "feature_name": "float_mod",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 270,
+              "feature_name": "negative_divisor",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=negative_divisor",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 271,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "fixture_name": "zero_divisor",
+    "fixture": {
+      "probe": "P-13",
+      "flags": [
+        {
+          "name": "zero_divisor",
+          "segments": [
+            {
+              "name": "zero_divisor",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "MODULO",
+                      "property": "t",
+                      "value": "0|0"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "zero_divisor",
+          "identifier": "s1-zero_divisor",
+          "traits": {
+            "t": 3
+          }
+        }
+      ],
+      "setup": "zero_divisor"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "zero_divisor": 272
+      },
+      "segments": {
+        "zero_divisor": {
+          "id": 276,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 80,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 80,
+        "name": "P-13 zero_divisor",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 276,
+            "name": "zero_divisor",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "MODULO",
+                    "value": "0|0",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 272,
+                  "name": "zero_divisor",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 552,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d294aba4-aaf1-4534-9aea-4889e60ddfe1",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 272,
+            "name": "zero_divisor",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 551,
+          "feature_segment": null,
+          "featurestate_uuid": "5a7735be-17e5-4807-aae0-6a5eafed323c",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.472130+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "zero_divisor",
+          "identifier": "s1-zero_divisor",
+          "traits": {
+            "t": 3
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-zero_divisor\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 3}]}",
+          "status": 500,
+          "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-zero_divisor",
+            "traits": {
+              "t": 3
+            },
+            "key": "<redacted:environment-key>_s1-zero_divisor"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "zero_divisor"
+          ],
+          "error": {
+            "type": "ZeroDivisionError",
+            "module": "builtins",
+            "message": "float modulo"
+          }
+        },
+        "python_sdk": {
+          "error": {
+            "type": "ZeroDivisionError",
+            "module": "builtins",
+            "message": "float modulo"
+          }
+        }
+      }
+    ]
+  }
+]

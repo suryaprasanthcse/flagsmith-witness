@@ -1,0 +1,2086 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-07",
+      "flags": [
+        {
+          "name": "gt_nine",
+          "segments": [
+            {
+              "name": "gt_nine",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "9"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "eq_ten",
+          "segments": [
+            {
+              "name": "eq_ten",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "10"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "eq_seven",
+          "segments": [
+            {
+              "name": "eq_seven",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "7"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gt_one",
+          "segments": [
+            {
+              "name": "gt_one",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "1"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "eq_float",
+          "segments": [
+            {
+              "name": "eq_float",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "1.5"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "regex_float",
+          "segments": [
+            {
+              "name": "regex_float",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "REGEX",
+                      "property": "t",
+                      "value": "^1\\.5$"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "plain",
+          "identifier": "s1-plain",
+          "traits": {
+            "t": "10"
+          }
+        },
+        {
+          "label": "lf",
+          "identifier": "s1-lf",
+          "traits": {
+            "t": "10\n"
+          }
+        },
+        {
+          "label": "space",
+          "identifier": "s1-space",
+          "traits": {
+            "t": " 10"
+          }
+        },
+        {
+          "label": "plus",
+          "identifier": "s1-plus",
+          "traits": {
+            "t": "+10"
+          }
+        },
+        {
+          "label": "underscore",
+          "identifier": "s1-underscore",
+          "traits": {
+            "t": "1_000"
+          }
+        },
+        {
+          "label": "leading_zero",
+          "identifier": "s1-leading_zero",
+          "traits": {
+            "t": "007"
+          }
+        },
+        {
+          "label": "decimal",
+          "identifier": "s1-decimal",
+          "traits": {
+            "t": "1.50"
+          }
+        },
+        {
+          "label": "number",
+          "identifier": "s1-number",
+          "traits": {
+            "t": 10
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "gt_nine": 251,
+        "eq_ten": 252,
+        "eq_seven": 253,
+        "gt_one": 254,
+        "eq_float": 255,
+        "regex_float": 256
+      },
+      "segments": {
+        "gt_nine": {
+          "id": 256,
+          "threshold": null
+        },
+        "eq_ten": {
+          "id": 257,
+          "threshold": null
+        },
+        "eq_seven": {
+          "id": 258,
+          "threshold": null
+        },
+        "gt_one": {
+          "id": 259,
+          "threshold": null
+        },
+        "eq_float": {
+          "id": 260,
+          "threshold": null
+        },
+        "regex_float": {
+          "id": 261,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 72,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 72,
+        "name": "P-07 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 256,
+            "name": "gt_nine",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "9",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 251,
+                  "name": "gt_nine",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 512,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "2e66f9c3-553d-414a-b379-15687fffffc3",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 257,
+            "name": "eq_ten",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "10",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 252,
+                  "name": "eq_ten",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 514,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "1e3cf430-05e5-4d49-b5c4-e9905de93ab0",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 258,
+            "name": "eq_seven",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "7",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 253,
+                  "name": "eq_seven",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 516,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "961773be-1220-410f-be03-93a81732991c",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 259,
+            "name": "gt_one",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "1",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 254,
+                  "name": "gt_one",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 518,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "5b606fd4-f4af-431e-8b71-00e50e40eaf2",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 260,
+            "name": "eq_float",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "1.5",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 255,
+                  "name": "eq_float",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 520,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "acb41e01-b6cd-4be9-b8aa-4fe8b623c67e",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 261,
+            "name": "regex_float",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "REGEX",
+                    "value": "^1\\.5$",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 256,
+                  "name": "regex_float",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 522,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "a012e711-6c59-4749-aded-cf26b3ab7182",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 251,
+            "name": "gt_nine",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 511,
+          "feature_segment": null,
+          "featurestate_uuid": "0b7a5947-e201-4466-b174-94d4314e4d43",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 252,
+            "name": "eq_ten",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 513,
+          "feature_segment": null,
+          "featurestate_uuid": "02fbde17-f8f1-408b-af6d-aa0d3dc2d180",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 253,
+            "name": "eq_seven",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 515,
+          "feature_segment": null,
+          "featurestate_uuid": "3279b3f5-b10b-45e9-bef7-f0e515cf6d25",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 254,
+            "name": "gt_one",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 517,
+          "feature_segment": null,
+          "featurestate_uuid": "6c9250fb-271a-4ddd-9737-ff02e6e89051",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 255,
+            "name": "eq_float",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 519,
+          "feature_segment": null,
+          "featurestate_uuid": "533d2256-c425-4766-984c-14b8d1e933ee",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 256,
+            "name": "regex_float",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 521,
+          "feature_segment": null,
+          "featurestate_uuid": "fb9e656d-f3de-4f0d-8300-ad63edbc099d",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:18.745020+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "plain",
+          "identifier": "s1-plain",
+          "traits": {
+            "t": "10"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-plain\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"10\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-plain\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"10\",\"transient\":true}],\"flags\":[{\"id\":512,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":248,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_nine\",\"variant\":null},{\"id\":514,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":249,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=eq_ten\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-plain",
+            "traits": {
+              "t": "10"
+            },
+            "key": "<redacted:environment-key>_s1-plain"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": true,
+                "name": "gt_nine",
+                "reason": "TARGETING_MATCH; segment=gt_nine",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": true,
+                "name": "eq_ten",
+                "reason": "TARGETING_MATCH; segment=eq_ten",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "gt_nine",
+                "metadata": {
+                  "id": 256,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "eq_ten",
+                "metadata": {
+                  "id": 257,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_nine",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=eq_ten",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "lf",
+          "identifier": "s1-lf",
+          "traits": {
+            "t": "10\n"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-lf\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"10\\n\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-lf\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"10\\n\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-lf",
+            "traits": {
+              "t": "10\n"
+            },
+            "key": "<redacted:environment-key>_s1-lf"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "space",
+          "identifier": "s1-space",
+          "traits": {
+            "t": " 10"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-space\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \" 10\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-space\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\" 10\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":517,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-space",
+            "traits": {
+              "t": " 10"
+            },
+            "key": "<redacted:environment-key>_s1-space"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": false,
+                "name": "gt_one",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "plus",
+          "identifier": "s1-plus",
+          "traits": {
+            "t": "+10"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-plus\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"+10\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-plus\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"+10\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":517,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-plus",
+            "traits": {
+              "t": "+10"
+            },
+            "key": "<redacted:environment-key>_s1-plus"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": false,
+                "name": "gt_one",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "underscore",
+          "identifier": "s1-underscore",
+          "traits": {
+            "t": "1_000"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-underscore\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"1_000\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-underscore\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"1_000\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-underscore",
+            "traits": {
+              "t": "1_000"
+            },
+            "key": "<redacted:environment-key>_s1-underscore"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "leading_zero",
+          "identifier": "s1-leading_zero",
+          "traits": {
+            "t": "007"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-leading_zero\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"007\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-leading_zero\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"007\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":516,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":250,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=eq_seven\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-leading_zero",
+            "traits": {
+              "t": "007"
+            },
+            "key": "<redacted:environment-key>_s1-leading_zero"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": true,
+                "name": "eq_seven",
+                "reason": "TARGETING_MATCH; segment=eq_seven",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "eq_seven",
+                "metadata": {
+                  "id": 258,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=eq_seven",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "decimal",
+          "identifier": "s1-decimal",
+          "traits": {
+            "t": "1.50"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-decimal\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"1.50\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-decimal\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"1.50\",\"transient\":true}],\"flags\":[{\"id\":511,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":513,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":520,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":252,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=eq_float\",\"variant\":null},{\"id\":522,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":253,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=regex_float\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-decimal",
+            "traits": {
+              "t": "1.50"
+            },
+            "key": "<redacted:environment-key>_s1-decimal"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": false,
+                "name": "gt_nine",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": false,
+                "name": "eq_ten",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": true,
+                "name": "eq_float",
+                "reason": "TARGETING_MATCH; segment=eq_float",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": true,
+                "name": "regex_float",
+                "reason": "TARGETING_MATCH; segment=regex_float",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "eq_float",
+                "metadata": {
+                  "id": 260,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "regex_float",
+                "metadata": {
+                  "id": 261,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=eq_float",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=regex_float",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "number",
+          "identifier": "s1-number",
+          "traits": {
+            "t": 10
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-number\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 10}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-number\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":10,\"transient\":true}],\"flags\":[{\"id\":512,\"feature\":{\"id\":251,\"name\":\"gt_nine\",\"created_date\":\"2026-11-26T10:27:18.749616Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":248,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_nine\",\"variant\":null},{\"id\":514,\"feature\":{\"id\":252,\"name\":\"eq_ten\",\"created_date\":\"2026-11-26T10:27:18.777894Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":249,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=eq_ten\",\"variant\":null},{\"id\":515,\"feature\":{\"id\":253,\"name\":\"eq_seven\",\"created_date\":\"2026-11-26T10:27:18.806553Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":518,\"feature\":{\"id\":254,\"name\":\"gt_one\",\"created_date\":\"2026-11-26T10:27:18.835964Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":72,\"identity\":null,\"feature_segment\":251,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=gt_one\",\"variant\":null},{\"id\":519,\"feature\":{\"id\":255,\"name\":\"eq_float\",\"created_date\":\"2026-11-26T10:27:18.867946Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":521,\"feature\":{\"id\":256,\"name\":\"regex_float\",\"created_date\":\"2026-11-26T10:27:18.895194Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":72,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-number",
+            "traits": {
+              "t": 10
+            },
+            "key": "<redacted:environment-key>_s1-number"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "gt_nine",
+            "eq_ten",
+            "eq_seven",
+            "gt_one",
+            "eq_float",
+            "regex_float"
+          ],
+          "result": {
+            "flags": {
+              "gt_nine": {
+                "enabled": true,
+                "name": "gt_nine",
+                "reason": "TARGETING_MATCH; segment=gt_nine",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 251
+                }
+              },
+              "eq_ten": {
+                "enabled": true,
+                "name": "eq_ten",
+                "reason": "TARGETING_MATCH; segment=eq_ten",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 252
+                }
+              },
+              "eq_seven": {
+                "enabled": false,
+                "name": "eq_seven",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 253
+                }
+              },
+              "gt_one": {
+                "enabled": true,
+                "name": "gt_one",
+                "reason": "TARGETING_MATCH; segment=gt_one",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 254
+                }
+              },
+              "eq_float": {
+                "enabled": false,
+                "name": "eq_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 255
+                }
+              },
+              "regex_float": {
+                "enabled": false,
+                "name": "regex_float",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 256
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "gt_nine",
+                "metadata": {
+                  "id": 256,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "eq_ten",
+                "metadata": {
+                  "id": 257,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "gt_one",
+                "metadata": {
+                  "id": 259,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 251,
+              "feature_name": "gt_nine",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_nine",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 252,
+              "feature_name": "eq_ten",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=eq_ten",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 253,
+              "feature_name": "eq_seven",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 254,
+              "feature_name": "gt_one",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=gt_one",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 255,
+              "feature_name": "eq_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 256,
+              "feature_name": "regex_float",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ],
+    "api_mapper_diagnostic": [
+      {
+        "label": "plain",
+        "trait_input_to_engine": {
+          "t": "10"
+        },
+        "engine_condition_operand": 10,
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "lf",
+        "trait_input_to_engine": {
+          "t": "10\n"
+        },
+        "engine_condition_operand": "10\n",
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "space",
+        "trait_input_to_engine": {
+          "t": " 10"
+        },
+        "engine_condition_operand": " 10",
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "plus",
+        "trait_input_to_engine": {
+          "t": "+10"
+        },
+        "engine_condition_operand": "+10",
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "underscore",
+        "trait_input_to_engine": {
+          "t": "1_000"
+        },
+        "engine_condition_operand": "1_000",
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "leading_zero",
+        "trait_input_to_engine": {
+          "t": "007"
+        },
+        "engine_condition_operand": 7,
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "decimal",
+        "trait_input_to_engine": {
+          "t": "1.50"
+        },
+        "engine_condition_operand": 1.5,
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      },
+      {
+        "label": "number",
+        "trait_input_to_engine": {
+          "t": 10
+        },
+        "engine_condition_operand": 10,
+        "segment_context_order": [
+          "gt_nine",
+          "eq_ten",
+          "eq_seven",
+          "gt_one",
+          "eq_float",
+          "regex_float"
+        ]
+      }
+    ]
+  }
+]

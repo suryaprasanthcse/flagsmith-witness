@@ -1,0 +1,2105 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-18",
+      "flags": [
+        {
+          "name": "set",
+          "segments": [
+            {
+              "name": "set",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IS_SET",
+                      "property": "t",
+                      "value": ""
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "missing",
+          "segments": [
+            {
+              "name": "missing",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IS_NOT_SET",
+                      "property": "t",
+                      "value": ""
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "object_string",
+          "segments": [
+            {
+              "name": "object_string",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "{'a': 1}"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "object_numeric",
+          "segments": [
+            {
+              "name": "object_numeric",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "10"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "array_string",
+          "segments": [
+            {
+              "name": "array_string",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "[1, 2]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wide_int_equal",
+          "segments": [
+            {
+              "name": "wide_int_equal",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "1208925819614629174706177"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wide_int_gt",
+          "segments": [
+            {
+              "name": "wide_int_gt",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "1208925819614629174706176"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "null",
+          "identifier": "s1-null",
+          "traits": {
+            "t": null
+          }
+        },
+        {
+          "label": "object",
+          "identifier": "s1-object",
+          "traits": {
+            "t": {
+              "a": 1
+            }
+          }
+        },
+        {
+          "label": "object_value_wrapper",
+          "identifier": "s1-object_value_wrapper",
+          "traits": {
+            "t": {
+              "value": "10"
+            }
+          }
+        },
+        {
+          "label": "array",
+          "identifier": "s1-array",
+          "traits": {
+            "t": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "label": "wide_int",
+          "identifier": "s1-wide_int",
+          "traits": {
+            "t": 1208925819614629174706177
+          }
+        },
+        {
+          "label": "nan",
+          "identifier": "s1-nan",
+          "traits": {},
+          "json_token": "NaN"
+        },
+        {
+          "label": "infinity",
+          "identifier": "s1-infinity",
+          "traits": {},
+          "json_token": "Infinity"
+        },
+        {
+          "label": "negative_infinity",
+          "identifier": "s1-negative_infinity",
+          "traits": {},
+          "json_token": "-Infinity"
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "set": 290,
+        "missing": 291,
+        "object_string": 292,
+        "object_numeric": 293,
+        "array_string": 294,
+        "wide_int_equal": 295,
+        "wide_int_gt": 296
+      },
+      "segments": {
+        "set": {
+          "id": 294,
+          "threshold": null
+        },
+        "missing": {
+          "id": 295,
+          "threshold": null
+        },
+        "object_string": {
+          "id": 296,
+          "threshold": null
+        },
+        "object_numeric": {
+          "id": 297,
+          "threshold": null
+        },
+        "array_string": {
+          "id": 298,
+          "threshold": null
+        },
+        "wide_int_equal": {
+          "id": 299,
+          "threshold": null
+        },
+        "wide_int_gt": {
+          "id": 300,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 86,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 86,
+        "name": "P-18 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 294,
+            "name": "set",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IS_SET",
+                    "value": "",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 290,
+                  "name": "set",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 590,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "857c2905-11e0-4b55-86b5-1aaa127311bc",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 295,
+            "name": "missing",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IS_NOT_SET",
+                    "value": "",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 291,
+                  "name": "missing",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 592,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "bd3532d6-9be9-4e8b-9963-49752ecad3b5",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 296,
+            "name": "object_string",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "{'a': 1}",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 292,
+                  "name": "object_string",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 594,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d4f49995-937d-4e51-8edb-dca64bde7819",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 297,
+            "name": "object_numeric",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "10",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 293,
+                  "name": "object_numeric",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 596,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "63576503-5650-4c3c-80b8-f92f5cd390e6",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 298,
+            "name": "array_string",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "[1, 2]",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 294,
+                  "name": "array_string",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 598,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "76fb480a-3b97-4e87-baa0-7d2cebd88a5e",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 299,
+            "name": "wide_int_equal",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "1208925819614629174706177",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 295,
+                  "name": "wide_int_equal",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 600,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d1d1f81d-1dc4-491d-9436-bdef50611a2f",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 300,
+            "name": "wide_int_gt",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "1208925819614629174706176",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 296,
+                  "name": "wide_int_gt",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 602,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "6816ec6c-7c47-4d78-96be-95c5de2bcf51",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 290,
+            "name": "set",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 589,
+          "feature_segment": null,
+          "featurestate_uuid": "c6b054b6-f1a7-4830-b01d-4961bfbc4acc",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 291,
+            "name": "missing",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 591,
+          "feature_segment": null,
+          "featurestate_uuid": "ade93df9-87d9-4788-a20b-4f19b29db0ce",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 292,
+            "name": "object_string",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 593,
+          "feature_segment": null,
+          "featurestate_uuid": "a16b4f15-9234-4b39-a4ca-48ec8763eb52",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 293,
+            "name": "object_numeric",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 595,
+          "feature_segment": null,
+          "featurestate_uuid": "dd015b38-9fc5-40bd-b380-e6162f161d14",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 294,
+            "name": "array_string",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 597,
+          "feature_segment": null,
+          "featurestate_uuid": "5c863c72-ee29-4f37-b3d5-ac771b6bf47e",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 295,
+            "name": "wide_int_equal",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 599,
+          "feature_segment": null,
+          "featurestate_uuid": "40c14776-2130-4e1e-9eaf-1986e9cda437",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 296,
+            "name": "wide_int_gt",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 601,
+          "feature_segment": null,
+          "featurestate_uuid": "12e56f1f-3396-4773-9491-22aed6cf4035",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:20.084411+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "null",
+          "identifier": "s1-null",
+          "traits": {
+            "t": null
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-null\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": null}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-null\",\"traits\":[],\"flags\":[{\"id\":589,\"feature\":{\"id\":290,\"name\":\"set\",\"created_date\":\"2026-11-26T10:27:20.088689Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":592,\"feature\":{\"id\":291,\"name\":\"missing\",\"created_date\":\"2026-11-26T10:27:20.119025Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":286,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=missing\",\"variant\":null},{\"id\":593,\"feature\":{\"id\":292,\"name\":\"object_string\",\"created_date\":\"2026-11-26T10:27:20.148205Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":595,\"feature\":{\"id\":293,\"name\":\"object_numeric\",\"created_date\":\"2026-11-26T10:27:20.177655Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":597,\"feature\":{\"id\":294,\"name\":\"array_string\",\"created_date\":\"2026-11-26T10:27:20.206414Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":599,\"feature\":{\"id\":295,\"name\":\"wide_int_equal\",\"created_date\":\"2026-11-26T10:27:20.237583Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":601,\"feature\":{\"id\":296,\"name\":\"wide_int_gt\",\"created_date\":\"2026-11-26T10:27:20.268420Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-null",
+            "traits": {
+              "t": null
+            },
+            "key": "<redacted:environment-key>_s1-null"
+          },
+          "condition_operand_types": {
+            "t": "NoneType"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": false,
+                "name": "set",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": true,
+                "name": "missing",
+                "reason": "TARGETING_MATCH; segment=missing",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": false,
+                "name": "wide_int_gt",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "missing",
+                "metadata": {
+                  "id": 295,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=missing",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": null,
+          "type": "NoneType"
+        }
+      },
+      {
+        "input": {
+          "label": "object",
+          "identifier": "s1-object",
+          "traits": {
+            "t": {
+              "a": 1
+            }
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-object\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": {\"a\": 1}}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-object\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"{'a': 1}\",\"transient\":true}],\"flags\":[{\"id\":590,\"feature\":{\"id\":290,\"name\":\"set\",\"created_date\":\"2026-11-26T10:27:20.088689Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":285,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=set\",\"variant\":null},{\"id\":591,\"feature\":{\"id\":291,\"name\":\"missing\",\"created_date\":\"2026-11-26T10:27:20.119025Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":594,\"feature\":{\"id\":292,\"name\":\"object_string\",\"created_date\":\"2026-11-26T10:27:20.148205Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":287,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=object_string\",\"variant\":null},{\"id\":595,\"feature\":{\"id\":293,\"name\":\"object_numeric\",\"created_date\":\"2026-11-26T10:27:20.177655Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":597,\"feature\":{\"id\":294,\"name\":\"array_string\",\"created_date\":\"2026-11-26T10:27:20.206414Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":599,\"feature\":{\"id\":295,\"name\":\"wide_int_equal\",\"created_date\":\"2026-11-26T10:27:20.237583Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":602,\"feature\":{\"id\":296,\"name\":\"wide_int_gt\",\"created_date\":\"2026-11-26T10:27:20.268420Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":291,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=wide_int_gt\",\"variant\":null}]}"
+        },
+        "engine": {
+          "error": {
+            "type": "KeyError",
+            "module": "builtins",
+            "message": "'value'"
+          }
+        },
+        "python_sdk": {
+          "error": {
+            "type": "KeyError",
+            "module": "builtins",
+            "message": "'value'"
+          }
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": "{'a': 1}",
+          "type": "str"
+        }
+      },
+      {
+        "input": {
+          "label": "object_value_wrapper",
+          "identifier": "s1-object_value_wrapper",
+          "traits": {
+            "t": {
+              "value": "10"
+            }
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-object_value_wrapper\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": {\"value\": \"10\"}}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-object_value_wrapper\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"{'value': '10'}\",\"transient\":true}],\"flags\":[{\"id\":590,\"feature\":{\"id\":290,\"name\":\"set\",\"created_date\":\"2026-11-26T10:27:20.088689Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":285,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=set\",\"variant\":null},{\"id\":591,\"feature\":{\"id\":291,\"name\":\"missing\",\"created_date\":\"2026-11-26T10:27:20.119025Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":593,\"feature\":{\"id\":292,\"name\":\"object_string\",\"created_date\":\"2026-11-26T10:27:20.148205Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":595,\"feature\":{\"id\":293,\"name\":\"object_numeric\",\"created_date\":\"2026-11-26T10:27:20.177655Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":597,\"feature\":{\"id\":294,\"name\":\"array_string\",\"created_date\":\"2026-11-26T10:27:20.206414Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":599,\"feature\":{\"id\":295,\"name\":\"wide_int_equal\",\"created_date\":\"2026-11-26T10:27:20.237583Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":602,\"feature\":{\"id\":296,\"name\":\"wide_int_gt\",\"created_date\":\"2026-11-26T10:27:20.268420Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":291,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=wide_int_gt\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-object_value_wrapper",
+            "traits": {
+              "t": "10"
+            },
+            "key": "<redacted:environment-key>_s1-object_value_wrapper"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": true,
+                "name": "object_numeric",
+                "reason": "TARGETING_MATCH; segment=object_numeric",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": false,
+                "name": "wide_int_gt",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "object_numeric",
+                "metadata": {
+                  "id": 297,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=object_numeric",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": "{'value': '10'}",
+          "type": "str"
+        }
+      },
+      {
+        "input": {
+          "label": "array",
+          "identifier": "s1-array",
+          "traits": {
+            "t": [
+              1,
+              2
+            ]
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-array\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": [1, 2]}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-array\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"[1, 2]\",\"transient\":true}],\"flags\":[{\"id\":590,\"feature\":{\"id\":290,\"name\":\"set\",\"created_date\":\"2026-11-26T10:27:20.088689Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":285,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=set\",\"variant\":null},{\"id\":591,\"feature\":{\"id\":291,\"name\":\"missing\",\"created_date\":\"2026-11-26T10:27:20.119025Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":593,\"feature\":{\"id\":292,\"name\":\"object_string\",\"created_date\":\"2026-11-26T10:27:20.148205Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":595,\"feature\":{\"id\":293,\"name\":\"object_numeric\",\"created_date\":\"2026-11-26T10:27:20.177655Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":598,\"feature\":{\"id\":294,\"name\":\"array_string\",\"created_date\":\"2026-11-26T10:27:20.206414Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":289,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=array_string\",\"variant\":null},{\"id\":599,\"feature\":{\"id\":295,\"name\":\"wide_int_equal\",\"created_date\":\"2026-11-26T10:27:20.237583Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":602,\"feature\":{\"id\":296,\"name\":\"wide_int_gt\",\"created_date\":\"2026-11-26T10:27:20.268420Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":291,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=wide_int_gt\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-array",
+            "traits": {
+              "t": [
+                1,
+                2
+              ]
+            },
+            "key": "<redacted:environment-key>_s1-array"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": true,
+                "name": "array_string",
+                "reason": "TARGETING_MATCH; segment=array_string",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": true,
+                "name": "wide_int_gt",
+                "reason": "TARGETING_MATCH; segment=wide_int_gt",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "array_string",
+                "metadata": {
+                  "id": 298,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "wide_int_gt",
+                "metadata": {
+                  "id": 300,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=array_string",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=wide_int_gt",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": "[1, 2]",
+          "type": "str"
+        }
+      },
+      {
+        "input": {
+          "label": "wide_int",
+          "identifier": "s1-wide_int",
+          "traits": {
+            "t": 1208925819614629174706177
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-wide_int\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 1208925819614629174706177}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-wide_int\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":1208925819614629174706177,\"transient\":true}],\"flags\":[{\"id\":590,\"feature\":{\"id\":290,\"name\":\"set\",\"created_date\":\"2026-11-26T10:27:20.088689Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":285,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=set\",\"variant\":null},{\"id\":591,\"feature\":{\"id\":291,\"name\":\"missing\",\"created_date\":\"2026-11-26T10:27:20.119025Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":593,\"feature\":{\"id\":292,\"name\":\"object_string\",\"created_date\":\"2026-11-26T10:27:20.148205Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":595,\"feature\":{\"id\":293,\"name\":\"object_numeric\",\"created_date\":\"2026-11-26T10:27:20.177655Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":597,\"feature\":{\"id\":294,\"name\":\"array_string\",\"created_date\":\"2026-11-26T10:27:20.206414Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":86,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":600,\"feature\":{\"id\":295,\"name\":\"wide_int_equal\",\"created_date\":\"2026-11-26T10:27:20.237583Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":290,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=wide_int_equal\",\"variant\":null},{\"id\":602,\"feature\":{\"id\":296,\"name\":\"wide_int_gt\",\"created_date\":\"2026-11-26T10:27:20.268420Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":86,\"identity\":null,\"feature_segment\":291,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=wide_int_gt\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-wide_int",
+            "traits": {
+              "t": 1208925819614629174706177
+            },
+            "key": "<redacted:environment-key>_s1-wide_int"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": true,
+                "name": "wide_int_equal",
+                "reason": "TARGETING_MATCH; segment=wide_int_equal",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": true,
+                "name": "wide_int_gt",
+                "reason": "TARGETING_MATCH; segment=wide_int_gt",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "wide_int_equal",
+                "metadata": {
+                  "id": 299,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "wide_int_gt",
+                "metadata": {
+                  "id": 300,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=wide_int_equal",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=wide_int_gt",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": 1208925819614629174706177,
+          "type": "int"
+        }
+      },
+      {
+        "input": {
+          "label": "nan",
+          "identifier": "s1-nan",
+          "traits": {},
+          "json_token": "NaN"
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-nan\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": NaN}]}",
+          "status": 400,
+          "body": "{\"detail\":\"JSON parse error - Out of range float values are not JSON compliant: 'NaN'\"}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-nan",
+            "traits": {
+              "t": {
+                "nonfinite_float": "nan"
+              }
+            },
+            "key": "<redacted:environment-key>_s1-nan"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": false,
+                "name": "wide_int_gt",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": {
+            "nonfinite_float": "nan"
+          },
+          "type": "float"
+        }
+      },
+      {
+        "input": {
+          "label": "infinity",
+          "identifier": "s1-infinity",
+          "traits": {},
+          "json_token": "Infinity"
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-infinity\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": Infinity}]}",
+          "status": 400,
+          "body": "{\"detail\":\"JSON parse error - Out of range float values are not JSON compliant: 'Infinity'\"}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-infinity",
+            "traits": {
+              "t": {
+                "nonfinite_float": "inf"
+              }
+            },
+            "key": "<redacted:environment-key>_s1-infinity"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": true,
+                "name": "wide_int_gt",
+                "reason": "TARGETING_MATCH; segment=wide_int_gt",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "wide_int_gt",
+                "metadata": {
+                  "id": 300,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=wide_int_gt",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": {
+            "nonfinite_float": "inf"
+          },
+          "type": "float"
+        }
+      },
+      {
+        "input": {
+          "label": "negative_infinity",
+          "identifier": "s1-negative_infinity",
+          "traits": {},
+          "json_token": "-Infinity"
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-negative_infinity\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": -Infinity}]}",
+          "status": 400,
+          "body": "{\"detail\":\"JSON parse error - Out of range float values are not JSON compliant: '-Infinity'\"}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-negative_infinity",
+            "traits": {
+              "t": {
+                "nonfinite_float": "-inf"
+              }
+            },
+            "key": "<redacted:environment-key>_s1-negative_infinity"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "set",
+            "missing",
+            "object_string",
+            "object_numeric",
+            "array_string",
+            "wide_int_equal",
+            "wide_int_gt"
+          ],
+          "result": {
+            "flags": {
+              "set": {
+                "enabled": true,
+                "name": "set",
+                "reason": "TARGETING_MATCH; segment=set",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 290
+                }
+              },
+              "missing": {
+                "enabled": false,
+                "name": "missing",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 291
+                }
+              },
+              "object_string": {
+                "enabled": false,
+                "name": "object_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 292
+                }
+              },
+              "object_numeric": {
+                "enabled": false,
+                "name": "object_numeric",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 293
+                }
+              },
+              "array_string": {
+                "enabled": false,
+                "name": "array_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 294
+                }
+              },
+              "wide_int_equal": {
+                "enabled": false,
+                "name": "wide_int_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 295
+                }
+              },
+              "wide_int_gt": {
+                "enabled": false,
+                "name": "wide_int_gt",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 296
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "set",
+                "metadata": {
+                  "id": 294,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 290,
+              "feature_name": "set",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=set",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 291,
+              "feature_name": "missing",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 292,
+              "feature_name": "object_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 293,
+              "feature_name": "object_numeric",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 294,
+              "feature_name": "array_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 295,
+              "feature_name": "wide_int_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 296,
+              "feature_name": "wide_int_gt",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "raw_engine_mapper_diagnostic": {
+          "value": {
+            "nonfinite_float": "-inf"
+          },
+          "type": "float"
+        }
+      }
+    ]
+  }
+]

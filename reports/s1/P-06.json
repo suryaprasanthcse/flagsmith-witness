@@ -1,0 +1,490 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-06",
+      "flags": [
+        {
+          "name": "bad_not_equal",
+          "segments": [
+            {
+              "name": "bad_not_equal",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "NOT_EQUAL",
+                      "property": "t",
+                      "value": "abc"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bad_ordering",
+          "segments": [
+            {
+              "name": "bad_ordering",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "GREATER_THAN",
+                      "property": "t",
+                      "value": "7.5"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "int_whitespace",
+          "segments": [
+            {
+              "name": "int_whitespace",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": " 10\n"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "int_underscore",
+          "segments": [
+            {
+              "name": "int_underscore",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "1_0"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 10
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "bad_not_equal": 247,
+        "bad_ordering": 248,
+        "int_whitespace": 249,
+        "int_underscore": 250
+      },
+      "segments": {
+        "bad_not_equal": {
+          "id": 252,
+          "threshold": null
+        },
+        "bad_ordering": {
+          "id": 253,
+          "threshold": null
+        },
+        "int_whitespace": {
+          "id": 254,
+          "threshold": null
+        },
+        "int_underscore": {
+          "id": 255,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 71,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 71,
+        "name": "P-06 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 252,
+            "name": "bad_not_equal",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "NOT_EQUAL",
+                    "value": "abc",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 247,
+                  "name": "bad_not_equal",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 504,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "df9ef986-7e61-494d-b87b-dc0dd50bb536",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 253,
+            "name": "bad_ordering",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "GREATER_THAN",
+                    "value": "7.5",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 248,
+                  "name": "bad_ordering",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 506,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "8f767d02-54de-46f2-a1f7-2b92c103b2b0",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 254,
+            "name": "int_whitespace",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": " 10\n",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 249,
+                  "name": "int_whitespace",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 508,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d1334bf2-72f4-42b9-b6c3-c37f549cedc9",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 255,
+            "name": "int_underscore",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "1_0",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 250,
+                  "name": "int_underscore",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 510,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "4eb78754-1fbd-4935-8844-44829922c9d3",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 247,
+            "name": "bad_not_equal",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 503,
+          "feature_segment": null,
+          "featurestate_uuid": "d24402de-2131-40bb-803c-e4fb5b39a042",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 248,
+            "name": "bad_ordering",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 505,
+          "feature_segment": null,
+          "featurestate_uuid": "932a9df6-46c2-42d6-9316-8788d79a5574",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 249,
+            "name": "int_whitespace",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 507,
+          "feature_segment": null,
+          "featurestate_uuid": "b3241344-ade9-4b5a-84f7-add647950713",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 250,
+            "name": "int_underscore",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 509,
+          "feature_segment": null,
+          "featurestate_uuid": "8beb3af3-b80d-467d-a65f-5d152b6bafcc",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:18.602019+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 10
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-int\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 10}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-int\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":10,\"transient\":true}],\"flags\":[{\"id\":503,\"feature\":{\"id\":247,\"name\":\"bad_not_equal\",\"created_date\":\"2026-11-26T10:27:18.606151Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":71,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":505,\"feature\":{\"id\":248,\"name\":\"bad_ordering\",\"created_date\":\"2026-11-26T10:27:18.635652Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":71,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":508,\"feature\":{\"id\":249,\"name\":\"int_whitespace\",\"created_date\":\"2026-11-26T10:27:18.667999Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":71,\"identity\":null,\"feature_segment\":246,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=int_whitespace\",\"variant\":null},{\"id\":510,\"feature\":{\"id\":250,\"name\":\"int_underscore\",\"created_date\":\"2026-11-26T10:27:18.704443Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":71,\"identity\":null,\"feature_segment\":247,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=int_underscore\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-int",
+            "traits": {
+              "t": 10
+            },
+            "key": "<redacted:environment-key>_s1-int"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "bad_not_equal",
+            "bad_ordering",
+            "int_whitespace",
+            "int_underscore"
+          ],
+          "result": {
+            "flags": {
+              "bad_not_equal": {
+                "enabled": false,
+                "name": "bad_not_equal",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 247
+                }
+              },
+              "bad_ordering": {
+                "enabled": false,
+                "name": "bad_ordering",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 248
+                }
+              },
+              "int_whitespace": {
+                "enabled": true,
+                "name": "int_whitespace",
+                "reason": "TARGETING_MATCH; segment=int_whitespace",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 249
+                }
+              },
+              "int_underscore": {
+                "enabled": true,
+                "name": "int_underscore",
+                "reason": "TARGETING_MATCH; segment=int_underscore",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 250
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "int_whitespace",
+                "metadata": {
+                  "id": 254,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "int_underscore",
+                "metadata": {
+                  "id": 255,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 247,
+              "feature_name": "bad_not_equal",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 248,
+              "feature_name": "bad_ordering",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 249,
+              "feature_name": "int_whitespace",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=int_whitespace",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 250,
+              "feature_name": "int_underscore",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=int_underscore",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

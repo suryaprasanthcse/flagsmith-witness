@@ -1,0 +1,559 @@
+[
+  {
+    "fixture_name": "identity_override",
+    "fixture": {
+      "probe": "P-17",
+      "flags": [
+        {
+          "name": "override",
+          "segments": [
+            {
+              "name": "override",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "stored",
+          "identifier": "s1-stored",
+          "traits": {
+            "t": "request"
+          }
+        },
+        {
+          "label": "new",
+          "identifier": "s1-new",
+          "traits": {}
+        }
+      ],
+      "setup": "identity_override"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "override": 288
+      },
+      "segments": {
+        "override": {
+          "id": 292,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 84,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 84,
+        "name": "P-17 identity_override",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 292,
+            "name": "override",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 288,
+                  "name": "override",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 584,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "a552a6fb-0014-429b-a841-9b78e389f32f",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 288,
+            "name": "override",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 583,
+          "feature_segment": null,
+          "featurestate_uuid": "1efedbe9-779e-4cb6-afb5-8bdf5bf54516",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [
+        {
+          "identifier": "s1-stored",
+          "environment_api_key": "<redacted:environment-key>",
+          "created_date": "2026-11-26T10:27:20.022984+00:00",
+          "identity_features": [
+            {
+              "feature": {
+                "id": 288,
+                "name": "override",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 585,
+              "feature_segment": null,
+              "featurestate_uuid": "691416e0-1d1f-46a4-a136-19b606db893c",
+              "feature_state_value": "identity",
+              "multivariate_feature_state_values": []
+            }
+          ],
+          "identity_traits": [],
+          "identity_uuid": "05ea5164-6a41-44c6-a69b-dda565dacd87",
+          "django_id": 19,
+          "dashboard_alias": null,
+          "composite_key": "<redacted:environment-key>_s1-stored"
+        }
+      ],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.991562+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "stored",
+          "identifier": "s1-stored",
+          "traits": {
+            "t": "request"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-stored\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"request\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-stored\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"request\",\"transient\":true}],\"flags\":[{\"id\":585,\"feature\":{\"id\":288,\"name\":\"override\",\"created_date\":\"2026-11-26T10:27:19.996101Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":84,\"identity\":19,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-stored",
+            "traits": {
+              "t": "request"
+            },
+            "key": "<redacted:environment-key>_s1-stored"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "override",
+            "identity_overrides"
+          ],
+          "result": {
+            "flags": {
+              "override": {
+                "enabled": true,
+                "name": "override",
+                "reason": "TARGETING_MATCH; segment=identity_overrides",
+                "value": "identity",
+                "variant": null,
+                "metadata": {
+                  "id": 288
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "override",
+                "metadata": {
+                  "id": 292,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "identity_overrides",
+                "metadata": {
+                  "source": "identity_overrides"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "identity",
+              "feature_id": 288,
+              "feature_name": "override",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=identity_overrides",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "new",
+          "identifier": "s1-new",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-new\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-new\",\"traits\":[],\"flags\":[{\"id\":584,\"feature\":{\"id\":288,\"name\":\"override\",\"created_date\":\"2026-11-26T10:27:19.996101Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":84,\"identity\":null,\"feature_segment\":283,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=override\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-new",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-new"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "override"
+          ],
+          "result": {
+            "flags": {
+              "override": {
+                "enabled": true,
+                "name": "override",
+                "reason": "TARGETING_MATCH; segment=override",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 288
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "override",
+                "metadata": {
+                  "id": 292,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 288,
+              "feature_name": "override",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=override",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ],
+    "storage_after_requests": [
+      {
+        "identifier": "s1-stored",
+        "traits": {
+          "t": "stored"
+        }
+      }
+    ]
+  },
+  {
+    "fixture_name": "identity_override_document_off",
+    "fixture": {
+      "probe": "P-17",
+      "flags": [
+        {
+          "name": "override",
+          "segments": [
+            {
+              "name": "override",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "stored",
+          "identifier": "s1-stored",
+          "traits": {
+            "t": "request"
+          }
+        },
+        {
+          "label": "new",
+          "identifier": "s1-new",
+          "traits": {}
+        }
+      ],
+      "setup": "identity_override_document_off"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "override": 289
+      },
+      "segments": {
+        "override": {
+          "id": 293,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 85,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 85,
+        "name": "P-17 identity_override_document_off",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 293,
+            "name": "override",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 289,
+                  "name": "override",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 587,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d0d4bc15-8ab4-4d58-8874-6d9433181dee",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 289,
+            "name": "override",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 586,
+          "feature_segment": null,
+          "featurestate_uuid": "77070613-7e17-496f-813f-63feb50d0151",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:20.035805+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": false
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "stored",
+          "identifier": "s1-stored",
+          "traits": {
+            "t": "request"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-stored\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"request\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-stored\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"request\",\"transient\":true}],\"flags\":[{\"id\":588,\"feature\":{\"id\":289,\"name\":\"override\",\"created_date\":\"2026-11-26T10:27:20.040169Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"identity\",\"environment\":85,\"identity\":20,\"feature_segment\":null,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-stored",
+            "traits": {
+              "t": "request"
+            },
+            "key": "<redacted:environment-key>_s1-stored"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "override"
+          ],
+          "result": {
+            "flags": {
+              "override": {
+                "enabled": true,
+                "name": "override",
+                "reason": "TARGETING_MATCH; segment=override",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 289
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "override",
+                "metadata": {
+                  "id": 293,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 289,
+              "feature_name": "override",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=override",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "new",
+          "identifier": "s1-new",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-new\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-new\",\"traits\":[],\"flags\":[{\"id\":587,\"feature\":{\"id\":289,\"name\":\"override\",\"created_date\":\"2026-11-26T10:27:20.040169Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":85,\"identity\":null,\"feature_segment\":284,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=override\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-new",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-new"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "override"
+          ],
+          "result": {
+            "flags": {
+              "override": {
+                "enabled": true,
+                "name": "override",
+                "reason": "TARGETING_MATCH; segment=override",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 289
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "override",
+                "metadata": {
+                  "id": 293,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 289,
+              "feature_name": "override",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=override",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ],
+    "storage_after_requests": [
+      {
+        "identifier": "s1-stored",
+        "traits": {
+          "t": "stored"
+        }
+      }
+    ]
+  }
+]

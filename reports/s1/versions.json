@@ -1,0 +1,24 @@
+{
+  "api_engine_dependencies": {
+    "flagsmith-flag-engine": "11.1.2",
+    "jsonpath-rfc9535": "0.2.0",
+    "iregexp-check": "0.1.4",
+    "regex": "2026.9.29",
+    "semver": "3.1.0",
+    "typing-extensions": "4.15.0"
+  },
+  "local_engine_dependencies": {
+    "flagsmith-flag-engine": "11.1.2",
+    "jsonpath-rfc9535": "0.2.0",
+    "iregexp-check": "0.1.4",
+    "regex": "2026.9.29",
+    "semver": "3.1.0",
+    "typing-extensions": "4.15.0"
+  },
+  "api_python": "3.13.18",
+  "flagsmith_python_sdk": "6.7.0",
+  "local_python": "3.12.14",
+  "fixture_environments_v2": 21,
+  "started_utc": "2026-11-26T10:27:15.073158+00:00",
+  "finished_utc": "2026-11-26T10:27:49.170634+00:00"
+}

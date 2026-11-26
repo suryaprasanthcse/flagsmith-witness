@@ -1,0 +1,757 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-02",
+      "flags": [
+        {
+          "name": "upper_false",
+          "segments": [
+            {
+              "name": "upper_false",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "FALSE"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "zero",
+          "segments": [
+            {
+              "name": "zero",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "0"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "segments": [
+            {
+              "name": "empty",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": ""
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lower_false",
+          "segments": [
+            {
+              "name": "lower_false",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "false"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "capital_false",
+          "segments": [
+            {
+              "name": "capital_false",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "False"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        {
+          "label": "false",
+          "identifier": "s1-false",
+          "traits": {
+            "t": false
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "upper_false": 217,
+        "zero": 218,
+        "empty": 219,
+        "lower_false": 220,
+        "capital_false": 221
+      },
+      "segments": {
+        "upper_false": {
+          "id": 222,
+          "threshold": null
+        },
+        "zero": {
+          "id": 223,
+          "threshold": null
+        },
+        "empty": {
+          "id": 224,
+          "threshold": null
+        },
+        "lower_false": {
+          "id": 225,
+          "threshold": null
+        },
+        "capital_false": {
+          "id": 226,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 67,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 67,
+        "name": "P-02 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 222,
+            "name": "upper_false",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "FALSE",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 217,
+                  "name": "upper_false",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 444,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "b0cf8036-874b-4ef1-aa8a-21ece685df73",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 223,
+            "name": "zero",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "0",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 218,
+                  "name": "zero",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 446,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "f376a426-ce43-4de1-a598-cad1aeacd448",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 224,
+            "name": "empty",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 219,
+                  "name": "empty",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 448,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "d10eafac-b374-4365-8dd8-4ade6a15ca1a",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 225,
+            "name": "lower_false",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "false",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 220,
+                  "name": "lower_false",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 450,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "fd44e046-8c05-4ecf-9f30-f84018d3bf24",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 226,
+            "name": "capital_false",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "False",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 221,
+                  "name": "capital_false",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 452,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "9244e6b5-d0c8-4254-9ec6-3204b2984922",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 217,
+            "name": "upper_false",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 443,
+          "feature_segment": null,
+          "featurestate_uuid": "8008b0d5-562d-40c9-aa8e-1d25b11473a9",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 218,
+            "name": "zero",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 445,
+          "feature_segment": null,
+          "featurestate_uuid": "6eb2fad3-b8cf-40c2-a1de-c4896cae6cf8",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 219,
+            "name": "empty",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 447,
+          "feature_segment": null,
+          "featurestate_uuid": "4a283d22-2749-4fc6-b770-b32254705a1e",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 220,
+            "name": "lower_false",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 449,
+          "feature_segment": null,
+          "featurestate_uuid": "658ddd32-1709-4e95-877d-0049591dc7d4",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 221,
+            "name": "capital_false",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 451,
+          "feature_segment": null,
+          "featurestate_uuid": "ffeb467b-8687-4c9b-8f77-5c6fa90c1304",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:17.698482+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-true\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": true}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-true\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":true,\"transient\":true}],\"flags\":[{\"id\":444,\"feature\":{\"id\":217,\"name\":\"upper_false\",\"created_date\":\"2026-11-26T10:27:17.703227Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":67,\"identity\":null,\"feature_segment\":214,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=upper_false\",\"variant\":null},{\"id\":446,\"feature\":{\"id\":218,\"name\":\"zero\",\"created_date\":\"2026-11-26T10:27:17.730660Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":67,\"identity\":null,\"feature_segment\":215,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=zero\",\"variant\":null},{\"id\":448,\"feature\":{\"id\":219,\"name\":\"empty\",\"created_date\":\"2026-11-26T10:27:17.757588Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":67,\"identity\":null,\"feature_segment\":216,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty\",\"variant\":null},{\"id\":449,\"feature\":{\"id\":220,\"name\":\"lower_false\",\"created_date\":\"2026-11-26T10:27:17.785527Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":67,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":451,\"feature\":{\"id\":221,\"name\":\"capital_false\",\"created_date\":\"2026-11-26T10:27:17.811977Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":67,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-true",
+            "traits": {
+              "t": true
+            },
+            "key": "<redacted:environment-key>_s1-true"
+          },
+          "condition_operand_types": {
+            "t": "bool"
+          },
+          "segment_context_order": [
+            "upper_false",
+            "zero",
+            "empty",
+            "lower_false",
+            "capital_false"
+          ],
+          "result": {
+            "flags": {
+              "upper_false": {
+                "enabled": true,
+                "name": "upper_false",
+                "reason": "TARGETING_MATCH; segment=upper_false",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 217
+                }
+              },
+              "zero": {
+                "enabled": true,
+                "name": "zero",
+                "reason": "TARGETING_MATCH; segment=zero",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 218
+                }
+              },
+              "empty": {
+                "enabled": true,
+                "name": "empty",
+                "reason": "TARGETING_MATCH; segment=empty",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 219
+                }
+              },
+              "lower_false": {
+                "enabled": false,
+                "name": "lower_false",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 220
+                }
+              },
+              "capital_false": {
+                "enabled": false,
+                "name": "capital_false",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 221
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "upper_false",
+                "metadata": {
+                  "id": 222,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "zero",
+                "metadata": {
+                  "id": 223,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "empty",
+                "metadata": {
+                  "id": 224,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 217,
+              "feature_name": "upper_false",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=upper_false",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 218,
+              "feature_name": "zero",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=zero",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 219,
+              "feature_name": "empty",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 220,
+              "feature_name": "lower_false",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 221,
+              "feature_name": "capital_false",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "false",
+          "identifier": "s1-false",
+          "traits": {
+            "t": false
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-false\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": false}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-false\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":false,\"transient\":true}],\"flags\":[{\"id\":443,\"feature\":{\"id\":217,\"name\":\"upper_false\",\"created_date\":\"2026-11-26T10:27:17.703227Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":67,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":445,\"feature\":{\"id\":218,\"name\":\"zero\",\"created_date\":\"2026-11-26T10:27:17.730660Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":67,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":447,\"feature\":{\"id\":219,\"name\":\"empty\",\"created_date\":\"2026-11-26T10:27:17.757588Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":67,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":450,\"feature\":{\"id\":220,\"name\":\"lower_false\",\"created_date\":\"2026-11-26T10:27:17.785527Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":67,\"identity\":null,\"feature_segment\":217,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=lower_false\",\"variant\":null},{\"id\":452,\"feature\":{\"id\":221,\"name\":\"capital_false\",\"created_date\":\"2026-11-26T10:27:17.811977Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":67,\"identity\":null,\"feature_segment\":218,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=capital_false\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-false",
+            "traits": {
+              "t": false
+            },
+            "key": "<redacted:environment-key>_s1-false"
+          },
+          "condition_operand_types": {
+            "t": "bool"
+          },
+          "segment_context_order": [
+            "upper_false",
+            "zero",
+            "empty",
+            "lower_false",
+            "capital_false"
+          ],
+          "result": {
+            "flags": {
+              "upper_false": {
+                "enabled": false,
+                "name": "upper_false",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 217
+                }
+              },
+              "zero": {
+                "enabled": false,
+                "name": "zero",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 218
+                }
+              },
+              "empty": {
+                "enabled": false,
+                "name": "empty",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 219
+                }
+              },
+              "lower_false": {
+                "enabled": true,
+                "name": "lower_false",
+                "reason": "TARGETING_MATCH; segment=lower_false",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 220
+                }
+              },
+              "capital_false": {
+                "enabled": true,
+                "name": "capital_false",
+                "reason": "TARGETING_MATCH; segment=capital_false",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 221
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "lower_false",
+                "metadata": {
+                  "id": 225,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "capital_false",
+                "metadata": {
+                  "id": 226,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 217,
+              "feature_name": "upper_false",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 218,
+              "feature_name": "zero",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 219,
+              "feature_name": "empty",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 220,
+              "feature_name": "lower_false",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=lower_false",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 221,
+              "feature_name": "capital_false",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=capital_false",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

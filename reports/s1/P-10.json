@@ -1,0 +1,341 @@
+[
+  {
+    "fixture_name": "regex_api_save",
+    "fixture": {
+      "probe": "P-10",
+      "flags": [
+        {
+          "name": "invalid_regex",
+          "segments": []
+        }
+      ],
+      "identities": [
+        {
+          "label": "invalid",
+          "identifier": "s1-invalid",
+          "traits": {
+            "t": "abc"
+          }
+        },
+        {
+          "label": "missing",
+          "identifier": "s1-missing",
+          "traits": {}
+        }
+      ],
+      "setup": "regex_api_save"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "invalid_regex": 264
+      },
+      "segments": {},
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {
+      "admin_save": {
+        "method": "POST",
+        "path": "/projects/75/segments/",
+        "request_body": "{\"name\": \"invalid-pattern\", \"rules\": [{\"type\": \"ALL\", \"conditions\": [{\"operator\": \"REGEX\", \"property\": \"t\", \"value\": \"[\"}], \"rules\": []}]}",
+        "status": 201,
+        "body": "{\"id\":301,\"uuid\":\"6ac3c60a-e07b-4a52-9f22-c7369cec7dc8\",\"created_at\":\"2026-11-26T10:27:28.986679Z\",\"updated_at\":\"2026-11-26T10:27:28.991067Z\",\"name\":\"invalid-pattern\",\"description\":null,\"project\":75,\"feature\":null,\"version_of\":301,\"rules\":[{\"id\":304,\"type\":\"ALL\",\"rules\":[],\"conditions\":[{\"id\":262,\"operator\":\"REGEX\",\"property\":\"t\",\"value\":\"[\",\"description\":null}]}],\"metadata\":[],\"membership_counts\":[],\"managed_by\":\"\",\"cohort\":null,\"has_overrides\":false}"
+      },
+      "before_override_attachment": {
+        "environment_document": {
+          "id": 75,
+          "api_key": "<redacted:environment-key>",
+          "project": {
+            "id": 75,
+            "name": "P-10 regex_api_save",
+            "organisation": {
+              "id": 7,
+              "name": "WITNESS S1 9bb53d6606",
+              "feature_analytics": false,
+              "stop_serving_flags": false,
+              "persist_trait_data": true
+            },
+            "hide_disabled_flags": false,
+            "segments": [
+              {
+                "id": 301,
+                "name": "invalid-pattern",
+                "rules": [
+                  {
+                    "type": "ALL",
+                    "rules": [],
+                    "conditions": [
+                      {
+                        "operator": "REGEX",
+                        "value": "[",
+                        "property_": "t"
+                      }
+                    ]
+                  }
+                ],
+                "feature_states": []
+              }
+            ],
+            "enable_realtime_updates": false,
+            "server_key_only_feature_ids": []
+          },
+          "feature_states": [
+            {
+              "feature": {
+                "id": 264,
+                "name": "invalid_regex",
+                "type": "STANDARD"
+              },
+              "enabled": false,
+              "django_id": 539,
+              "feature_segment": null,
+              "featurestate_uuid": "d864f3be-ed89-420e-a2cb-b77a4f705c48",
+              "feature_state_value": "control",
+              "multivariate_feature_state_values": []
+            }
+          ],
+          "identity_overrides": [],
+          "name": "Probe",
+          "allow_client_traits": true,
+          "updated_at": "2026-11-26T10:27:19.199806+00:00",
+          "hide_sensitive_data": false,
+          "hide_disabled_flags": null,
+          "use_identity_composite_key_for_hashing": true,
+          "use_identity_overrides_in_local_eval": true
+        },
+        "evaluation": {
+          "input": {
+            "label": "invalid",
+            "identifier": "s1-invalid",
+            "traits": {
+              "t": "abc"
+            }
+          },
+          "api": {
+            "method": "POST",
+            "path": "/identities/",
+            "request_body": "{\"identifier\": \"s1-invalid\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"abc\"}]}",
+            "status": 200,
+            "body": "{\"identifier\":\"s1-invalid\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"abc\",\"transient\":true}],\"flags\":[{\"id\":539,\"feature\":{\"id\":264,\"name\":\"invalid_regex\",\"created_date\":\"2026-11-26T10:27:19.205386Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":75,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"STATIC\",\"variant\":null}]}"
+          },
+          "engine": {
+            "identity_context": {
+              "identifier": "s1-invalid",
+              "traits": {
+                "t": "abc"
+              },
+              "key": "<redacted:environment-key>_s1-invalid"
+            },
+            "condition_operand_types": {
+              "t": "str"
+            },
+            "segment_context_order": [
+              "invalid-pattern"
+            ],
+            "error": {
+              "type": "error",
+              "module": "re",
+              "message": "unterminated character set at position 0"
+            }
+          },
+          "python_sdk": {
+            "error": {
+              "type": "error",
+              "module": "re",
+              "message": "unterminated character set at position 0"
+            }
+          }
+        },
+        "python_sdk_one_flag": {
+          "enabled": false,
+          "value": "control",
+          "feature_id": 264,
+          "feature_name": "invalid_regex",
+          "variant": null,
+          "reason": "STATIC",
+          "is_default": false,
+          "experiment": null
+        }
+      },
+      "fixture_attachment": {
+        "segment_id": 301,
+        "segment_source": "admin API"
+      }
+    },
+    "environment_document": {
+      "id": 75,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 75,
+        "name": "P-10 regex_api_save",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 301,
+            "name": "invalid-pattern",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "REGEX",
+                    "value": "[",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 264,
+                  "name": "invalid_regex",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 603,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "f1db71da-6f9d-4ee3-8a79-1e9ff4c391d1",
+                "feature_state_value": "control",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 264,
+            "name": "invalid_regex",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 539,
+          "feature_segment": null,
+          "featurestate_uuid": "d864f3be-ed89-420e-a2cb-b77a4f705c48",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:28.987461+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "invalid",
+          "identifier": "s1-invalid",
+          "traits": {
+            "t": "abc"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-invalid\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"abc\"}]}",
+          "status": 500,
+          "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-invalid",
+            "traits": {
+              "t": "abc"
+            },
+            "key": "<redacted:environment-key>_s1-invalid"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "invalid-pattern"
+          ],
+          "error": {
+            "type": "error",
+            "module": "re",
+            "message": "unterminated character set at position 0"
+          }
+        },
+        "python_sdk": {
+          "error": {
+            "type": "error",
+            "module": "re",
+            "message": "unterminated character set at position 0"
+          }
+        }
+      },
+      {
+        "input": {
+          "label": "missing",
+          "identifier": "s1-missing",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-missing\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-missing\",\"traits\":[],\"flags\":[{\"id\":539,\"feature\":{\"id\":264,\"name\":\"invalid_regex\",\"created_date\":\"2026-11-26T10:27:19.205386Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":75,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-missing",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-missing"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "invalid-pattern"
+          ],
+          "result": {
+            "flags": {
+              "invalid_regex": {
+                "enabled": false,
+                "name": "invalid_regex",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 264
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 264,
+              "feature_name": "invalid_regex",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

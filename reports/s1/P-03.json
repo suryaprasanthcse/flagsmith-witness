@@ -1,0 +1,623 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-03",
+      "flags": [
+        {
+          "name": "email_prefix",
+          "segments": [
+            {
+              "name": "email_prefix",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "REGEX",
+                      "property": "t",
+                      "value": ".*@acme\\.com"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "first_character",
+          "segments": [
+            {
+              "name": "first_character",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "REGEX",
+                      "property": "t",
+                      "value": "b"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "end_newline",
+          "segments": [
+            {
+              "name": "end_newline",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "REGEX",
+                      "property": "t",
+                      "value": "abc$"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "email",
+          "identifier": "s1-email",
+          "traits": {
+            "t": "x@acme.com.evil.io"
+          }
+        },
+        {
+          "label": "abc",
+          "identifier": "s1-abc",
+          "traits": {
+            "t": "abc"
+          }
+        },
+        {
+          "label": "newline",
+          "identifier": "s1-newline",
+          "traits": {
+            "t": "abc\n"
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "email_prefix": 222,
+        "first_character": 223,
+        "end_newline": 224
+      },
+      "segments": {
+        "email_prefix": {
+          "id": 227,
+          "threshold": null
+        },
+        "first_character": {
+          "id": 228,
+          "threshold": null
+        },
+        "end_newline": {
+          "id": 229,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 68,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 68,
+        "name": "P-03 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 227,
+            "name": "email_prefix",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "REGEX",
+                    "value": ".*@acme\\.com",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 222,
+                  "name": "email_prefix",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 454,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "afeebdd4-383c-47df-b8c8-a2e7a9309bb0",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 228,
+            "name": "first_character",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "REGEX",
+                    "value": "b",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 223,
+                  "name": "first_character",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 456,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "02d3564c-0261-4939-9875-4035c62905ba",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 229,
+            "name": "end_newline",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "REGEX",
+                    "value": "abc$",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 224,
+                  "name": "end_newline",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 458,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "f0559977-d263-4198-941c-84f3e5226c77",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 222,
+            "name": "email_prefix",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 453,
+          "feature_segment": null,
+          "featurestate_uuid": "6da1bbaa-36f4-4d78-976f-7d9502c069db",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 223,
+            "name": "first_character",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 455,
+          "feature_segment": null,
+          "featurestate_uuid": "2116600c-eabb-435e-8559-1ea68fba69a5",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 224,
+            "name": "end_newline",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 457,
+          "feature_segment": null,
+          "featurestate_uuid": "5b3d52fc-3949-4fe3-b89a-1dca7afa6f1e",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:17.840817+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "email",
+          "identifier": "s1-email",
+          "traits": {
+            "t": "x@acme.com.evil.io"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-email\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"x@acme.com.evil.io\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-email\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"x@acme.com.evil.io\",\"transient\":true}],\"flags\":[{\"id\":454,\"feature\":{\"id\":222,\"name\":\"email_prefix\",\"created_date\":\"2026-11-26T10:27:17.844858Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":68,\"identity\":null,\"feature_segment\":219,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=email_prefix\",\"variant\":null},{\"id\":455,\"feature\":{\"id\":223,\"name\":\"first_character\",\"created_date\":\"2026-11-26T10:27:17.871568Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":457,\"feature\":{\"id\":224,\"name\":\"end_newline\",\"created_date\":\"2026-11-26T10:27:17.897740Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-email",
+            "traits": {
+              "t": "x@acme.com.evil.io"
+            },
+            "key": "<redacted:environment-key>_s1-email"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "email_prefix",
+            "first_character",
+            "end_newline"
+          ],
+          "result": {
+            "flags": {
+              "email_prefix": {
+                "enabled": true,
+                "name": "email_prefix",
+                "reason": "TARGETING_MATCH; segment=email_prefix",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 222
+                }
+              },
+              "first_character": {
+                "enabled": false,
+                "name": "first_character",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 223
+                }
+              },
+              "end_newline": {
+                "enabled": false,
+                "name": "end_newline",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 224
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "email_prefix",
+                "metadata": {
+                  "id": 227,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 222,
+              "feature_name": "email_prefix",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=email_prefix",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 223,
+              "feature_name": "first_character",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 224,
+              "feature_name": "end_newline",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "abc",
+          "identifier": "s1-abc",
+          "traits": {
+            "t": "abc"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-abc\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"abc\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-abc\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"abc\",\"transient\":true}],\"flags\":[{\"id\":453,\"feature\":{\"id\":222,\"name\":\"email_prefix\",\"created_date\":\"2026-11-26T10:27:17.844858Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":455,\"feature\":{\"id\":223,\"name\":\"first_character\",\"created_date\":\"2026-11-26T10:27:17.871568Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":458,\"feature\":{\"id\":224,\"name\":\"end_newline\",\"created_date\":\"2026-11-26T10:27:17.897740Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":68,\"identity\":null,\"feature_segment\":221,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=end_newline\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-abc",
+            "traits": {
+              "t": "abc"
+            },
+            "key": "<redacted:environment-key>_s1-abc"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "email_prefix",
+            "first_character",
+            "end_newline"
+          ],
+          "result": {
+            "flags": {
+              "email_prefix": {
+                "enabled": false,
+                "name": "email_prefix",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 222
+                }
+              },
+              "first_character": {
+                "enabled": false,
+                "name": "first_character",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 223
+                }
+              },
+              "end_newline": {
+                "enabled": true,
+                "name": "end_newline",
+                "reason": "TARGETING_MATCH; segment=end_newline",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 224
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "end_newline",
+                "metadata": {
+                  "id": 229,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 222,
+              "feature_name": "email_prefix",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 223,
+              "feature_name": "first_character",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 224,
+              "feature_name": "end_newline",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=end_newline",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "newline",
+          "identifier": "s1-newline",
+          "traits": {
+            "t": "abc\n"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-newline\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"abc\\n\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-newline\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"abc\\n\",\"transient\":true}],\"flags\":[{\"id\":453,\"feature\":{\"id\":222,\"name\":\"email_prefix\",\"created_date\":\"2026-11-26T10:27:17.844858Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":455,\"feature\":{\"id\":223,\"name\":\"first_character\",\"created_date\":\"2026-11-26T10:27:17.871568Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":68,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":458,\"feature\":{\"id\":224,\"name\":\"end_newline\",\"created_date\":\"2026-11-26T10:27:17.897740Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":68,\"identity\":null,\"feature_segment\":221,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=end_newline\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-newline",
+            "traits": {
+              "t": "abc\n"
+            },
+            "key": "<redacted:environment-key>_s1-newline"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "email_prefix",
+            "first_character",
+            "end_newline"
+          ],
+          "result": {
+            "flags": {
+              "email_prefix": {
+                "enabled": false,
+                "name": "email_prefix",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 222
+                }
+              },
+              "first_character": {
+                "enabled": false,
+                "name": "first_character",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 223
+                }
+              },
+              "end_newline": {
+                "enabled": true,
+                "name": "end_newline",
+                "reason": "TARGETING_MATCH; segment=end_newline",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 224
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "end_newline",
+                "metadata": {
+                  "id": 229,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 222,
+              "feature_name": "email_prefix",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 223,
+              "feature_name": "first_character",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 224,
+              "feature_name": "end_newline",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=end_newline",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

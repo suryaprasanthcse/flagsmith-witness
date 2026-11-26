@@ -1,0 +1,1188 @@
+[
+  {
+    "fixture_name": "experiment",
+    "fixture": {
+      "probe": "P-12",
+      "flags": [
+        {
+          "name": "experiment_flag",
+          "segments": [],
+          "variants": [
+            [
+              "blue",
+              50
+            ],
+            [
+              "green",
+              50
+            ]
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "audience",
+          "identifier": "s1-audience",
+          "traits": {
+            "t": "audience"
+          }
+        },
+        {
+          "label": "outsider",
+          "identifier": "s1-outsider",
+          "traits": {
+            "t": "outsider"
+          }
+        },
+        {
+          "label": "edited",
+          "identifier": "s1-edited",
+          "traits": {
+            "t": "edited"
+          }
+        }
+      ],
+      "setup": "experiment"
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "experiment_flag": 267
+      },
+      "segments": {},
+      "variant_ids": {
+        "blue": 21,
+        "green": 22
+      },
+      "audience": {
+        "id": 271,
+        "rule_id": 274,
+        "condition_id": 234,
+        "rules": [
+          {
+            "type": "ALL",
+            "conditions": [
+              {
+                "operator": "EQUAL",
+                "property": "t",
+                "value": "audience"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "setup_requests_and_results": {
+      "before_create": {
+        "id": 78,
+        "api_key": "<redacted:environment-key>",
+        "project": {
+          "id": 78,
+          "name": "P-12 experiment",
+          "organisation": {
+            "id": 7,
+            "name": "WITNESS S1 9bb53d6606",
+            "feature_analytics": false,
+            "stop_serving_flags": false,
+            "persist_trait_data": true
+          },
+          "hide_disabled_flags": false,
+          "segments": [
+            {
+              "id": 271,
+              "name": "s1-audience",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "value": "audience",
+                      "property_": "t"
+                    }
+                  ]
+                }
+              ],
+              "feature_states": []
+            }
+          ],
+          "enable_realtime_updates": false,
+          "server_key_only_feature_ids": []
+        },
+        "feature_states": [
+          {
+            "feature": {
+              "id": 267,
+              "name": "experiment_flag",
+              "type": "MULTIVARIATE"
+            },
+            "enabled": true,
+            "django_id": 542,
+            "feature_segment": null,
+            "featurestate_uuid": "68bb3f97-2218-46e8-bcd2-28e835c19651",
+            "feature_state_value": "control",
+            "multivariate_feature_state_values": [
+              {
+                "multivariate_feature_option": {
+                  "value": "blue",
+                  "id": 21,
+                  "key": "blue"
+                },
+                "percentage_allocation": 50.0,
+                "id": 39,
+                "mv_fs_value_uuid": "66a6f9c4-c183-47c6-adde-2561cc8c2d3a"
+              },
+              {
+                "multivariate_feature_option": {
+                  "value": "green",
+                  "id": 22,
+                  "key": "green"
+                },
+                "percentage_allocation": 50.0,
+                "id": 40,
+                "mv_fs_value_uuid": "e9911a96-f532-475b-8866-2d5cb10112a8"
+              }
+            ]
+          }
+        ],
+        "identity_overrides": [],
+        "name": "Probe",
+        "allow_client_traits": true,
+        "updated_at": "2026-11-26T10:27:19.297392+00:00",
+        "hide_sensitive_data": false,
+        "hide_disabled_flags": null,
+        "use_identity_composite_key_for_hashing": true,
+        "use_identity_overrides_in_local_eval": true
+      },
+      "create": {
+        "method": "POST",
+        "path": "/environments/<redacted:environment-key>/experiments/",
+        "request_body": "{\"name\": \"S1 rollout\", \"hypothesis\": \"Probe materialized rollout\", \"feature\": 267, \"experiment_rollout\": {\"enabled\": true, \"rollout_percentage\": 100, \"feature_state_value\": {\"type\": \"string\", \"value\": \"control\"}, \"multivariate_feature_state_values\": [{\"multivariate_feature_option\": 21, \"percentage_allocation\": 35}, {\"multivariate_feature_option\": 22, \"percentage_allocation\": 65}], \"audience\": {\"match\": \"all\", \"segment_ids\": [271]}}}",
+        "status": 201,
+        "body": "{\"id\":4,\"feature\":267,\"name\":\"S1 rollout\",\"hypothesis\":\"Probe materialized rollout\",\"status\":\"created\",\"created_at\":\"2026-11-26T10:27:38.319252Z\",\"updated_at\":\"2026-11-26T10:27:38.338641Z\",\"started_at\":null,\"ended_at\":null,\"rollout_decision\":null,\"rollout_variant\":null}"
+      },
+      "draft_document": {
+        "id": 78,
+        "api_key": "<redacted:environment-key>",
+        "project": {
+          "id": 78,
+          "name": "P-12 experiment",
+          "organisation": {
+            "id": 7,
+            "name": "WITNESS S1 9bb53d6606",
+            "feature_analytics": false,
+            "stop_serving_flags": false,
+            "persist_trait_data": true
+          },
+          "hide_disabled_flags": false,
+          "segments": [
+            {
+              "id": 271,
+              "name": "s1-audience",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "value": "audience",
+                      "property_": "t"
+                    }
+                  ]
+                }
+              ],
+              "feature_states": []
+            },
+            {
+              "id": 302,
+              "name": "experiment-4-rollout",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "value": "100.0",
+                      "property_": "$.identity.key"
+                    }
+                  ]
+                },
+                {
+                  "type": "ALL",
+                  "rules": [
+                    {
+                      "type": "ALL",
+                      "rules": [],
+                      "conditions": [
+                        {
+                          "operator": "EQUAL",
+                          "value": "audience",
+                          "property_": "t"
+                        }
+                      ]
+                    }
+                  ],
+                  "conditions": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "feature": {
+                    "id": 267,
+                    "name": "experiment_flag",
+                    "type": "MULTIVARIATE"
+                  },
+                  "enabled": true,
+                  "django_id": 606,
+                  "feature_segment": {
+                    "priority": 0
+                  },
+                  "featurestate_uuid": "50b7cd9c-11db-42f6-8a86-7b5ec414fe32",
+                  "feature_state_value": "control",
+                  "multivariate_feature_state_values": [
+                    {
+                      "multivariate_feature_option": {
+                        "value": "blue",
+                        "id": 21,
+                        "key": "blue"
+                      },
+                      "percentage_allocation": 35.0,
+                      "id": 45,
+                      "mv_fs_value_uuid": "2cf955d7-ed0f-4b5c-b7e9-1de9159bbf45"
+                    },
+                    {
+                      "multivariate_feature_option": {
+                        "value": "green",
+                        "id": 22,
+                        "key": "green"
+                      },
+                      "percentage_allocation": 65.0,
+                      "id": 46,
+                      "mv_fs_value_uuid": "e2c5ad1a-9e88-4c9a-a0d1-276c31e3471f"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "enable_realtime_updates": false,
+          "server_key_only_feature_ids": []
+        },
+        "feature_states": [
+          {
+            "feature": {
+              "id": 267,
+              "name": "experiment_flag",
+              "type": "MULTIVARIATE"
+            },
+            "enabled": true,
+            "django_id": 542,
+            "feature_segment": null,
+            "featurestate_uuid": "0d6b8707-27ab-4b71-8e8a-56e0d98dd964",
+            "feature_state_value": "control",
+            "multivariate_feature_state_values": [
+              {
+                "multivariate_feature_option": {
+                  "value": "blue",
+                  "id": 21,
+                  "key": "blue"
+                },
+                "percentage_allocation": 0.0,
+                "id": 43,
+                "mv_fs_value_uuid": "ec4f374e-0769-4df8-ade0-db6e80dbc600"
+              },
+              {
+                "multivariate_feature_option": {
+                  "value": "green",
+                  "id": 22,
+                  "key": "green"
+                },
+                "percentage_allocation": 0.0,
+                "id": 44,
+                "mv_fs_value_uuid": "108d570b-e3d1-407b-b582-089a0764d05a"
+              }
+            ]
+          }
+        ],
+        "identity_overrides": [],
+        "name": "Probe",
+        "allow_client_traits": true,
+        "updated_at": "2026-11-26T10:27:38.463134+00:00",
+        "hide_sensitive_data": false,
+        "hide_disabled_flags": null,
+        "use_identity_composite_key_for_hashing": true,
+        "use_identity_overrides_in_local_eval": true
+      },
+      "start": {
+        "method": "POST",
+        "path": "/environments/<redacted:environment-key>/experiments/4/start/",
+        "request_body": "{}",
+        "status": 200,
+        "body": "{\"id\":4,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"type\":\"MULTIVARIATE\",\"initial_value\":\"control\",\"multivariate_options\":[{\"id\":21,\"uuid\":\"796440c2-e255-46cb-98a7-8861bee1464c\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"blue\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"blue\"},{\"id\":22,\"uuid\":\"a6eaf00f-f424-4173-8ed1-18f3458f3843\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"green\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"green\"}]},\"name\":\"S1 rollout\",\"hypothesis\":\"Probe materialized rollout\",\"status\":\"running\",\"metrics\":[],\"created_at\":\"2026-11-26T10:27:38.319252Z\",\"updated_at\":\"2026-11-26T10:27:38.660146Z\",\"started_at\":\"2026-11-26T10:27:38.658994Z\",\"ended_at\":null,\"rollout_decision\":null,\"rollout_variant\":null}"
+      },
+      "running_document": {
+        "id": 78,
+        "api_key": "<redacted:environment-key>",
+        "project": {
+          "id": 78,
+          "name": "P-12 experiment",
+          "organisation": {
+            "id": 7,
+            "name": "WITNESS S1 9bb53d6606",
+            "feature_analytics": false,
+            "stop_serving_flags": false,
+            "persist_trait_data": true
+          },
+          "hide_disabled_flags": false,
+          "segments": [
+            {
+              "id": 271,
+              "name": "s1-audience",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "value": "audience",
+                      "property_": "t"
+                    }
+                  ]
+                }
+              ],
+              "feature_states": []
+            },
+            {
+              "id": 302,
+              "name": "experiment-4-rollout",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "PERCENTAGE_SPLIT",
+                      "value": "100.0",
+                      "property_": "$.identity.key"
+                    }
+                  ]
+                },
+                {
+                  "type": "ALL",
+                  "rules": [
+                    {
+                      "type": "ALL",
+                      "rules": [],
+                      "conditions": [
+                        {
+                          "operator": "EQUAL",
+                          "value": "audience",
+                          "property_": "t"
+                        }
+                      ]
+                    }
+                  ],
+                  "conditions": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "feature": {
+                    "id": 267,
+                    "name": "experiment_flag",
+                    "type": "MULTIVARIATE"
+                  },
+                  "enabled": true,
+                  "django_id": 606,
+                  "feature_segment": {
+                    "priority": 0
+                  },
+                  "featurestate_uuid": "50b7cd9c-11db-42f6-8a86-7b5ec414fe32",
+                  "feature_state_value": "control",
+                  "multivariate_feature_state_values": [
+                    {
+                      "multivariate_feature_option": {
+                        "value": "blue",
+                        "id": 21,
+                        "key": "blue"
+                      },
+                      "percentage_allocation": 35.0,
+                      "id": 45,
+                      "mv_fs_value_uuid": "2cf955d7-ed0f-4b5c-b7e9-1de9159bbf45"
+                    },
+                    {
+                      "multivariate_feature_option": {
+                        "value": "green",
+                        "id": 22,
+                        "key": "green"
+                      },
+                      "percentage_allocation": 65.0,
+                      "id": 46,
+                      "mv_fs_value_uuid": "e2c5ad1a-9e88-4c9a-a0d1-276c31e3471f"
+                    }
+                  ],
+                  "metadata": {
+                    "experiment": {
+                      "id": 4,
+                      "name": "S1 rollout",
+                      "in_experiment": true
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "enable_realtime_updates": false,
+          "server_key_only_feature_ids": []
+        },
+        "feature_states": [
+          {
+            "feature": {
+              "id": 267,
+              "name": "experiment_flag",
+              "type": "MULTIVARIATE"
+            },
+            "enabled": true,
+            "django_id": 542,
+            "feature_segment": null,
+            "featurestate_uuid": "0d6b8707-27ab-4b71-8e8a-56e0d98dd964",
+            "feature_state_value": "control",
+            "multivariate_feature_state_values": [
+              {
+                "multivariate_feature_option": {
+                  "value": "blue",
+                  "id": 21,
+                  "key": "blue"
+                },
+                "percentage_allocation": 0.0,
+                "id": 43,
+                "mv_fs_value_uuid": "ec4f374e-0769-4df8-ade0-db6e80dbc600"
+              },
+              {
+                "multivariate_feature_option": {
+                  "value": "green",
+                  "id": 22,
+                  "key": "green"
+                },
+                "percentage_allocation": 0.0,
+                "id": 44,
+                "mv_fs_value_uuid": "108d570b-e3d1-407b-b582-089a0764d05a"
+              }
+            ],
+            "metadata": {
+              "experiment": {
+                "id": 4,
+                "name": "S1 rollout",
+                "in_experiment": false
+              }
+            }
+          }
+        ],
+        "identity_overrides": [],
+        "name": "Probe",
+        "allow_client_traits": true,
+        "updated_at": "2026-11-26T10:27:38.662346+00:00",
+        "hide_sensitive_data": false,
+        "hide_disabled_flags": null,
+        "use_identity_composite_key_for_hashing": true,
+        "use_identity_overrides_in_local_eval": true
+      },
+      "running_evaluations_before_edits": [
+        {
+          "input": {
+            "label": "audience",
+            "identifier": "s1-audience",
+            "traits": {
+              "t": "audience"
+            }
+          },
+          "api": {
+            "method": "POST",
+            "path": "/identities/",
+            "request_body": "{\"identifier\": \"s1-audience\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"audience\"}]}",
+            "status": 200,
+            "body": "{\"identifier\":\"s1-audience\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"audience\",\"transient\":true}],\"flags\":[{\"id\":606,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":78,\"identity\":null,\"feature_segment\":293,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":true}}}]}"
+          },
+          "engine": {
+            "identity_context": {
+              "identifier": "s1-audience",
+              "traits": {
+                "t": "audience"
+              },
+              "key": "<redacted:environment-key>_s1-audience"
+            },
+            "condition_operand_types": {
+              "t": "str"
+            },
+            "segment_context_order": [
+              "s1-audience",
+              "experiment-4-rollout"
+            ],
+            "result": {
+              "flags": {
+                "experiment_flag": {
+                  "enabled": true,
+                  "name": "experiment_flag",
+                  "reason": "SPLIT; weight=65.0",
+                  "value": "green",
+                  "variant": "green",
+                  "metadata": {
+                    "id": 267,
+                    "experiment": {
+                      "id": 4,
+                      "name": "S1 rollout",
+                      "in_experiment": true
+                    }
+                  }
+                }
+              },
+              "segments": [
+                {
+                  "name": "s1-audience",
+                  "metadata": {
+                    "id": 271,
+                    "source": "api"
+                  }
+                },
+                {
+                  "name": "experiment-4-rollout",
+                  "metadata": {
+                    "id": 302,
+                    "source": "api"
+                  }
+                }
+              ]
+            }
+          },
+          "python_sdk": {
+            "flags": [
+              {
+                "enabled": true,
+                "value": "green",
+                "feature_id": 267,
+                "feature_name": "experiment_flag",
+                "variant": "green",
+                "reason": "SPLIT; weight=65.0",
+                "is_default": false,
+                "experiment": {
+                  "id": 4,
+                  "name": "S1 rollout",
+                  "in_experiment": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "label": "outsider",
+            "identifier": "s1-outsider",
+            "traits": {
+              "t": "outsider"
+            }
+          },
+          "api": {
+            "method": "POST",
+            "path": "/identities/",
+            "request_body": "{\"identifier\": \"s1-outsider\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"outsider\"}]}",
+            "status": 200,
+            "body": "{\"identifier\":\"s1-outsider\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"outsider\",\"transient\":true}],\"flags\":[{\"id\":605,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":78,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":false}}}]}"
+          },
+          "engine": {
+            "identity_context": {
+              "identifier": "s1-outsider",
+              "traits": {
+                "t": "outsider"
+              },
+              "key": "<redacted:environment-key>_s1-outsider"
+            },
+            "condition_operand_types": {
+              "t": "str"
+            },
+            "segment_context_order": [
+              "s1-audience",
+              "experiment-4-rollout"
+            ],
+            "result": {
+              "flags": {
+                "experiment_flag": {
+                  "enabled": true,
+                  "name": "experiment_flag",
+                  "reason": "DEFAULT",
+                  "value": "control",
+                  "variant": "control",
+                  "metadata": {
+                    "id": 267,
+                    "experiment": {
+                      "id": 4,
+                      "name": "S1 rollout",
+                      "in_experiment": false
+                    }
+                  }
+                }
+              },
+              "segments": []
+            }
+          },
+          "python_sdk": {
+            "flags": [
+              {
+                "enabled": true,
+                "value": "control",
+                "feature_id": 267,
+                "feature_name": "experiment_flag",
+                "variant": "control",
+                "reason": "DEFAULT",
+                "is_default": false,
+                "experiment": {
+                  "id": 4,
+                  "name": "S1 rollout",
+                  "in_experiment": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "input": {
+            "label": "edited",
+            "identifier": "s1-edited",
+            "traits": {
+              "t": "edited"
+            }
+          },
+          "api": {
+            "method": "POST",
+            "path": "/identities/",
+            "request_body": "{\"identifier\": \"s1-edited\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"edited\"}]}",
+            "status": 200,
+            "body": "{\"identifier\":\"s1-edited\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"edited\",\"transient\":true}],\"flags\":[{\"id\":605,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":78,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":false}}}]}"
+          },
+          "engine": {
+            "identity_context": {
+              "identifier": "s1-edited",
+              "traits": {
+                "t": "edited"
+              },
+              "key": "<redacted:environment-key>_s1-edited"
+            },
+            "condition_operand_types": {
+              "t": "str"
+            },
+            "segment_context_order": [
+              "s1-audience",
+              "experiment-4-rollout"
+            ],
+            "result": {
+              "flags": {
+                "experiment_flag": {
+                  "enabled": true,
+                  "name": "experiment_flag",
+                  "reason": "DEFAULT",
+                  "value": "control",
+                  "variant": "control",
+                  "metadata": {
+                    "id": 267,
+                    "experiment": {
+                      "id": 4,
+                      "name": "S1 rollout",
+                      "in_experiment": false
+                    }
+                  }
+                }
+              },
+              "segments": []
+            }
+          },
+          "python_sdk": {
+            "flags": [
+              {
+                "enabled": true,
+                "value": "control",
+                "feature_id": 267,
+                "feature_name": "experiment_flag",
+                "variant": "control",
+                "reason": "DEFAULT",
+                "is_default": false,
+                "experiment": {
+                  "id": 4,
+                  "name": "S1 rollout",
+                  "in_experiment": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "database": {
+        "experiment_status": "running",
+        "system_segment": {
+          "id": 302,
+          "name": "experiment-4-rollout",
+          "is_system_segment": true,
+          "managed_by": "experiment",
+          "rules_data": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "value": "100.0",
+                  "operator": "PERCENTAGE_SPLIT",
+                  "property": "$.identity.key",
+                  "description": null
+                }
+              ]
+            },
+            {
+              "type": "ALL",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "value": "audience",
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "description": null
+                    }
+                  ]
+                }
+              ],
+              "conditions": []
+            }
+          ]
+        },
+        "live_override": {
+          "enabled": true,
+          "priority": 0,
+          "value": "control",
+          "weights": [
+            35.0,
+            65.0
+          ]
+        }
+      },
+      "system_segment_edit": {
+        "method": "PATCH",
+        "path": "/projects/78/segments/302/",
+        "request_body": "{\"name\": \"s1-system-edit\"}",
+        "status": 404,
+        "body": "{\"detail\":\"No Segment matches the given query.\"}"
+      },
+      "source_audience_edit": {
+        "method": "PATCH",
+        "path": "/projects/78/segments/271/",
+        "request_body": "{\"rules\": [{\"type\": \"ALL\", \"conditions\": [{\"operator\": \"EQUAL\", \"property\": \"t\", \"value\": \"edited\", \"id\": 234}], \"rules\": [], \"id\": 274}]}",
+        "status": 200,
+        "body": "{\"id\":271,\"uuid\":\"95a64a6e-0501-4ae0-9f73-eba86d2f5a27\",\"created_at\":\"2026-11-26T10:27:19.339462Z\",\"updated_at\":\"2026-11-26T10:27:42.178000Z\",\"name\":\"s1-audience\",\"description\":null,\"project\":78,\"feature\":null,\"version_of\":271,\"rules\":[{\"id\":274,\"type\":\"ALL\",\"rules\":[],\"conditions\":[{\"id\":234,\"operator\":\"EQUAL\",\"property\":\"t\",\"value\":\"edited\",\"description\":null}]}],\"metadata\":[],\"membership_counts\":[],\"managed_by\":\"\",\"cohort\":null,\"has_overrides\":false}"
+      },
+      "source_audience_after_edit": {
+        "method": "GET",
+        "path": "/projects/78/segments/271/",
+        "status": 200,
+        "body": "{\"id\":271,\"uuid\":\"95a64a6e-0501-4ae0-9f73-eba86d2f5a27\",\"created_at\":\"2026-11-26T10:27:19.339462Z\",\"updated_at\":\"2026-11-26T10:27:42.178000Z\",\"name\":\"s1-audience\",\"description\":null,\"project\":78,\"feature\":null,\"version_of\":271,\"rules\":[{\"id\":274,\"type\":\"ALL\",\"rules\":[],\"conditions\":[{\"id\":234,\"operator\":\"EQUAL\",\"property\":\"t\",\"value\":\"edited\",\"description\":null}]}],\"metadata\":[],\"membership_counts\":[],\"managed_by\":\"\",\"cohort\":null,\"has_overrides\":false}"
+      }
+    },
+    "environment_document": {
+      "id": 78,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 78,
+        "name": "P-12 experiment",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 271,
+            "name": "s1-audience",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "edited",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": []
+          },
+          {
+            "id": 302,
+            "name": "experiment-4-rollout",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "PERCENTAGE_SPLIT",
+                    "value": "100.0",
+                    "property_": "$.identity.key"
+                  }
+                ]
+              },
+              {
+                "type": "ALL",
+                "rules": [
+                  {
+                    "type": "ALL",
+                    "rules": [],
+                    "conditions": [
+                      {
+                        "operator": "EQUAL",
+                        "value": "audience",
+                        "property_": "t"
+                      }
+                    ]
+                  }
+                ],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 267,
+                  "name": "experiment_flag",
+                  "type": "MULTIVARIATE"
+                },
+                "enabled": true,
+                "django_id": 606,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "50b7cd9c-11db-42f6-8a86-7b5ec414fe32",
+                "feature_state_value": "control",
+                "multivariate_feature_state_values": [
+                  {
+                    "multivariate_feature_option": {
+                      "value": "blue",
+                      "id": 21,
+                      "key": "blue"
+                    },
+                    "percentage_allocation": 35.0,
+                    "id": 45,
+                    "mv_fs_value_uuid": "2cf955d7-ed0f-4b5c-b7e9-1de9159bbf45"
+                  },
+                  {
+                    "multivariate_feature_option": {
+                      "value": "green",
+                      "id": 22,
+                      "key": "green"
+                    },
+                    "percentage_allocation": 65.0,
+                    "id": 46,
+                    "mv_fs_value_uuid": "e2c5ad1a-9e88-4c9a-a0d1-276c31e3471f"
+                  }
+                ],
+                "metadata": {
+                  "experiment": {
+                    "id": 4,
+                    "name": "S1 rollout",
+                    "in_experiment": true
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 267,
+            "name": "experiment_flag",
+            "type": "MULTIVARIATE"
+          },
+          "enabled": true,
+          "django_id": 542,
+          "feature_segment": null,
+          "featurestate_uuid": "0d6b8707-27ab-4b71-8e8a-56e0d98dd964",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": [
+            {
+              "multivariate_feature_option": {
+                "value": "blue",
+                "id": 21,
+                "key": "blue"
+              },
+              "percentage_allocation": 0.0,
+              "id": 43,
+              "mv_fs_value_uuid": "ec4f374e-0769-4df8-ade0-db6e80dbc600"
+            },
+            {
+              "multivariate_feature_option": {
+                "value": "green",
+                "id": 22,
+                "key": "green"
+              },
+              "percentage_allocation": 0.0,
+              "id": 44,
+              "mv_fs_value_uuid": "108d570b-e3d1-407b-b582-089a0764d05a"
+            }
+          ],
+          "metadata": {
+            "experiment": {
+              "id": 4,
+              "name": "S1 rollout",
+              "in_experiment": false
+            }
+          }
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:38.980319+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "audience",
+          "identifier": "s1-audience",
+          "traits": {
+            "t": "audience"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-audience\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"audience\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-audience\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"audience\",\"transient\":true}],\"flags\":[{\"id\":606,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":78,\"identity\":null,\"feature_segment\":293,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":true}}}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-audience",
+            "traits": {
+              "t": "audience"
+            },
+            "key": "<redacted:environment-key>_s1-audience"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "s1-audience",
+            "experiment-4-rollout"
+          ],
+          "result": {
+            "flags": {
+              "experiment_flag": {
+                "enabled": true,
+                "name": "experiment_flag",
+                "reason": "SPLIT; weight=65.0",
+                "value": "green",
+                "variant": "green",
+                "metadata": {
+                  "id": 267,
+                  "experiment": {
+                    "id": 4,
+                    "name": "S1 rollout",
+                    "in_experiment": true
+                  }
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "experiment-4-rollout",
+                "metadata": {
+                  "id": 302,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "green",
+              "feature_id": 267,
+              "feature_name": "experiment_flag",
+              "variant": "green",
+              "reason": "SPLIT; weight=65.0",
+              "is_default": false,
+              "experiment": {
+                "id": 4,
+                "name": "S1 rollout",
+                "in_experiment": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "outsider",
+          "identifier": "s1-outsider",
+          "traits": {
+            "t": "outsider"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-outsider\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"outsider\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-outsider\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"outsider\",\"transient\":true}],\"flags\":[{\"id\":605,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":78,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":false}}}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-outsider",
+            "traits": {
+              "t": "outsider"
+            },
+            "key": "<redacted:environment-key>_s1-outsider"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "s1-audience",
+            "experiment-4-rollout"
+          ],
+          "result": {
+            "flags": {
+              "experiment_flag": {
+                "enabled": true,
+                "name": "experiment_flag",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 267,
+                  "experiment": {
+                    "id": 4,
+                    "name": "S1 rollout",
+                    "in_experiment": false
+                  }
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 267,
+              "feature_name": "experiment_flag",
+              "variant": "control",
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": {
+                "id": 4,
+                "name": "S1 rollout",
+                "in_experiment": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "edited",
+          "identifier": "s1-edited",
+          "traits": {
+            "t": "edited"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-edited\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"edited\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-edited\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"edited\",\"transient\":true}],\"flags\":[{\"id\":605,\"feature\":{\"id\":267,\"name\":\"experiment_flag\",\"created_date\":\"2026-11-26T10:27:19.304826Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":78,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":4,\"name\":\"S1 rollout\",\"in_experiment\":false}}}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-edited",
+            "traits": {
+              "t": "edited"
+            },
+            "key": "<redacted:environment-key>_s1-edited"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "s1-audience",
+            "experiment-4-rollout"
+          ],
+          "result": {
+            "flags": {
+              "experiment_flag": {
+                "enabled": true,
+                "name": "experiment_flag",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": "control",
+                "metadata": {
+                  "id": 267,
+                  "experiment": {
+                    "id": 4,
+                    "name": "S1 rollout",
+                    "in_experiment": false
+                  }
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "s1-audience",
+                "metadata": {
+                  "id": 271,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "control",
+              "feature_id": 267,
+              "feature_name": "experiment_flag",
+              "variant": "control",
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": {
+                "id": 4,
+                "name": "S1 rollout",
+                "in_experiment": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

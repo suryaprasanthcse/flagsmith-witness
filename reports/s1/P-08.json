@@ -1,0 +1,711 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-08",
+      "flags": [
+        {
+          "name": "no_rules",
+          "segments": [
+            {
+              "name": "no_rules",
+              "rules": []
+            }
+          ]
+        },
+        {
+          "name": "empty_all",
+          "segments": [
+            {
+              "name": "empty_all",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "empty_none",
+          "segments": [
+            {
+              "name": "empty_none",
+              "rules": [
+                {
+                  "type": "NONE",
+                  "conditions": [],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "any_conditions",
+          "segments": [
+            {
+              "name": "any_conditions",
+              "rules": [
+                {
+                  "type": "ANY",
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "property": "t",
+                      "value": "hit"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "empty_any",
+          "segments": [
+            {
+              "name": "empty_any",
+              "rules": [
+                {
+                  "type": "ANY",
+                  "conditions": [],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "hit",
+          "identifier": "s1-hit",
+          "traits": {
+            "t": "hit"
+          }
+        },
+        {
+          "label": "miss",
+          "identifier": "s1-miss",
+          "traits": {
+            "t": "miss"
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "no_rules": 257,
+        "empty_all": 258,
+        "empty_none": 259,
+        "any_conditions": 260,
+        "empty_any": 261
+      },
+      "segments": {
+        "no_rules": {
+          "id": 262,
+          "threshold": null
+        },
+        "empty_all": {
+          "id": 263,
+          "threshold": null
+        },
+        "empty_none": {
+          "id": 264,
+          "threshold": null
+        },
+        "any_conditions": {
+          "id": 265,
+          "threshold": null
+        },
+        "empty_any": {
+          "id": 266,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 73,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 73,
+        "name": "P-08 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 262,
+            "name": "no_rules",
+            "rules": [],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 257,
+                  "name": "no_rules",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 524,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "0d94c165-7417-4f20-b683-8efd51018ef4",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 263,
+            "name": "empty_all",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 258,
+                  "name": "empty_all",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 526,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "cc7023d6-a658-4bb4-ac84-252545eb278f",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 264,
+            "name": "empty_none",
+            "rules": [
+              {
+                "type": "NONE",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 259,
+                  "name": "empty_none",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 528,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "14f015a0-d57f-4d77-ae2b-1fb2dd818d84",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 265,
+            "name": "any_conditions",
+            "rules": [
+              {
+                "type": "ANY",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "EQUAL",
+                    "value": "hit",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 260,
+                  "name": "any_conditions",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 530,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "765ac131-36bc-4003-b9ea-c8fa1c0b8dd2",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 266,
+            "name": "empty_any",
+            "rules": [
+              {
+                "type": "ANY",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 261,
+                  "name": "empty_any",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 532,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "cfd29b1a-e89e-41b0-8870-d578cf57067a",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 257,
+            "name": "no_rules",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 523,
+          "feature_segment": null,
+          "featurestate_uuid": "b1a0d51d-b53e-47af-99ee-54f32cecf17e",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 258,
+            "name": "empty_all",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 525,
+          "feature_segment": null,
+          "featurestate_uuid": "00abd9ab-1d56-46a4-94e7-5e009f9b0e87",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 259,
+            "name": "empty_none",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 527,
+          "feature_segment": null,
+          "featurestate_uuid": "477c55c3-fec1-4dab-8587-11007321bbad",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 260,
+            "name": "any_conditions",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 529,
+          "feature_segment": null,
+          "featurestate_uuid": "f4589eb8-2fb6-4134-abf4-237644193204",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 261,
+            "name": "empty_any",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 531,
+          "feature_segment": null,
+          "featurestate_uuid": "04dfec8e-89da-4bb1-a188-ef6f5e584804",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:18.925133+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "hit",
+          "identifier": "s1-hit",
+          "traits": {
+            "t": "hit"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-hit\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"hit\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-hit\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"hit\",\"transient\":true}],\"flags\":[{\"id\":523,\"feature\":{\"id\":257,\"name\":\"no_rules\",\"created_date\":\"2026-11-26T10:27:18.929347Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":73,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":526,\"feature\":{\"id\":258,\"name\":\"empty_all\",\"created_date\":\"2026-11-26T10:27:18.954681Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":255,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_all\",\"variant\":null},{\"id\":528,\"feature\":{\"id\":259,\"name\":\"empty_none\",\"created_date\":\"2026-11-26T10:27:18.982869Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":256,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_none\",\"variant\":null},{\"id\":530,\"feature\":{\"id\":260,\"name\":\"any_conditions\",\"created_date\":\"2026-11-26T10:27:19.009789Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":257,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=any_conditions\",\"variant\":null},{\"id\":532,\"feature\":{\"id\":261,\"name\":\"empty_any\",\"created_date\":\"2026-11-26T10:27:19.060576Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":258,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_any\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-hit",
+            "traits": {
+              "t": "hit"
+            },
+            "key": "<redacted:environment-key>_s1-hit"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "no_rules",
+            "empty_all",
+            "empty_none",
+            "any_conditions",
+            "empty_any"
+          ],
+          "result": {
+            "flags": {
+              "no_rules": {
+                "enabled": false,
+                "name": "no_rules",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 257
+                }
+              },
+              "empty_all": {
+                "enabled": true,
+                "name": "empty_all",
+                "reason": "TARGETING_MATCH; segment=empty_all",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 258
+                }
+              },
+              "empty_none": {
+                "enabled": true,
+                "name": "empty_none",
+                "reason": "TARGETING_MATCH; segment=empty_none",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 259
+                }
+              },
+              "any_conditions": {
+                "enabled": true,
+                "name": "any_conditions",
+                "reason": "TARGETING_MATCH; segment=any_conditions",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 260
+                }
+              },
+              "empty_any": {
+                "enabled": true,
+                "name": "empty_any",
+                "reason": "TARGETING_MATCH; segment=empty_any",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 261
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "empty_all",
+                "metadata": {
+                  "id": 263,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "empty_none",
+                "metadata": {
+                  "id": 264,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "any_conditions",
+                "metadata": {
+                  "id": 265,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "empty_any",
+                "metadata": {
+                  "id": 266,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 257,
+              "feature_name": "no_rules",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 258,
+              "feature_name": "empty_all",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_all",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 259,
+              "feature_name": "empty_none",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_none",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 260,
+              "feature_name": "any_conditions",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=any_conditions",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 261,
+              "feature_name": "empty_any",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_any",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "miss",
+          "identifier": "s1-miss",
+          "traits": {
+            "t": "miss"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-miss\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"miss\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-miss\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"miss\",\"transient\":true}],\"flags\":[{\"id\":523,\"feature\":{\"id\":257,\"name\":\"no_rules\",\"created_date\":\"2026-11-26T10:27:18.929347Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":73,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":526,\"feature\":{\"id\":258,\"name\":\"empty_all\",\"created_date\":\"2026-11-26T10:27:18.954681Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":255,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_all\",\"variant\":null},{\"id\":528,\"feature\":{\"id\":259,\"name\":\"empty_none\",\"created_date\":\"2026-11-26T10:27:18.982869Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":256,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_none\",\"variant\":null},{\"id\":529,\"feature\":{\"id\":260,\"name\":\"any_conditions\",\"created_date\":\"2026-11-26T10:27:19.009789Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":73,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":532,\"feature\":{\"id\":261,\"name\":\"empty_any\",\"created_date\":\"2026-11-26T10:27:19.060576Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":73,\"identity\":null,\"feature_segment\":258,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=empty_any\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-miss",
+            "traits": {
+              "t": "miss"
+            },
+            "key": "<redacted:environment-key>_s1-miss"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "no_rules",
+            "empty_all",
+            "empty_none",
+            "any_conditions",
+            "empty_any"
+          ],
+          "result": {
+            "flags": {
+              "no_rules": {
+                "enabled": false,
+                "name": "no_rules",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 257
+                }
+              },
+              "empty_all": {
+                "enabled": true,
+                "name": "empty_all",
+                "reason": "TARGETING_MATCH; segment=empty_all",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 258
+                }
+              },
+              "empty_none": {
+                "enabled": true,
+                "name": "empty_none",
+                "reason": "TARGETING_MATCH; segment=empty_none",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 259
+                }
+              },
+              "any_conditions": {
+                "enabled": false,
+                "name": "any_conditions",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 260
+                }
+              },
+              "empty_any": {
+                "enabled": true,
+                "name": "empty_any",
+                "reason": "TARGETING_MATCH; segment=empty_any",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 261
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "empty_all",
+                "metadata": {
+                  "id": 263,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "empty_none",
+                "metadata": {
+                  "id": 264,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "empty_any",
+                "metadata": {
+                  "id": 266,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 257,
+              "feature_name": "no_rules",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 258,
+              "feature_name": "empty_all",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_all",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 259,
+              "feature_name": "empty_none",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_none",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 260,
+              "feature_name": "any_conditions",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 261,
+              "feature_name": "empty_any",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=empty_any",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,459 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-09",
+      "flags": [
+        {
+          "name": "tie",
+          "segments": [
+            {
+              "name": "tie_first",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ],
+              "value": "first",
+              "priority": 1
+            },
+            {
+              "name": "tie_second",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ],
+              "value": "second",
+              "priority": 1
+            }
+          ]
+        },
+        {
+          "name": "distinct",
+          "segments": [
+            {
+              "name": "distinct_first",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ],
+              "value": "first",
+              "priority": 10
+            },
+            {
+              "name": "distinct_second",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [],
+                  "rules": []
+                }
+              ],
+              "value": "second",
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "matching",
+          "identifier": "s1-matching",
+          "traits": {}
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "tie": 262,
+        "distinct": 263
+      },
+      "segments": {
+        "tie_first": {
+          "id": 267,
+          "threshold": null
+        },
+        "tie_second": {
+          "id": 268,
+          "threshold": null
+        },
+        "distinct_first": {
+          "id": 269,
+          "threshold": null
+        },
+        "distinct_second": {
+          "id": 270,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 74,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 74,
+        "name": "P-09 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 267,
+            "name": "tie_first",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 262,
+                  "name": "tie",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 534,
+                "feature_segment": {
+                  "priority": 1
+                },
+                "featurestate_uuid": "1bd15e7b-6216-473e-a3e0-737de291545a",
+                "feature_state_value": "first",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 268,
+            "name": "tie_second",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 262,
+                  "name": "tie",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 535,
+                "feature_segment": {
+                  "priority": 1
+                },
+                "featurestate_uuid": "170a17b8-3bd3-4e87-af59-da5a69a1e17d",
+                "feature_state_value": "second",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 269,
+            "name": "distinct_first",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 263,
+                  "name": "distinct",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 537,
+                "feature_segment": {
+                  "priority": 10
+                },
+                "featurestate_uuid": "157c396d-724e-4d8b-86c0-e1d75273b3c6",
+                "feature_state_value": "first",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 270,
+            "name": "distinct_second",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": []
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 263,
+                  "name": "distinct",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 538,
+                "feature_segment": {
+                  "priority": 1
+                },
+                "featurestate_uuid": "4919e926-bd8d-446f-9e44-0e9b41400f30",
+                "feature_state_value": "second",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 262,
+            "name": "tie",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 533,
+          "feature_segment": null,
+          "featurestate_uuid": "edaad1d4-7ca1-4cd8-8d22-8cde6a782a76",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 263,
+            "name": "distinct",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 536,
+          "feature_segment": null,
+          "featurestate_uuid": "f6666875-1b02-4700-b72f-44cf466939ee",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:19.101707+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "matching",
+          "identifier": "s1-matching",
+          "traits": {}
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-matching\", \"transient\": true, \"traits\": []}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-matching\",\"traits\":[],\"flags\":[{\"id\":534,\"feature\":{\"id\":262,\"name\":\"tie\",\"created_date\":\"2026-11-26T10:27:19.105931Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"first\",\"environment\":74,\"identity\":null,\"feature_segment\":259,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=tie_first\",\"variant\":null},{\"id\":538,\"feature\":{\"id\":263,\"name\":\"distinct\",\"created_date\":\"2026-11-26T10:27:19.156779Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"second\",\"environment\":74,\"identity\":null,\"feature_segment\":262,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=distinct_second\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-matching",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-matching"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "tie_first",
+            "tie_second",
+            "distinct_first",
+            "distinct_second"
+          ],
+          "result": {
+            "flags": {
+              "tie": {
+                "enabled": true,
+                "name": "tie",
+                "reason": "TARGETING_MATCH; segment=tie_first",
+                "value": "first",
+                "variant": null,
+                "metadata": {
+                  "id": 262
+                }
+              },
+              "distinct": {
+                "enabled": true,
+                "name": "distinct",
+                "reason": "TARGETING_MATCH; segment=distinct_second",
+                "value": "second",
+                "variant": null,
+                "metadata": {
+                  "id": 263
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "tie_first",
+                "metadata": {
+                  "id": 267,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "tie_second",
+                "metadata": {
+                  "id": 268,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "distinct_first",
+                "metadata": {
+                  "id": 269,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "distinct_second",
+                "metadata": {
+                  "id": 270,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "first",
+              "feature_id": 262,
+              "feature_name": "tie",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=tie_first",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "second",
+              "feature_id": 263,
+              "feature_name": "distinct",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=distinct_second",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        },
+        "engine_reversed_segment_order": {
+          "identity_context": {
+            "identifier": "s1-matching",
+            "traits": {},
+            "key": "<redacted:environment-key>_s1-matching"
+          },
+          "condition_operand_types": {},
+          "segment_context_order": [
+            "distinct_second",
+            "distinct_first",
+            "tie_second",
+            "tie_first"
+          ],
+          "result": {
+            "flags": {
+              "tie": {
+                "enabled": true,
+                "name": "tie",
+                "reason": "TARGETING_MATCH; segment=tie_second",
+                "value": "second",
+                "variant": null,
+                "metadata": {
+                  "id": 262
+                }
+              },
+              "distinct": {
+                "enabled": true,
+                "name": "distinct",
+                "reason": "TARGETING_MATCH; segment=distinct_second",
+                "value": "second",
+                "variant": null,
+                "metadata": {
+                  "id": 263
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "distinct_second",
+                "metadata": {
+                  "id": 270,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "distinct_first",
+                "metadata": {
+                  "id": 269,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "tie_second",
+                "metadata": {
+                  "id": 268,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "tie_first",
+                "metadata": {
+                  "id": 267,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "api_mapper_diagnostic": [
+      {
+        "label": "matching",
+        "trait_input_to_engine": {},
+        "engine_condition_operand": null,
+        "segment_context_order": [
+          "tie_first",
+          "tie_second",
+          "distinct_first",
+          "distinct_second"
+        ]
+      }
+    ]
+  }
+]

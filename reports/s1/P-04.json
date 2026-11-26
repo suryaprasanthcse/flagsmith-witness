@@ -1,0 +1,1742 @@
+[
+  {
+    "fixture_name": "base",
+    "fixture": {
+      "probe": "P-04",
+      "flags": [
+        {
+          "name": "csv",
+          "segments": [
+            {
+              "name": "csv",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "US, UK"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "json_uk",
+          "segments": [
+            {
+              "name": "json_uk",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "[\"UK\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "json_number",
+          "segments": [
+            {
+              "name": "json_number",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "[1]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "json_number_string",
+          "segments": [
+            {
+              "name": "json_number_string",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "[\"1\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "nested",
+          "segments": [
+            {
+              "name": "nested",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "[[1]]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "malformed",
+          "segments": [
+            {
+              "name": "malformed",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "operator": "IN",
+                      "property": "t",
+                      "value": "[bad,x"
+                    }
+                  ],
+                  "rules": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "label": "uk",
+          "identifier": "s1-uk",
+          "traits": {
+            "t": "UK"
+          }
+        },
+        {
+          "label": "space_uk",
+          "identifier": "s1-space_uk",
+          "traits": {
+            "t": " UK"
+          }
+        },
+        {
+          "label": "float",
+          "identifier": "s1-float",
+          "traits": {
+            "t": 1.0
+          }
+        },
+        {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 1
+          }
+        },
+        {
+          "label": "nested_string",
+          "identifier": "s1-nested_string",
+          "traits": {
+            "t": "[1]"
+          }
+        },
+        {
+          "label": "malformed",
+          "identifier": "s1-malformed",
+          "traits": {
+            "t": "x"
+          }
+        }
+      ],
+      "setup": null
+    },
+    "database_fixture": {
+      "feature_ids": {
+        "csv": 225,
+        "json_uk": 226,
+        "json_number": 227,
+        "json_number_string": 228,
+        "nested": 229,
+        "malformed": 230
+      },
+      "segments": {
+        "csv": {
+          "id": 230,
+          "threshold": null
+        },
+        "json_uk": {
+          "id": 231,
+          "threshold": null
+        },
+        "json_number": {
+          "id": 232,
+          "threshold": null
+        },
+        "json_number_string": {
+          "id": 233,
+          "threshold": null
+        },
+        "nested": {
+          "id": 234,
+          "threshold": null
+        },
+        "malformed": {
+          "id": 235,
+          "threshold": null
+        }
+      },
+      "variant_ids": {}
+    },
+    "setup_requests_and_results": {},
+    "environment_document": {
+      "id": 69,
+      "api_key": "<redacted:environment-key>",
+      "project": {
+        "id": 69,
+        "name": "P-04 base",
+        "organisation": {
+          "id": 7,
+          "name": "WITNESS S1 9bb53d6606",
+          "feature_analytics": false,
+          "stop_serving_flags": false,
+          "persist_trait_data": true
+        },
+        "hide_disabled_flags": false,
+        "segments": [
+          {
+            "id": 230,
+            "name": "csv",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "US, UK",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 225,
+                  "name": "csv",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 460,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "20bd7fd1-91bb-4479-9907-2df15ce0bafd",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 231,
+            "name": "json_uk",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "[\"UK\"]",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 226,
+                  "name": "json_uk",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 462,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "135cdfb4-29f3-4a4f-958e-4ed376d02cc4",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 232,
+            "name": "json_number",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "[1]",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 227,
+                  "name": "json_number",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 464,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "0f771fd3-5124-4b99-918a-ce721116e853",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 233,
+            "name": "json_number_string",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "[\"1\"]",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 228,
+                  "name": "json_number_string",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 466,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "e5aae1af-68c3-47b1-b360-ee7280fba611",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 234,
+            "name": "nested",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "[[1]]",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 229,
+                  "name": "nested",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 468,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "86084215-9b20-42a0-a664-0d4533717e96",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          },
+          {
+            "id": 235,
+            "name": "malformed",
+            "rules": [
+              {
+                "type": "ALL",
+                "rules": [],
+                "conditions": [
+                  {
+                    "operator": "IN",
+                    "value": "[bad,x",
+                    "property_": "t"
+                  }
+                ]
+              }
+            ],
+            "feature_states": [
+              {
+                "feature": {
+                  "id": 230,
+                  "name": "malformed",
+                  "type": "STANDARD"
+                },
+                "enabled": true,
+                "django_id": 470,
+                "feature_segment": {
+                  "priority": 0
+                },
+                "featurestate_uuid": "3a247d7a-2be7-487e-b405-9e5a855fdcc8",
+                "feature_state_value": "targeted",
+                "multivariate_feature_state_values": []
+              }
+            ]
+          }
+        ],
+        "enable_realtime_updates": false,
+        "server_key_only_feature_ids": []
+      },
+      "feature_states": [
+        {
+          "feature": {
+            "id": 225,
+            "name": "csv",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 459,
+          "feature_segment": null,
+          "featurestate_uuid": "bc39fc48-4bf7-464e-b1ba-8e219b22ea50",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 226,
+            "name": "json_uk",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 461,
+          "feature_segment": null,
+          "featurestate_uuid": "bb983ef5-1836-4cc1-906f-d818591cd841",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 227,
+            "name": "json_number",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 463,
+          "feature_segment": null,
+          "featurestate_uuid": "c0a1b253-b23d-48a9-8176-9bb383fd67e6",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 228,
+            "name": "json_number_string",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 465,
+          "feature_segment": null,
+          "featurestate_uuid": "49922b40-5228-4327-950e-caf13af7347a",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 229,
+            "name": "nested",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 467,
+          "feature_segment": null,
+          "featurestate_uuid": "2388cd09-dd0d-4f67-a627-3b1eeb26bfe2",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "feature": {
+            "id": 230,
+            "name": "malformed",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "django_id": 469,
+          "feature_segment": null,
+          "featurestate_uuid": "90c3f333-0f48-49fb-a707-d4433632bdbf",
+          "feature_state_value": "control",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "identity_overrides": [],
+      "name": "Probe",
+      "allow_client_traits": true,
+      "updated_at": "2026-11-26T10:27:17.929375+00:00",
+      "hide_sensitive_data": false,
+      "hide_disabled_flags": null,
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "cases": [
+      {
+        "input": {
+          "label": "uk",
+          "identifier": "s1-uk",
+          "traits": {
+            "t": "UK"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-uk\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"UK\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-uk\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"UK\",\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":462,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":223,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=json_uk\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-uk",
+            "traits": {
+              "t": "UK"
+            },
+            "key": "<redacted:environment-key>_s1-uk"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": true,
+                "name": "json_uk",
+                "reason": "TARGETING_MATCH; segment=json_uk",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "json_uk",
+                "metadata": {
+                  "id": 231,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=json_uk",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "space_uk",
+          "identifier": "s1-space_uk",
+          "traits": {
+            "t": " UK"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-space_uk\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \" UK\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-space_uk\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\" UK\",\"transient\":true}],\"flags\":[{\"id\":460,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":222,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=csv\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-space_uk",
+            "traits": {
+              "t": " UK"
+            },
+            "key": "<redacted:environment-key>_s1-space_uk"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": true,
+                "name": "csv",
+                "reason": "TARGETING_MATCH; segment=csv",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "csv",
+                "metadata": {
+                  "id": 230,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=csv",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "float",
+          "identifier": "s1-float",
+          "traits": {
+            "t": 1.0
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-float\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 1.0}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-float\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":1.0,\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-float",
+            "traits": {
+              "t": 1.0
+            },
+            "key": "<redacted:environment-key>_s1-float"
+          },
+          "condition_operand_types": {
+            "t": "float"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "true",
+          "identifier": "s1-true",
+          "traits": {
+            "t": true
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-true\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": true}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-true\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":true,\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-true",
+            "traits": {
+              "t": true
+            },
+            "key": "<redacted:environment-key>_s1-true"
+          },
+          "condition_operand_types": {
+            "t": "bool"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": []
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "int",
+          "identifier": "s1-int",
+          "traits": {
+            "t": 1
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-int\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": 1}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-int\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":1,\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":464,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":224,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=json_number\",\"variant\":null},{\"id\":466,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":225,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=json_number_string\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-int",
+            "traits": {
+              "t": 1
+            },
+            "key": "<redacted:environment-key>_s1-int"
+          },
+          "condition_operand_types": {
+            "t": "int"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": true,
+                "name": "json_number",
+                "reason": "TARGETING_MATCH; segment=json_number",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": true,
+                "name": "json_number_string",
+                "reason": "TARGETING_MATCH; segment=json_number_string",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "json_number",
+                "metadata": {
+                  "id": 232,
+                  "source": "api"
+                }
+              },
+              {
+                "name": "json_number_string",
+                "metadata": {
+                  "id": 233,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=json_number",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=json_number_string",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "nested_string",
+          "identifier": "s1-nested_string",
+          "traits": {
+            "t": "[1]"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-nested_string\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"[1]\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-nested_string\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"[1]\",\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":468,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":226,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=nested\",\"variant\":null},{\"id\":469,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-nested_string",
+            "traits": {
+              "t": "[1]"
+            },
+            "key": "<redacted:environment-key>_s1-nested_string"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": true,
+                "name": "nested",
+                "reason": "TARGETING_MATCH; segment=nested",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": false,
+                "name": "malformed",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "nested",
+                "metadata": {
+                  "id": 234,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=nested",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      },
+      {
+        "input": {
+          "label": "malformed",
+          "identifier": "s1-malformed",
+          "traits": {
+            "t": "x"
+          }
+        },
+        "api": {
+          "method": "POST",
+          "path": "/identities/",
+          "request_body": "{\"identifier\": \"s1-malformed\", \"transient\": true, \"traits\": [{\"trait_key\": \"t\", \"trait_value\": \"x\"}]}",
+          "status": 200,
+          "body": "{\"identifier\":\"s1-malformed\",\"traits\":[{\"id\":null,\"trait_key\":\"t\",\"trait_value\":\"x\",\"transient\":true}],\"flags\":[{\"id\":459,\"feature\":{\"id\":225,\"name\":\"csv\",\"created_date\":\"2026-11-26T10:27:17.933422Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":461,\"feature\":{\"id\":226,\"name\":\"json_uk\",\"created_date\":\"2026-11-26T10:27:17.961358Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":463,\"feature\":{\"id\":227,\"name\":\"json_number\",\"created_date\":\"2026-11-26T10:27:17.988558Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":465,\"feature\":{\"id\":228,\"name\":\"json_number_string\",\"created_date\":\"2026-11-26T10:27:18.022814Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":467,\"feature\":{\"id\":229,\"name\":\"nested\",\"created_date\":\"2026-11-26T10:27:18.053321Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"control\",\"environment\":69,\"identity\":null,\"feature_segment\":null,\"enabled\":false,\"reason\":\"DEFAULT\",\"variant\":null},{\"id\":470,\"feature\":{\"id\":230,\"name\":\"malformed\",\"created_date\":\"2026-11-26T10:27:18.085754Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":false,\"type\":\"STANDARD\"},\"feature_state_value\":\"targeted\",\"environment\":69,\"identity\":null,\"feature_segment\":227,\"enabled\":true,\"reason\":\"TARGETING_MATCH; segment=malformed\",\"variant\":null}]}"
+        },
+        "engine": {
+          "identity_context": {
+            "identifier": "s1-malformed",
+            "traits": {
+              "t": "x"
+            },
+            "key": "<redacted:environment-key>_s1-malformed"
+          },
+          "condition_operand_types": {
+            "t": "str"
+          },
+          "segment_context_order": [
+            "csv",
+            "json_uk",
+            "json_number",
+            "json_number_string",
+            "nested",
+            "malformed"
+          ],
+          "result": {
+            "flags": {
+              "csv": {
+                "enabled": false,
+                "name": "csv",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 225
+                }
+              },
+              "json_uk": {
+                "enabled": false,
+                "name": "json_uk",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 226
+                }
+              },
+              "json_number": {
+                "enabled": false,
+                "name": "json_number",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 227
+                }
+              },
+              "json_number_string": {
+                "enabled": false,
+                "name": "json_number_string",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 228
+                }
+              },
+              "nested": {
+                "enabled": false,
+                "name": "nested",
+                "reason": "DEFAULT",
+                "value": "control",
+                "variant": null,
+                "metadata": {
+                  "id": 229
+                }
+              },
+              "malformed": {
+                "enabled": true,
+                "name": "malformed",
+                "reason": "TARGETING_MATCH; segment=malformed",
+                "value": "targeted",
+                "variant": null,
+                "metadata": {
+                  "id": 230
+                }
+              }
+            },
+            "segments": [
+              {
+                "name": "malformed",
+                "metadata": {
+                  "id": 235,
+                  "source": "api"
+                }
+              }
+            ]
+          }
+        },
+        "python_sdk": {
+          "flags": [
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 225,
+              "feature_name": "csv",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 226,
+              "feature_name": "json_uk",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 227,
+              "feature_name": "json_number",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 228,
+              "feature_name": "json_number_string",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": false,
+              "value": "control",
+              "feature_id": 229,
+              "feature_name": "nested",
+              "variant": null,
+              "reason": "DEFAULT",
+              "is_default": false,
+              "experiment": null
+            },
+            {
+              "enabled": true,
+              "value": "targeted",
+              "feature_id": 230,
+              "feature_name": "malformed",
+              "variant": null,
+              "reason": "TARGETING_MATCH; segment=malformed",
+              "is_default": false,
+              "experiment": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

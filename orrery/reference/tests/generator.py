@@ -19,7 +19,7 @@ from orrery.reference.values import normalize
 
 from .builders import condition, document, identity_override, rule, segment, state, variant
 
-VERSION = "wp04-interim-1"
+VERSION = "wp04-interim-2"
 
 OPERATORS = (
     "EQUAL", "NOT_EQUAL", "GREATER_THAN", "GREATER_THAN_INCLUSIVE", "LESS_THAN", "LESS_THAN_INCLUSIVE",
@@ -91,7 +91,8 @@ class _Case:
         if roll < 0.62:
             return rng.choice((["a"], ["a", 1], [], [[1]]))
         if roll < 0.622:
-            return rng.choice((10**400, "9" * 400))  # Too large for float arithmetic.
+            # Too large for float arithmetic; the last two exceed Python's digit limit.
+            return rng.choice((10**400, "9" * 400, "9" * 4301, "-" + "0" * 4301))
         return rng.choice(SCALARS)
 
     def make_traits(self):

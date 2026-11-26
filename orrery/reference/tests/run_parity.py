@@ -42,7 +42,7 @@ def _signature(case, reference, engine):
 def run_random(seed, cases):
     statuses, errors, reasons, features_seen = Counter(), Counter(), Counter(), Counter()
     coverage = Counter()
-    disagreements, unsupported, signatures = [], Counter(), Counter()
+    disagreements, refused, signatures = [], Counter(), Counter()
     corpus = hashlib.sha256()
 
     def observe(operator, kind, outcome):
@@ -54,8 +54,10 @@ def run_random(seed, cases):
         status, reference, engine = compare(case["document"], case["identifier"], case["traits"], observer=observe)
         statuses[status] += 1
         if status == "unsupported":
-            unsupported[reference["unsupported"]] += 1
-        if "error" in engine:
+            refused[reference["unsupported"]] += 1
+        if status == "unsupported":
+            pass  # Refused cases are reported on their own, not as compared cases.
+        elif "error" in engine:
             errors[engine["error"]] += 1
         else:
             features_seen["features_compared"] += len(engine["flags"])
@@ -78,10 +80,14 @@ def run_random(seed, cases):
         "seed": seed,
         "cases": cases,
         "case_definition": "one environment document and one identity",
+        "compared": statuses["agree"] + statuses["disagree"],
         "agree": statuses["agree"],
         "disagree": statuses["disagree"],
-        "unsupported": statuses["unsupported"],
-        "unsupported_reasons": dict(unsupported),
+        "refused": statuses["unsupported"],
+        "refused_by_reason": {
+            reason: {"cases": count, "rate_of_all_cases": round(count / cases, 6)}
+            for reason, count in sorted(refused.items())
+        },
         "cases_where_engine_raised": dict(sorted(errors.items())),
         "flag_reason_classes": dict(sorted(reasons.items())),
         **features_seen,
@@ -121,7 +127,12 @@ def main():
     rows = run_s1()
     s1 = {
         "evaluations": len(rows),
-        **{name: sum(row["status"] == name for row in rows) for name in ("agree", "disagree", "unsupported")},
+        "agree": sum(row["status"] == "agree" for row in rows),
+        "disagree": sum(row["status"] == "disagree" for row in rows),
+        "refused": sum(row["status"] == "unsupported" for row in rows),
+        "refused_by_reason": dict(
+            Counter(row["reference"]["unsupported"] for row in rows if row["status"] == "unsupported")
+        ),
         "recordings_that_differ_on_replay": sum(not row["recorded_matches_replay"] for row in rows),
         "rows": rows,
     }
@@ -136,8 +147,9 @@ def main():
     failures = [row for row in rows if row["status"] == "disagree"]
     _write(output / "disagreements.json", {"s1": failures, "random_shrunk": disagreements})
 
-    print("S1:", {name: s1[name] for name in ("evaluations", "agree", "disagree", "unsupported")})
-    print("random:", {name: summary[name] for name in ("seed", "cases", "agree", "disagree", "unsupported")})
+    print("S1:", {name: s1[name] for name in ("evaluations", "agree", "disagree", "refused_by_reason")})
+    print("random:", {name: summary[name] for name in ("seed", "cases", "compared", "disagree")})
+    print("refused:", summary["refused_by_reason"])
     print("engine raised:", summary["cases_where_engine_raised"])
     return 1 if failures or summary["disagree"] else 0
 

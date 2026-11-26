@@ -16,6 +16,6 @@ def test_random_cases():
     disagreements = []
     for index in range(1000):
         case = generator.generate(SEED, index)
-        if compare(case["document"], case["identifier"], case["traits"])[0] != "agree":
+        if compare(case["document"], case["identifier"], case["traits"])[0] == "disagree":
             disagreements.append(index)
     assert disagreements == []

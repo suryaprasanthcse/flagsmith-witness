@@ -1,0 +1,16 @@
+{
+  "admin_panel_feature_id": 1,
+  "checkout_feature_id": 2,
+  "dashboard_environment_id": 3,
+  "engine": "11.1.2",
+  "environment_id": 1,
+  "port": 18003,
+  "project": "flagsmith-witness-s3",
+  "project_id": 1,
+  "publish_feature_id": 4,
+  "scheduled_feature_id": 5,
+  "segment_id": 1,
+  "settings_module": "witness_s3.settings",
+  "sibling_environment_id": 2,
+  "versioning_v2": true
+}

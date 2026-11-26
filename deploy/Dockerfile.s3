@@ -1,0 +1,5 @@
+FROM docker.io/flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
+
+COPY --chmod=0755 admission/s2/*.py /app/witness_s2/
+COPY --chmod=0755 admission/s3/*.py /app/witness_s3/
+ENV DJANGO_SETTINGS_MODULE=witness_s3.settings

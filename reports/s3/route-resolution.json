@@ -1,0 +1,120 @@
+[
+  {
+    "drf_view": "custom_auth.views.CustomAuthTokenLoginOrRequestMFACode",
+    "handler": "custom_auth.views.View.as_view.<locals>.view",
+    "path": "/api/v1/auth/login/",
+    "route": "api-v1:custom_auth:custom-mfa-authtoken-login",
+    "route_parameter_names": []
+  },
+  {
+    "drf_view": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "handler": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "path": "/api/v1/environments/1/features/1/versions/",
+    "route": "api-v1:versioning:environment-feature-versions-list",
+    "route_parameter_names": [
+      "environment_pk",
+      "feature_pk"
+    ]
+  },
+  {
+    "drf_view": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "handler": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "path": "/api/v1/environments/1/features/2/versions/",
+    "route": "api-v1:versioning:environment-feature-versions-list",
+    "route_parameter_names": [
+      "environment_pk",
+      "feature_pk"
+    ]
+  },
+  {
+    "drf_view": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "handler": "features.versioning.views.EnvironmentFeatureVersionViewSet",
+    "path": "/api/v1/environments/1/features/4/versions/",
+    "route": "api-v1:versioning:environment-feature-versions-list",
+    "route_parameter_names": [
+      "environment_pk",
+      "feature_pk"
+    ]
+  },
+  {
+    "drf_view": null,
+    "environment_ids": [
+      1
+    ],
+    "handler": "app.views.index",
+    "mapping": "key-resolves-but-no-drf-handler",
+    "path": "/api/v1/environments/<redacted:s3_demo_client_key>/create-change-request/",
+    "route": "index",
+    "route_parameter_names": []
+  },
+  {
+    "drf_view": "environments.identities.views.SDKIdentities",
+    "handler": "environments.identities.views.View.as_view.<locals>.view",
+    "path": "/api/v1/identities/",
+    "route": "api-v1:sdk-identities",
+    "route_parameter_names": []
+  },
+  {
+    "drf_view": "organisations.invites.views.InviteLinkViewSet",
+    "environment_ids": [
+      1,
+      2
+    ],
+    "handler": "organisations.invites.views.InviteLinkViewSet",
+    "mapping": "organisation-fallback-candidates",
+    "organisation_id": 1,
+    "path": "/api/v1/organisations/1/invite-links/",
+    "route": "api-v1:organisations:organisation-invite-links-list",
+    "route_parameter_names": [
+      "organisation_pk"
+    ]
+  },
+  {
+    "drf_view": "features.multivariate.views.MultivariateFeatureOptionViewSet",
+    "environment_ids": [
+      1,
+      2
+    ],
+    "feature_id": 2,
+    "handler": "features.multivariate.views.MultivariateFeatureOptionViewSet",
+    "mapping": "feature-project-environments",
+    "option_verified": true,
+    "path": "/api/v1/projects/1/features/2/mv-options/1/",
+    "project_id": 1,
+    "route": "api-v1:projects:feature-mv-options-detail",
+    "route_parameter_names": [
+      "feature_pk",
+      "pk",
+      "project_pk"
+    ]
+  },
+  {
+    "drf_view": "features.multivariate.views.MultivariateFeatureOptionViewSet",
+    "environment_ids": [
+      1,
+      2
+    ],
+    "feature_id": 2,
+    "handler": "features.multivariate.views.MultivariateFeatureOptionViewSet",
+    "mapping": "feature-project-environments",
+    "option_verified": true,
+    "path": "/api/v1/projects/1/features/2/mv-options/2/",
+    "project_id": 1,
+    "route": "api-v1:projects:feature-mv-options-detail",
+    "route_parameter_names": [
+      "feature_pk",
+      "pk",
+      "project_pk"
+    ]
+  },
+  {
+    "drf_view": "segments.views.SegmentViewSet",
+    "handler": "segments.views.SegmentViewSet",
+    "path": "/api/v1/projects/1/segments/1/",
+    "route": "api-v1:projects:project-segments-detail",
+    "route_parameter_names": [
+      "pk",
+      "project_pk"
+    ]
+  }
+]

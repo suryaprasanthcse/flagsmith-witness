@@ -1,0 +1,6 @@
+**
+!admission/
+!admission/s2/
+!admission/s2/*.py
+!admission/s3/
+!admission/s3/*.py

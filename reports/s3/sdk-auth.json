@@ -1,0 +1,504 @@
+[
+  {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": [
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.715491Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 3,
+          "initial_value": "live",
+          "name": "publish_flag",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "live",
+        "id": 5,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.516688Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 5,
+          "initial_value": "before",
+          "name": "s3_scheduled",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 8,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.560969Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 1,
+          "initial_value": "control",
+          "name": "admin_panel",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 18,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.674523Z",
+          "default_enabled": true,
+          "description": null,
+          "id": 2,
+          "initial_value": "control",
+          "name": "checkout_cta",
+          "type": "MULTIVARIATE"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 22,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.446329Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 4,
+          "initial_value": "before",
+          "name": "s3_publish",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 23,
+        "identity": null,
+        "reason": "STATIC"
+      }
+    ],
+    "input": null,
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "GET",
+    "path": "/api/v1/flags/",
+    "route": "api-v1:flags",
+    "status": 200
+  },
+  {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": {
+      "allow_client_traits": true,
+      "api_key": "<redacted:s3_demo_client_key>",
+      "feature_states": [
+        {
+          "django_id": 1,
+          "enabled": false,
+          "feature": {
+            "id": 1,
+            "name": "admin_panel",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "control",
+          "featurestate_uuid": "479f1dcf-7b8f-40b0-b0af-62da6653e38c",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "django_id": 4,
+          "enabled": true,
+          "feature": {
+            "id": 2,
+            "name": "checkout_cta",
+            "type": "MULTIVARIATE"
+          },
+          "feature_segment": null,
+          "feature_state_value": "control",
+          "featurestate_uuid": "eb9b18d3-13a5-4018-a2f6-dd5f1b2cfc9d",
+          "multivariate_feature_state_values": [
+            {
+              "id": 5,
+              "multivariate_feature_option": {
+                "id": 1,
+                "key": "blue",
+                "value": "blue"
+              },
+              "mv_fs_value_uuid": "c0021c74-7d84-4bf2-a289-7ca17199c548",
+              "percentage_allocation": 40.0
+            },
+            {
+              "id": 6,
+              "multivariate_feature_option": {
+                "id": 2,
+                "key": "green",
+                "value": "green"
+              },
+              "mv_fs_value_uuid": "1779d6b7-f5e2-41f2-a631-6284b1f2d872",
+              "percentage_allocation": 60.0
+            }
+          ]
+        },
+        {
+          "django_id": 5,
+          "enabled": false,
+          "feature": {
+            "id": 3,
+            "name": "publish_flag",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "live",
+          "featurestate_uuid": "ca6b47c9-a967-4f33-be04-306e94c99079",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "django_id": 7,
+          "enabled": true,
+          "feature": {
+            "id": 4,
+            "name": "s3_publish",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "before",
+          "featurestate_uuid": "572ae82e-56a2-4392-b69b-3da53fa36ed2",
+          "multivariate_feature_state_values": []
+        },
+        {
+          "django_id": 8,
+          "enabled": false,
+          "feature": {
+            "id": 5,
+            "name": "s3_scheduled",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "before",
+          "featurestate_uuid": "1a6b8a8b-68f4-48b7-bbbb-e32aa6b50e83",
+          "multivariate_feature_state_values": []
+        }
+      ],
+      "hide_disabled_flags": null,
+      "hide_sensitive_data": false,
+      "id": 1,
+      "identity_overrides": [],
+      "name": "Demo",
+      "project": {
+        "enable_realtime_updates": false,
+        "hide_disabled_flags": false,
+        "id": 1,
+        "name": "Acme",
+        "organisation": {
+          "feature_analytics": false,
+          "id": 1,
+          "name": "WITNESS S3",
+          "persist_trait_data": true,
+          "stop_serving_flags": false
+        },
+        "segments": [
+          {
+            "feature_states": [
+              {
+                "django_id": 2,
+                "enabled": true,
+                "feature": {
+                  "id": 1,
+                  "name": "admin_panel",
+                  "type": "STANDARD"
+                },
+                "feature_segment": {
+                  "priority": 1
+                },
+                "feature_state_value": "staff-access",
+                "featurestate_uuid": "2359ba9a-f5a2-42ec-8bdb-cf55e3964858",
+                "multivariate_feature_state_values": []
+              }
+            ],
+            "id": 1,
+            "name": "staff-s3-edited",
+            "rules": [
+              {
+                "conditions": [],
+                "rules": [
+                  {
+                    "conditions": [
+                      {
+                        "operator": "EQUAL",
+                        "property_": "role",
+                        "value": "staff"
+                      }
+                    ],
+                    "rules": [],
+                    "type": "ALL"
+                  }
+                ],
+                "type": "ALL"
+              }
+            ]
+          },
+          {
+            "feature_states": [
+              {
+                "django_id": 3,
+                "enabled": true,
+                "feature": {
+                  "id": 1,
+                  "name": "admin_panel",
+                  "type": "STANDARD"
+                },
+                "feature_segment": {
+                  "priority": 0
+                },
+                "feature_state_value": "fallback-access",
+                "featurestate_uuid": "780b6ef7-2598-4860-94f0-1c895d565901",
+                "multivariate_feature_state_values": []
+              }
+            ],
+            "id": 2,
+            "name": "staff-fallback",
+            "rules": [
+              {
+                "conditions": [],
+                "rules": [
+                  {
+                    "conditions": [
+                      {
+                        "operator": "EQUAL",
+                        "property_": "role",
+                        "value": "staff"
+                      }
+                    ],
+                    "rules": [],
+                    "type": "ALL"
+                  }
+                ],
+                "type": "ALL"
+              }
+            ]
+          },
+          {
+            "feature_states": [
+              {
+                "django_id": 17,
+                "enabled": false,
+                "feature": {
+                  "id": 1,
+                  "name": "admin_panel",
+                  "type": "STANDARD"
+                },
+                "feature_segment": {
+                  "priority": 2
+                },
+                "feature_state_value": "control",
+                "featurestate_uuid": "c9e10c2e-4c10-437d-b7f0-4b42f52de49a",
+                "multivariate_feature_state_values": []
+              }
+            ],
+            "id": 3,
+            "name": "staff-candidate",
+            "rules": [
+              {
+                "conditions": [],
+                "rules": [
+                  {
+                    "conditions": [
+                      {
+                        "operator": "EQUAL",
+                        "property_": "role",
+                        "value": "staff"
+                      }
+                    ],
+                    "rules": [],
+                    "type": "ALL"
+                  }
+                ],
+                "type": "ALL"
+              }
+            ]
+          }
+        ],
+        "server_key_only_feature_ids": []
+      },
+      "updated_at": "2026-11-26T12:57:02.319009+00:00",
+      "use_identity_composite_key_for_hashing": true,
+      "use_identity_overrides_in_local_eval": true
+    },
+    "input": null,
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "GET",
+    "path": "/api/v1/environment-document/",
+    "route": "api-v1:environment-document",
+    "status": 200
+  },
+  {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": {
+      "flags": [
+        {
+          "enabled": false,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:53:18.715491Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 3,
+            "initial_value": "live",
+            "name": "publish_flag",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "live",
+          "id": 5,
+          "identity": null,
+          "reason": "STATIC",
+          "variant": null
+        },
+        {
+          "enabled": false,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:53:22.516688Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 5,
+            "initial_value": "before",
+            "name": "s3_scheduled",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "before",
+          "id": 8,
+          "identity": null,
+          "reason": "STATIC",
+          "variant": null
+        },
+        {
+          "enabled": false,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:53:18.560969Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 1,
+            "initial_value": "control",
+            "name": "admin_panel",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "control",
+          "id": 18,
+          "identity": null,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "enabled": true,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:53:18.674523Z",
+            "default_enabled": true,
+            "description": null,
+            "id": 2,
+            "initial_value": "control",
+            "name": "checkout_cta",
+            "type": "MULTIVARIATE"
+          },
+          "feature_segment": null,
+          "feature_state_value": "green",
+          "id": 22,
+          "identity": null,
+          "reason": "SPLIT; weight=60.0",
+          "variant": "green"
+        },
+        {
+          "enabled": true,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:53:22.446329Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 4,
+            "initial_value": "before",
+            "name": "s3_publish",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "before",
+          "id": 23,
+          "identity": null,
+          "reason": "STATIC",
+          "variant": null
+        }
+      ],
+      "identifier": "s3-sdk",
+      "traits": []
+    },
+    "input": {
+      "identifier": "s3-sdk",
+      "traits": [],
+      "transient": true
+    },
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "POST",
+    "path": "/api/v1/identities/",
+    "route": "api-v1:sdk-identities",
+    "status": 200
+  },
+  {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": {
+      "identity": {
+        "identifier": "s3-sdk-traits"
+      },
+      "trait_key": "s3_probe",
+      "trait_value": "observed"
+    },
+    "input": {
+      "identity": {
+        "identifier": "s3-sdk-traits"
+      },
+      "trait_key": "s3_probe",
+      "trait_value": "observed"
+    },
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "POST",
+    "path": "/api/v1/traits/",
+    "route": "api-v1:sdk-traits-list",
+    "status": 200
+  }
+]

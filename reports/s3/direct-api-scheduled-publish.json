@@ -1,0 +1,253 @@
+{
+  "after": {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": [
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.715491Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 3,
+          "initial_value": "live",
+          "name": "publish_flag",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "live",
+        "id": 5,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.516688Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 5,
+          "initial_value": "before",
+          "name": "s3_scheduled",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 8,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.560969Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 1,
+          "initial_value": "control",
+          "name": "admin_panel",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 18,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.674523Z",
+          "default_enabled": true,
+          "description": null,
+          "id": 2,
+          "initial_value": "control",
+          "name": "checkout_cta",
+          "type": "MULTIVARIATE"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 22,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.446329Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 4,
+          "initial_value": "before",
+          "name": "s3_publish",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 23,
+        "identity": null,
+        "reason": "STATIC"
+      }
+    ],
+    "input": null,
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "GET",
+    "path": "/api/v1/flags/",
+    "route": "api-v1:flags",
+    "status": 200
+  },
+  "before": {
+    "authenticator": "environments.authentication.EnvironmentKeyAuthentication",
+    "body": [
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.715491Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 3,
+          "initial_value": "live",
+          "name": "publish_flag",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "live",
+        "id": 5,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.516688Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 5,
+          "initial_value": "before",
+          "name": "s3_scheduled",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 8,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": false,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.560969Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 1,
+          "initial_value": "control",
+          "name": "admin_panel",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 18,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:18.674523Z",
+          "default_enabled": true,
+          "description": null,
+          "id": 2,
+          "initial_value": "control",
+          "name": "checkout_cta",
+          "type": "MULTIVARIATE"
+        },
+        "feature_segment": null,
+        "feature_state_value": "control",
+        "id": 22,
+        "identity": null,
+        "reason": "STATIC"
+      },
+      {
+        "enabled": true,
+        "environment": 1,
+        "feature": {
+          "created_date": "2026-11-26T12:53:22.446329Z",
+          "default_enabled": false,
+          "description": null,
+          "id": 4,
+          "initial_value": "before",
+          "name": "s3_publish",
+          "type": "STANDARD"
+        },
+        "feature_segment": null,
+        "feature_state_value": "before",
+        "id": 23,
+        "identity": null,
+        "reason": "STATIC"
+      }
+    ],
+    "input": null,
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "kind": "sdk_environment"
+    },
+    "method": "GET",
+    "path": "/api/v1/flags/",
+    "route": "api-v1:flags",
+    "status": 200
+  },
+  "mutation": {
+    "authenticator": "rest_framework.authentication.TokenAuthentication",
+    "body": {
+      "created_at": "2026-11-26T13:01:35.321557Z",
+      "created_by": 1,
+      "description": null,
+      "is_live": false,
+      "live_from": "2026-11-28T13:01:35.227030Z",
+      "published": true,
+      "published_by": 1,
+      "updated_at": "2026-11-26T13:01:35.346051Z",
+      "uuid": "04734133-8387-4e9e-8bf3-98a22f4e7ab6"
+    },
+    "input": {
+      "feature_states_to_update": [
+        {
+          "enabled": true,
+          "feature_state_value": {
+            "string_value": "scheduled",
+            "value_type": "unicode"
+          }
+        }
+      ],
+      "live_from": "2026-11-28T13:01:35.227030+00:00",
+      "publish_immediately": true
+    },
+    "mapping": {
+      "environment_ids": [
+        1
+      ],
+      "feature_belongs_to_project": true,
+      "kind": "explicit_environment",
+      "version_belongs_to_environment_and_feature": null
+    },
+    "method": "POST",
+    "path": "/api/v1/environments/1/features/5/versions/",
+    "route": "api-v1:versioning:environment-feature-versions-list",
+    "status": 201
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "browser_version": "158.0.8127.88",
+  "changed_form_value": "staff-s2-dashboard-edit",
+  "dashboard_path": "/project/1/segments/1",
+  "denial_detail_visible": false,
+  "http_status": 409,
+  "login_status": 200,
+  "method": "PUT",
+  "response_body": "{\"code\": \"witness_violation\", \"detail\": \"WITNESS denied this change in the save-time gate probe.\", \"invariant\": {\"id\": \"s2-deny-all\", \"description\": \"Deny every mapped demo write\"}, \"environment\": [{\"id\": \"1\", \"name\": \"Demo\"}], \"witness\": {\"identifier\": \"s2-staff\", \"traits\": {\"role\": \"staff\"}}, \"observed\": {\"oracle_b_before\": {\"1\": {\"name\": \"Demo\", \"flags\": {\"admin_panel\": {\"enabled\": true, \"value\": \"staff-access\", \"variant\": null, \"reason\": \"TARGETING_MATCH; segment=staff\"}, \"checkout_cta\": {\"enabled\": true, \"value\": \"blue\", \"variant\": \"blue\", \"reason\": \"SPLIT; weight=50.0\"}, \"publish_flag\": {\"enabled\": false, \"value\": \"live\", \"variant\": null, \"reason\": \"STATIC\"}}}}, \"oracle_b_after\": {\"1\": {\"name\": \"Demo\", \"flags\": {\"admin_panel\": {\"enabled\": true, \"value\": \"staff-access\", \"variant\": null, \"reason\": \"TARGETING_MATCH; segment=staff-s2-dashboard-edit\"}, \"checkout_cta\": {\"enabled\": true, \"value\": \"blue\", \"variant\": \"blue\", \"reason\": \"SPLIT; weight=50.0\"}, \"publish_flag\": {\"enabled\": false, \"value\": \"live\", \"variant\": null, \"reason\": \"STATIC\"}}}}}, \"region\": \"All demo identities in the gate probe\", \"certificate\": null, \"mode\": \"enforcing\", \"probe\": {\"upstream_status\": 200, \"outer_atomic_active\": true, \"transaction_before\": 1937, \"transaction_after\": 1937, \"pending_table_changes\": {\"audit\": {}, \"tasks\": {\"task_processor_task\": {\"before_count\": 12, \"after_count\": 13}}, \"history\": {\"segments_historicalcondition\": {\"before_count\": 3, \"after_count\": 4}, \"segments_historicalsegment\": {\"before_count\": 3, \"after_count\": 5}, \"segments_historicalsegmentrule\": {\"before_count\": 6, \"after_count\": 8}}, \"configuration\": {\"segments_condition\": {\"before_count\": 3, \"after_count\": 4}, \"segments_segment\": {\"before_count\": 3, \"after_count\": 4}, \"segments_segmentrule\": {\"before_count\": 6, \"after_count\": 8}}}, \"pending_environment_updated_at\": {\"1\": \"2026-11-26T12:31:08.557585+00:00\", \"2\": \"2026-11-26T12:35:20.976916+00:00\"}}}",
+  "response_path": "/api/v1/projects/1/segments/1/",
+  "result": "PASS",
+  "visible_toast": "Error\nError creating segment"
+}

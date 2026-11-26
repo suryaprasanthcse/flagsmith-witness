@@ -1,0 +1,65 @@
+{
+  "endpoints": {
+    "flags": {
+      "disabled": {
+        "median_ms": 14.74925,
+        "n": 400,
+        "p95_ms": 19.1162
+      },
+      "enabled": {
+        "median_ms": 14.77745,
+        "n": 400,
+        "p95_ms": 19.0259
+      },
+      "enabled_minus_disabled_ms": {
+        "median_ms": 0.028200000000000003,
+        "p95_ms": -0.09029999999999916
+      },
+      "response_body_hashes": 1
+    },
+    "identities": {
+      "disabled": {
+        "median_ms": 18.41035,
+        "n": 400,
+        "p95_ms": 23.9564
+      },
+      "enabled": {
+        "median_ms": 18.6133,
+        "n": 400,
+        "p95_ms": 25.4421
+      },
+      "enabled_minus_disabled_ms": {
+        "median_ms": 0.20294999999999774,
+        "p95_ms": 1.4857000000000014
+      },
+      "response_body_hashes": 1
+    }
+  },
+  "p95_method": "nearest rank",
+  "phases": [
+    {
+      "middleware_present": true,
+      "mode": "enabled",
+      "phase": 1
+    },
+    {
+      "middleware_present": false,
+      "mode": "disabled",
+      "phase": 2
+    },
+    {
+      "middleware_present": false,
+      "mode": "disabled",
+      "phase": 3
+    },
+    {
+      "middleware_present": true,
+      "mode": "enabled",
+      "phase": 4
+    }
+  ],
+  "required_p95_overhead_ms": "< 5",
+  "result": "PASS",
+  "samples_per_endpoint_per_phase": 200,
+  "warmup_per_endpoint_per_phase": 30
+}

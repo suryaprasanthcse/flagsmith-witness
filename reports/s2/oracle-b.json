@@ -1,0 +1,99 @@
+{
+  "after_rollback_http": {
+    "body": {
+      "flags": [
+        {
+          "enabled": true,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:31:09.032876Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 1,
+            "initial_value": "control",
+            "name": "admin_panel",
+            "type": "STANDARD"
+          },
+          "feature_segment": 1,
+          "feature_state_value": "staff-access",
+          "id": 2,
+          "identity": null,
+          "reason": "TARGETING_MATCH; segment=staff",
+          "variant": null
+        },
+        {
+          "enabled": true,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:31:09.106291Z",
+            "default_enabled": true,
+            "description": null,
+            "id": 2,
+            "initial_value": "control",
+            "name": "checkout_cta",
+            "type": "MULTIVARIATE"
+          },
+          "feature_segment": null,
+          "feature_state_value": "blue",
+          "id": 4,
+          "identity": null,
+          "reason": "SPLIT; weight=50.0",
+          "variant": "blue"
+        },
+        {
+          "enabled": false,
+          "environment": 1,
+          "feature": {
+            "created_date": "2026-11-26T12:31:09.137015Z",
+            "default_enabled": false,
+            "description": null,
+            "id": 3,
+            "initial_value": "live",
+            "name": "publish_flag",
+            "type": "STANDARD"
+          },
+          "feature_segment": null,
+          "feature_state_value": "live",
+          "id": 5,
+          "identity": null,
+          "reason": "STATIC",
+          "variant": null
+        }
+      ],
+      "identifier": "s2-staff",
+      "traits": [
+        {
+          "id": null,
+          "trait_key": "role",
+          "trait_value": "staff",
+          "transient": true
+        }
+      ]
+    },
+    "status": 200
+  },
+  "atomic_active": true,
+  "oracle_b_before": {
+    "enabled": true,
+    "reason": "TARGETING_MATCH; segment=staff",
+    "value": "staff-access",
+    "variant": null
+  },
+  "oracle_b_pending": {
+    "enabled": true,
+    "reason": "TARGETING_MATCH; segment=staff-fallback",
+    "value": "fallback-access",
+    "variant": null
+  },
+  "result": "PASS",
+  "service": "evaluation.services.evaluate_identity",
+  "transaction_after": 1895,
+  "transaction_before": 1895,
+  "transaction_source": "rollback/segment-edit.json",
+  "witness": {
+    "identifier": "s2-staff",
+    "traits": {
+      "role": "staff"
+    }
+  }
+}

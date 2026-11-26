@@ -1,0 +1,563 @@
+{
+  "after": {
+    "environment_updated_at": {
+      "1": "2026-11-26T12:31:08.557585+00:00"
+    },
+    "tables": {
+      "audit": {
+        "audit_auditlog": []
+      },
+      "configuration": {
+        "environments_environment": [
+          "68af7e5a889a6d08b020e09d345e670b"
+        ],
+        "environments_environmentapikey": [
+          "b66994b0cc8a8139d7464b5317371290"
+        ],
+        "environments_identity": [],
+        "environments_trait": [],
+        "environments_userenvironmentpermission": [],
+        "environments_userenvironmentpermission_permissions": [],
+        "environments_userpermissiongroupenvironmentpermission": [],
+        "environments_userpermissiongroupenvironmentpermission_permia538": [],
+        "environments_webhook": [],
+        "feature_versioning_environmentfeatureversion": [
+          "016577f3113f4c563c93d39b113aa294",
+          "807e9eba7a03fc36f9a97a5a387de6fe",
+          "b9b8e603ee5b4e593ebba8204d8ad5e7",
+          "e40d13bcbfbd5a72f9b13207358c1278"
+        ],
+        "feature_versioning_versionchangeset": [],
+        "features_feature": [
+          "3b5b494aaaa4fae7335d3613eb3887bb",
+          "b12c4073f8cde3f92f57db7f02a70263",
+          "dcd865f9a2790b23fba04167a14a8e00"
+        ],
+        "features_feature_group_owners": [],
+        "features_feature_owners": [],
+        "features_feature_tags": [],
+        "features_featuresegment": [
+          "3b5ae79ed0615edaf891cf9637fd724f",
+          "bfeeeeecb6669903aeb507d3248d2965"
+        ],
+        "features_featurestate": [
+          "1e84dc28a7f6ccef5fb9a1f52724c824",
+          "3f1c1167c4b22edac9cf2d6120b1c04a",
+          "7e8075809e6648655043867f1a09f1e1",
+          "cdd7bd4b02cef777d6004afd73c18779",
+          "e51d96c5be3d90839a2881ab01cffd32",
+          "fe6b7410b7d2dabd25df5af1f892edf0"
+        ],
+        "features_featurestatevalue": [
+          "3a4ab87a45b6066882b0cdfe9972e9d2",
+          "aaa85451565b4b07f9f7666cae4644ad",
+          "c0981848dd8b48fe5238275fa596a77f",
+          "dd17d0993c9e1c75f87b4bc9047f8ca1",
+          "e88774a77b9ee845e7c1f42bb4916f34",
+          "f81615d0475248d5e92225a25c6f1949"
+        ],
+        "features_import_export_featureexport": [],
+        "features_import_export_featureimport": [],
+        "features_import_export_flagsmithonflagsmithfeatureexport": [],
+        "multivariate_multivariatefeatureoption": [
+          "17c56cfecb775d6af8b305f09b58b6d7",
+          "f6717cf06dc346eba3e3f5fbf64f257b"
+        ],
+        "multivariate_multivariatefeaturestatevalue": [
+          "1148f27cf1da3c44eea03e626424209c",
+          "47fa4992fa16852fa2f9f45870a9cbe5"
+        ],
+        "segments_condition": [
+          "502b7a4d9a7bab8561a6424d5a901891",
+          "8bb43a1161e99515fa65970cefd20fd1",
+          "c5561b0e279f55ac6455a9a75366375b"
+        ],
+        "segments_segment": [
+          "1359ec49e9a4eccbf12646572094d5cf",
+          "2addf7df840f6d6135004660bafee5b4",
+          "830a3bfa017031dc255d230283ccc3dc"
+        ],
+        "segments_segmentrule": [
+          "0a79cc899a146db5cc3a1d9202965389",
+          "11e57f5fb8a0720328abb7ab94cc34cb",
+          "20d7ff8978ac79d0f275495c07c60d04",
+          "69d1b653a3093df59070a64984cce4cc",
+          "a21d727f39fed9b8c7fc7c867876f930",
+          "defdc2836f848bb3dc06a60e6f959a8c"
+        ],
+        "segments_whitelistedsegment": []
+      },
+      "history": {
+        "environments_historicalenvironment": [
+          "e31afd317edf68f5a8643c9dd5b123a7"
+        ],
+        "feature_health_historicalfeaturehealthevent": [],
+        "feature_health_historicalfeaturehealthprovider": [],
+        "feature_versioning_historicalenvironmentfeatureversion": [
+          "4b847dc21a2d34f8190600c4380240cb",
+          "5cd73fc4e85af5a3c6955574f3fe48fb",
+          "87fa4145dff1dbc20e8e91c4345bbe72",
+          "b1df0ba53b8a8512b9e8c9bec68b7df1"
+        ],
+        "features_historicalfeature": [
+          "44493a340566577e0d1db039c42cad32",
+          "4465d244737870f2f8b1701a028672b5",
+          "80e85e19ccdc036cf07e60737b1a0ebd",
+          "e40f26e8c3b22ec96af9e2b000b70339"
+        ],
+        "features_historicalfeaturesegment": [
+          "00f237e404f10f9f832c13365631511b",
+          "123b7fd161c3920cae55ff0eae5b6cfc"
+        ],
+        "features_historicalfeaturestate": [
+          "4381066d5c371e8e891dc570b4b4de79",
+          "56daa835686c9b244f4f95da9c934410",
+          "5c7063d0174a4820790ee3eb15abf249",
+          "9815afb0d233e7a2d0972fdbc47c93f2",
+          "9ca3a846939579fe5f48f9dadb76ec46",
+          "a1d894f09e9b342329b1ddb617f206b5",
+          "fdec761d999071d96ec974762ed64749"
+        ],
+        "features_historicalfeaturestatevalue": [
+          "243740a942ea3bd749682bfae8d92c91",
+          "30ac7c6f7ddb365bfc9e21b73e9a3573",
+          "3ea337cf434f1f1d31aebc2e3da6500c",
+          "72d5ef7a4ecb33de6959a227e4bb7372",
+          "9ddbb64f7f68f0121bdd7b2203a09a79",
+          "ac2435a518f8285f9db9f961f30ec696",
+          "b43e61624052e16d630d55731e768cbe",
+          "f38a870d1072f09a88cb882ca56e714d",
+          "fa394552426c1b9715a3af41ebe44921"
+        ],
+        "launch_darkly_historicallaunchdarklyimportrequest": [],
+        "multivariate_historicalmultivariatefeatureoption": [
+          "2e32485deed51a374013238591fca1f3",
+          "fc1a8ba524edac93e86d0ddfa69e14a3"
+        ],
+        "multivariate_historicalmultivariatefeaturestatevalue": [
+          "2426ca441c1e032db585f08d2dc52a0e",
+          "52623cdb5f3021bdabf396cc5020b0f9"
+        ],
+        "organisations_historicalsubscription": [
+          "f80bfe00f239225777dd1955b8751839"
+        ],
+        "release_pipelines_core_historicalreleasepipeline": [],
+        "segments_historicalcondition": [
+          "3edd31b3306037a4303eac4956794945",
+          "beb0cd1fa0011ec83a4144da3dd2870c",
+          "c8ff406eb9e538c8424801c061b733be"
+        ],
+        "segments_historicalsegment": [
+          "088d9514dd250ed09250e1423fec46f9",
+          "679b1a7f4e1ca0775e3b7b65f1821a45",
+          "7ec772f533ba8b86cc95ceae2c061ccc"
+        ],
+        "segments_historicalsegmentrule": [
+          "1fc0c2eb25c70c00f03193c5d1bf128c",
+          "3004a89a632413af84feceea988a139e",
+          "654913805eaa0015fe646ab25fbfbd4a",
+          "8488132c44b9d7215773c4c392edea5b",
+          "bf4abd835045ba9a9b6f455ca93c82d7",
+          "d81a8b1697e3a1066cc29c6e30e19393"
+        ],
+        "workflows_core_historicalchangerequest": [],
+        "workflows_core_historicalchangerequestapproval": []
+      },
+      "tasks": {
+        "task_processor_healthcheckmodel": [],
+        "task_processor_recurringtask": [
+          "0e17c0b18bce41121f0abc9f781aceab",
+          "0f11ae118fb1fe10de6d05e16616ba46",
+          "1d2c3c8c6fcd9f18e36572e7e5f314c4",
+          "a3bd002299b3843e1e7f1117863cf9c7",
+          "aca16a32af01282da7644ce99e697d3d",
+          "bd35ba700fd18c7c52cfae695a891305",
+          "c2fd6bb296f779a0840740199fb08f59",
+          "c57afccd1c696d26d4581cf5cb7a5a35",
+          "cb47769738fee20d47ced7e3742761cd",
+          "cd06127a0d96e0f0ae75bc6860352ab3",
+          "d0ad2929a92c33d5af0e3642887f0dc4",
+          "d8e49e1e3b3937751b5aa232764c018b",
+          "e1612eb7671dba89a7db8845471f7b14",
+          "e3b709239e4b1c38ec5980a4d743a6f3"
+        ],
+        "task_processor_recurringtaskrun": [
+          "031a3c049a41e2480b5eccc8bb813752",
+          "051153be755f3fdd49a4fc761f881407",
+          "09f6a6580bb2dc2cd03041c301f0f2cb",
+          "17e3a518a38ef69df433ba68c4711f21",
+          "4b2366783235b82158ede6ff357c1039",
+          "4e4bb509f3c6800f3d5baad49b47def5",
+          "6d94b7a0d65f6483c984064450b894b4",
+          "767ed6301793189c825a494c5bc39ee9",
+          "9fc50174eb39621369b743e25a6462b5",
+          "accbe187529618ecf5819533925fa75b",
+          "bb5092813eda58fbcecc39d678b085cd",
+          "d2e15d8f4de2ab4cea1b3febd7ea5936",
+          "d535b7c7cd3854e1101659939ed0d355",
+          "e52ceede5dfe4d78afb56bd1d6abeaaf"
+        ],
+        "task_processor_task": [
+          "067d0e36877d6585af6bbc1b6b7031c1",
+          "1b3381e3592696faddb682b0e2afe96b",
+          "222742366e3991aa1c9019a39bcd0ab7",
+          "4c9ad147dffb284fdf216147f6534522",
+          "53fdc52ce0eacda6186cb5353c065e99",
+          "72bf1114088069754000b72d61921d7f",
+          "7ca90cb015f639349077b13827ce7d9f",
+          "8554e89a1e87629a99de3935f2121e7e",
+          "cf473436a20065015f2cdf7d0c3648a1",
+          "f3edb543aa74f6b84fb960d6c69b4002"
+        ],
+        "task_processor_taskrun": []
+      }
+    }
+  },
+  "before": {
+    "environment_updated_at": {
+      "1": "2026-11-26T12:31:08.557585+00:00"
+    },
+    "tables": {
+      "audit": {
+        "audit_auditlog": []
+      },
+      "configuration": {
+        "environments_environment": [
+          "68af7e5a889a6d08b020e09d345e670b"
+        ],
+        "environments_environmentapikey": [
+          "b66994b0cc8a8139d7464b5317371290"
+        ],
+        "environments_identity": [],
+        "environments_trait": [],
+        "environments_userenvironmentpermission": [],
+        "environments_userenvironmentpermission_permissions": [],
+        "environments_userpermissiongroupenvironmentpermission": [],
+        "environments_userpermissiongroupenvironmentpermission_permia538": [],
+        "environments_webhook": [],
+        "feature_versioning_environmentfeatureversion": [
+          "016577f3113f4c563c93d39b113aa294",
+          "807e9eba7a03fc36f9a97a5a387de6fe",
+          "b9b8e603ee5b4e593ebba8204d8ad5e7",
+          "e40d13bcbfbd5a72f9b13207358c1278"
+        ],
+        "feature_versioning_versionchangeset": [],
+        "features_feature": [
+          "3b5b494aaaa4fae7335d3613eb3887bb",
+          "b12c4073f8cde3f92f57db7f02a70263",
+          "dcd865f9a2790b23fba04167a14a8e00"
+        ],
+        "features_feature_group_owners": [],
+        "features_feature_owners": [],
+        "features_feature_tags": [],
+        "features_featuresegment": [
+          "3b5ae79ed0615edaf891cf9637fd724f",
+          "bfeeeeecb6669903aeb507d3248d2965"
+        ],
+        "features_featurestate": [
+          "1e84dc28a7f6ccef5fb9a1f52724c824",
+          "3f1c1167c4b22edac9cf2d6120b1c04a",
+          "7e8075809e6648655043867f1a09f1e1",
+          "cdd7bd4b02cef777d6004afd73c18779",
+          "e51d96c5be3d90839a2881ab01cffd32",
+          "fe6b7410b7d2dabd25df5af1f892edf0"
+        ],
+        "features_featurestatevalue": [
+          "3a4ab87a45b6066882b0cdfe9972e9d2",
+          "aaa85451565b4b07f9f7666cae4644ad",
+          "c0981848dd8b48fe5238275fa596a77f",
+          "dd17d0993c9e1c75f87b4bc9047f8ca1",
+          "e88774a77b9ee845e7c1f42bb4916f34",
+          "f81615d0475248d5e92225a25c6f1949"
+        ],
+        "features_import_export_featureexport": [],
+        "features_import_export_featureimport": [],
+        "features_import_export_flagsmithonflagsmithfeatureexport": [],
+        "multivariate_multivariatefeatureoption": [
+          "17c56cfecb775d6af8b305f09b58b6d7",
+          "f6717cf06dc346eba3e3f5fbf64f257b"
+        ],
+        "multivariate_multivariatefeaturestatevalue": [
+          "1148f27cf1da3c44eea03e626424209c",
+          "47fa4992fa16852fa2f9f45870a9cbe5"
+        ],
+        "segments_condition": [
+          "502b7a4d9a7bab8561a6424d5a901891",
+          "8bb43a1161e99515fa65970cefd20fd1",
+          "c5561b0e279f55ac6455a9a75366375b"
+        ],
+        "segments_segment": [
+          "1359ec49e9a4eccbf12646572094d5cf",
+          "2addf7df840f6d6135004660bafee5b4",
+          "830a3bfa017031dc255d230283ccc3dc"
+        ],
+        "segments_segmentrule": [
+          "0a79cc899a146db5cc3a1d9202965389",
+          "11e57f5fb8a0720328abb7ab94cc34cb",
+          "20d7ff8978ac79d0f275495c07c60d04",
+          "69d1b653a3093df59070a64984cce4cc",
+          "a21d727f39fed9b8c7fc7c867876f930",
+          "defdc2836f848bb3dc06a60e6f959a8c"
+        ],
+        "segments_whitelistedsegment": []
+      },
+      "history": {
+        "environments_historicalenvironment": [
+          "e31afd317edf68f5a8643c9dd5b123a7"
+        ],
+        "feature_health_historicalfeaturehealthevent": [],
+        "feature_health_historicalfeaturehealthprovider": [],
+        "feature_versioning_historicalenvironmentfeatureversion": [
+          "4b847dc21a2d34f8190600c4380240cb",
+          "5cd73fc4e85af5a3c6955574f3fe48fb",
+          "87fa4145dff1dbc20e8e91c4345bbe72",
+          "b1df0ba53b8a8512b9e8c9bec68b7df1"
+        ],
+        "features_historicalfeature": [
+          "44493a340566577e0d1db039c42cad32",
+          "4465d244737870f2f8b1701a028672b5",
+          "80e85e19ccdc036cf07e60737b1a0ebd",
+          "e40f26e8c3b22ec96af9e2b000b70339"
+        ],
+        "features_historicalfeaturesegment": [
+          "00f237e404f10f9f832c13365631511b",
+          "123b7fd161c3920cae55ff0eae5b6cfc"
+        ],
+        "features_historicalfeaturestate": [
+          "4381066d5c371e8e891dc570b4b4de79",
+          "56daa835686c9b244f4f95da9c934410",
+          "5c7063d0174a4820790ee3eb15abf249",
+          "9815afb0d233e7a2d0972fdbc47c93f2",
+          "9ca3a846939579fe5f48f9dadb76ec46",
+          "a1d894f09e9b342329b1ddb617f206b5",
+          "fdec761d999071d96ec974762ed64749"
+        ],
+        "features_historicalfeaturestatevalue": [
+          "243740a942ea3bd749682bfae8d92c91",
+          "30ac7c6f7ddb365bfc9e21b73e9a3573",
+          "3ea337cf434f1f1d31aebc2e3da6500c",
+          "72d5ef7a4ecb33de6959a227e4bb7372",
+          "9ddbb64f7f68f0121bdd7b2203a09a79",
+          "ac2435a518f8285f9db9f961f30ec696",
+          "b43e61624052e16d630d55731e768cbe",
+          "f38a870d1072f09a88cb882ca56e714d",
+          "fa394552426c1b9715a3af41ebe44921"
+        ],
+        "launch_darkly_historicallaunchdarklyimportrequest": [],
+        "multivariate_historicalmultivariatefeatureoption": [
+          "2e32485deed51a374013238591fca1f3",
+          "fc1a8ba524edac93e86d0ddfa69e14a3"
+        ],
+        "multivariate_historicalmultivariatefeaturestatevalue": [
+          "2426ca441c1e032db585f08d2dc52a0e",
+          "52623cdb5f3021bdabf396cc5020b0f9"
+        ],
+        "organisations_historicalsubscription": [
+          "f80bfe00f239225777dd1955b8751839"
+        ],
+        "release_pipelines_core_historicalreleasepipeline": [],
+        "segments_historicalcondition": [
+          "3edd31b3306037a4303eac4956794945",
+          "beb0cd1fa0011ec83a4144da3dd2870c",
+          "c8ff406eb9e538c8424801c061b733be"
+        ],
+        "segments_historicalsegment": [
+          "088d9514dd250ed09250e1423fec46f9",
+          "679b1a7f4e1ca0775e3b7b65f1821a45",
+          "7ec772f533ba8b86cc95ceae2c061ccc"
+        ],
+        "segments_historicalsegmentrule": [
+          "1fc0c2eb25c70c00f03193c5d1bf128c",
+          "3004a89a632413af84feceea988a139e",
+          "654913805eaa0015fe646ab25fbfbd4a",
+          "8488132c44b9d7215773c4c392edea5b",
+          "bf4abd835045ba9a9b6f455ca93c82d7",
+          "d81a8b1697e3a1066cc29c6e30e19393"
+        ],
+        "workflows_core_historicalchangerequest": [],
+        "workflows_core_historicalchangerequestapproval": []
+      },
+      "tasks": {
+        "task_processor_healthcheckmodel": [],
+        "task_processor_recurringtask": [
+          "0e17c0b18bce41121f0abc9f781aceab",
+          "0f11ae118fb1fe10de6d05e16616ba46",
+          "1d2c3c8c6fcd9f18e36572e7e5f314c4",
+          "a3bd002299b3843e1e7f1117863cf9c7",
+          "aca16a32af01282da7644ce99e697d3d",
+          "bd35ba700fd18c7c52cfae695a891305",
+          "c2fd6bb296f779a0840740199fb08f59",
+          "c57afccd1c696d26d4581cf5cb7a5a35",
+          "cb47769738fee20d47ced7e3742761cd",
+          "cd06127a0d96e0f0ae75bc6860352ab3",
+          "d0ad2929a92c33d5af0e3642887f0dc4",
+          "d8e49e1e3b3937751b5aa232764c018b",
+          "e1612eb7671dba89a7db8845471f7b14",
+          "e3b709239e4b1c38ec5980a4d743a6f3"
+        ],
+        "task_processor_recurringtaskrun": [
+          "031a3c049a41e2480b5eccc8bb813752",
+          "051153be755f3fdd49a4fc761f881407",
+          "09f6a6580bb2dc2cd03041c301f0f2cb",
+          "17e3a518a38ef69df433ba68c4711f21",
+          "4b2366783235b82158ede6ff357c1039",
+          "4e4bb509f3c6800f3d5baad49b47def5",
+          "6d94b7a0d65f6483c984064450b894b4",
+          "767ed6301793189c825a494c5bc39ee9",
+          "9fc50174eb39621369b743e25a6462b5",
+          "accbe187529618ecf5819533925fa75b",
+          "bb5092813eda58fbcecc39d678b085cd",
+          "d2e15d8f4de2ab4cea1b3febd7ea5936",
+          "d535b7c7cd3854e1101659939ed0d355",
+          "e52ceede5dfe4d78afb56bd1d6abeaaf"
+        ],
+        "task_processor_task": [
+          "067d0e36877d6585af6bbc1b6b7031c1",
+          "1b3381e3592696faddb682b0e2afe96b",
+          "222742366e3991aa1c9019a39bcd0ab7",
+          "4c9ad147dffb284fdf216147f6534522",
+          "53fdc52ce0eacda6186cb5353c065e99",
+          "72bf1114088069754000b72d61921d7f",
+          "7ca90cb015f639349077b13827ce7d9f",
+          "8554e89a1e87629a99de3935f2121e7e",
+          "cf473436a20065015f2cdf7d0c3648a1",
+          "f3edb543aa74f6b84fb960d6c69b4002"
+        ],
+        "task_processor_taskrun": []
+      }
+    }
+  },
+  "case": {
+    "body": [
+      {
+        "id": 2,
+        "priority": 0
+      },
+      {
+        "id": 1,
+        "priority": 1
+      }
+    ],
+    "method": "POST",
+    "name": "override-reorder",
+    "path": "/api/v1/features/feature-segments/update-priorities/"
+  },
+  "diff": {
+    "environment_updated_at": {},
+    "tables": {
+      "audit": [],
+      "configuration": [],
+      "history": [],
+      "tasks": []
+    }
+  },
+  "response": {
+    "body": {
+      "certificate": null,
+      "code": "witness_violation",
+      "detail": "WITNESS denied this change in the save-time gate probe.",
+      "environment": [
+        {
+          "id": "1",
+          "name": "Demo"
+        }
+      ],
+      "invariant": {
+        "description": "Deny every mapped demo write",
+        "id": "s2-deny-all"
+      },
+      "mode": "enforcing",
+      "observed": {
+        "oracle_b_after": {
+          "1": {
+            "flags": {
+              "admin_panel": {
+                "enabled": true,
+                "reason": "TARGETING_MATCH; segment=staff-fallback",
+                "value": "fallback-access",
+                "variant": null
+              },
+              "checkout_cta": {
+                "enabled": true,
+                "reason": "SPLIT; weight=50.0",
+                "value": "blue",
+                "variant": "blue"
+              },
+              "publish_flag": {
+                "enabled": false,
+                "reason": "STATIC",
+                "value": "live",
+                "variant": null
+              }
+            },
+            "name": "Demo"
+          }
+        },
+        "oracle_b_before": {
+          "1": {
+            "flags": {
+              "admin_panel": {
+                "enabled": true,
+                "reason": "TARGETING_MATCH; segment=staff",
+                "value": "staff-access",
+                "variant": null
+              },
+              "checkout_cta": {
+                "enabled": true,
+                "reason": "SPLIT; weight=50.0",
+                "value": "blue",
+                "variant": "blue"
+              },
+              "publish_flag": {
+                "enabled": false,
+                "reason": "STATIC",
+                "value": "live",
+                "variant": null
+              }
+            },
+            "name": "Demo"
+          }
+        }
+      },
+      "probe": {
+        "outer_atomic_active": true,
+        "pending_environment_updated_at": {
+          "1": "2026-11-26T12:31:08.557585+00:00"
+        },
+        "pending_table_changes": {
+          "audit": {},
+          "configuration": {
+            "features_featuresegment": {
+              "after_count": 2,
+              "before_count": 2
+            }
+          },
+          "history": {
+            "features_historicalfeaturesegment": {
+              "after_count": 4,
+              "before_count": 2
+            }
+          },
+          "tasks": {
+            "task_processor_task": {
+              "after_count": 11,
+              "before_count": 10
+            }
+          }
+        },
+        "transaction_after": 1910,
+        "transaction_before": 1910,
+        "upstream_status": 200
+      },
+      "region": "All demo identities in the gate probe",
+      "witness": {
+        "identifier": "s2-staff",
+        "traits": {
+          "role": "staff"
+        }
+      }
+    },
+    "status": 409
+  },
+  "result": "PASS"
+}

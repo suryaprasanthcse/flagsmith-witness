@@ -1,0 +1,27 @@
+{
+  "project": "flagsmith-witness-s2",
+  "stopped_at": "2026-11-26T18:07:34.9239053+05:30",
+  "docker_compose_down": [
+    " Container flagsmith-witness-s2-flagsmith-1 Stopping ",
+    " Container flagsmith-witness-s2-flagsmith-task-processor-1 Stopping ",
+    " Container flagsmith-witness-s2-flagsmith-task-processor-1 Stopped ",
+    " Container flagsmith-witness-s2-flagsmith-task-processor-1 Removing ",
+    " Container flagsmith-witness-s2-flagsmith-task-processor-1 Removed ",
+    " Container flagsmith-witness-s2-flagsmith-1 Stopped ",
+    " Container flagsmith-witness-s2-flagsmith-1 Removing ",
+    " Container flagsmith-witness-s2-flagsmith-1 Removed ",
+    " Container flagsmith-witness-s2-migrate-db-1 Stopping ",
+    " Container flagsmith-witness-s2-migrate-db-1 Stopped ",
+    " Container flagsmith-witness-s2-migrate-db-1 Removing ",
+    " Container flagsmith-witness-s2-migrate-db-1 Removed ",
+    " Container flagsmith-witness-s2-postgres-1 Stopping ",
+    " Container flagsmith-witness-s2-postgres-1 Stopped ",
+    " Container flagsmith-witness-s2-postgres-1 Removing ",
+    " Container flagsmith-witness-s2-postgres-1 Removed ",
+    " Network flagsmith-witness-s2_default Removing ",
+    " Network flagsmith-witness-s2_default Removed "
+  ],
+  "remaining_containers": [],
+  "preserved_volume": "flagsmith-witness-s2_pgdata",
+  "runner_processes": 0
+}

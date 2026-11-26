@@ -573,7 +573,7 @@ Nothing below exists yet; it is created after the start.
 | 2:35–2:50 | Report | Gate summary (G1, G2, G4, G7) | Measured verification results | — |
 | 2:50–3:00 | README | Compose override; watch mode for Cloud | How to reuse it | — |
 
-**Demo rules.** Show only measured numbers. Make no claims beyond the gate results. If a segment is not ready, cut it rather than mock it.
+**Demo rules.** Show only measured numbers. Make no claims beyond the gate results. If a segment is not ready, cut it rather than mock it. Use immediate publish in the dashboard flows. Scheduled publish is out of the demo, and activation at the scheduled time remains `[unmeasured]`. [S3 scheduling evidence](../reports/s3/S3_REPORT.md#demo-writes)
 
 ---
 

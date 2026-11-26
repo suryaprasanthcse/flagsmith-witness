@@ -59,6 +59,11 @@ MUTANTS = {
         "return operand % divisor == remainder",
         "return bool(divisor) and operand % divisor == remainder",
     ),
+    "oversized ':semver' part is silently false": (
+        operators,
+        "if is_digit_limit(error) and",
+        "if False and",
+    ),
     "refuses MODULO beyond 2**53": (
         operators,
         "return operand % divisor == remainder",

@@ -19,7 +19,7 @@ from orrery.reference.values import normalize
 
 from .builders import condition, document, identity_override, rule, segment, state, variant
 
-VERSION = "wp04-interim-2"
+VERSION = "wp04-interim-3"
 
 OPERATORS = (
     "EQUAL", "NOT_EQUAL", "GREATER_THAN", "GREATER_THAN_INCLUSIVE", "LESS_THAN", "LESS_THAN_INCLUSIVE",
@@ -52,6 +52,15 @@ MODULO_VALUES = (
     "a|b", "2", "|", "1|2|3", "", " 2 | 0 ",
 )
 SPLIT_VALUES = ("0", "100", "33.333", "50", "-1", "101", "abc", "", "nan", "inf", "1e2", " 50 ")
+LONG = "9" * 4301
+# (trait, constant): the first three make semver convert a part beyond the digit limit;
+# the last does not, because the core versions already differ.
+LONG_SEMVER = (
+    (f"{LONG}.0.0", "1.0.0:semver"),
+    (f"1.2.3-{LONG}", "1.2.3-1:semver"),
+    ("1.2.3", f"{LONG}.0.0:semver"),
+    (f"2.0.0-{LONG}", "1.0.0:semver"),
+)
 IDENTIFIERS = ("user-1", "alice", "007", "42", "-0", "1.50", "a,b", "é\U0001f600", "x" * 200, "", "me@x.io")
 TRAIT_KEYS = ("t", "u", "plan", "a b", "é", "$.custom path")
 CONTEXT_PATHS = (
@@ -179,6 +188,8 @@ class _Case:
         operator = rng.choice(OPERATORS)
         if operator == "PERCENTAGE_SPLIT" and rng.random() < 0.02:
             return self.make_rehash_condition(segment_id)
+        if rng.random() < 0.003:
+            return self.make_long_semver_condition()
         roll = rng.random()
         if readable_flags and roll < 0.5:
             field = rng.choice(("enabled", "value", "variant", "reason", "name"))
@@ -221,6 +232,12 @@ class _Case:
         if prop not in self.traits:
             self.traits[prop] = _top_residue_id(segment_id, self.rng.randrange(10**6))
         return condition("PERCENTAGE_SPLIT", self.split_value(segment_id, self.traits[prop]), prop)
+
+    def make_long_semver_condition(self):
+        prop = f"long-{self.new_id()}"
+        self.traits[prop], constant = self.rng.choice(LONG_SEMVER)
+        operator = self.rng.choice(("EQUAL", "NOT_EQUAL", "GREATER_THAN", "LESS_THAN", "CONTAINS"))
+        return condition(operator, constant, prop)
 
     def make_rule(self, segment_id, readable_flags, depth):
         rng = self.rng

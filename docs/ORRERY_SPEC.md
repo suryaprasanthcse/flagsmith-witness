@@ -75,7 +75,7 @@ Known platform divergence: an identity override on `"007"`, `"1.50"` or `"-0"` a
 | O-T | The API's own evaluation service (`api/evaluation/services.py` `[code]`), called inside the gate's transaction on an unsaved identity | API, uncommitted state | Oracle B at save time |
 | O-R | The reference specification (G0) | SDK for now; the API path is a follow-up after the extractor (MASTER_BLUEPRINT.md §10.2) | Triangulation |
 
-**O-R refusals.** O-R makes no prediction for some inputs and names why: `composite-hashing-disabled`, `circular-flag-dependency`, `unsupported-jsonpath`, `unmodelled-context-root`, `flag-metadata` and `integer-out-of-range` (COMPILER_PIPELINE.md §10.4). Refused cases are not compared. They are counted by name and reported with the refusal rate per name. An `integer-out-of-range` refusal counts as a disagreement unless, on that case, O-E raises `OverflowError` or `ValueError`, or `semver` hits Python's digit limit inside it. A case where it hits the limit and O-R does not refuse is also a disagreement.
+**O-R refusals.** O-R makes no prediction for some inputs and names why: `composite-hashing-disabled`, `circular-flag-dependency`, `unsupported-jsonpath`, `unmodelled-context-root`, `flag-metadata` and `integer-out-of-range` (COMPILER_PIPELINE.md §10.4). Refused cases are counted by name and reported with the refusal rate per name. An `integer-out-of-range` refusal counts as a disagreement unless O-E raises `OverflowError` or `ValueError`, or `semver` hits Python's digit limit while converting a trait operand. A case where that trait conversion hits the limit and O-R does not refuse is also a disagreement. Oversized configured constants are modeled and flagged by L17.
 
 **O-C has two evaluation modes.**
 
@@ -113,7 +113,7 @@ Each case is an environment document plus K identities (default K = 20). Default
 | Segment overrides per feature | 0–6, with tied and missing priorities included |
 | Identity overrides | 0–5 |
 | Experiment system segments | 0–1, with a frozen audience subtree in the rollout segment. Exercise API and Python SDK local assignment (MASTER_BLUEPRINT.md B12). [P-12](../reports/s1/P-12.json) |
-| Flag dependencies | Only once S1 has confirmed their semantics |
+| Flag dependencies | Acyclic dependencies using `$.flags.<name>.enabled`. [P-16](../reports/s1/P-16.json) |
 | Traits per identity | 0–6 keys: referenced keys, including keys named like `$.` context paths, plus unreferenced noise keys |
 
 Two generation modes are mixed: 70% realistic templates (plans, countries, app versions, email domains, tenant ids, percentage rollouts) and 30% adversarial tokens from §4.2.
@@ -241,7 +241,7 @@ Map the rendered JSON back through operand normalization and check that it equal
 
 ### 6.4 Trait-sourced hash sites
 
-When PERCENTAGE_SPLIT reads a trait instead of the identity key, the residue depends on `str(trait value)` `[code]`. The synthesizer then searches trait values that the other constraints allow — through fresh solver models with blocking clauses, or by varying the unconstrained parts of a string.
+When PERCENTAGE_SPLIT reads a trait instead of the identity key, the residue depends on `str(operand)` after trait normalization. The synthesizer then searches trait values that the other constraints allow through fresh solver models with blocking clauses or by varying the unconstrained parts of a string. [F8](../orrery/reference/tests/test_findings.py)
 
 ### 6.5 Output
 
@@ -288,7 +288,7 @@ If P-07 shows that the two paths agree, the two settings are equivalent.
 
 Both oracles receive the witness's traits, including `$.`-named ones. A VIOLATED record keeps the label of §6.5.
 
-For `always`, an evaluation that raises is itself the violation, with outcome `raises` and the exception class (COMPILER_PIPELINE.md §8.1). It is confirmed when both oracles raise: O-E and O-T give the class, and O-A shows HTTP 500.
+Every query can return the outcome `raises` with its witness and exception class (COMPILER_PIPELINE.md §8.1). It is a violation for `always` and the separate lint **evaluation can raise** for `never`, `split` and EXP checks. Both oracles must raise to confirm the outcome. O-E and O-T give the class, and O-A shows HTTP 500.
 
 ### 7.4 Refinement loop (CEGAR)
 

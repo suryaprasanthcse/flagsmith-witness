@@ -44,9 +44,8 @@ MUTANTS = {
     ),
     "':semver' CONTAINS is always false": (
         operators,
-        "return compare(left, right)",
-        "return False if compare is operator.contains and kind == 'str' and is_semver_constant(constant) "
-        "else compare(left, right)",
+        "return compare(left, constant)",
+        "return False",
     ),
     "':semver' applies to every kind": (operators, 'if kind == "str" and is_semver_constant', "if is_semver_constant"),
     "only 'false' is false": (values, 'constant not in ("False", "false")', 'constant != "false"'),
@@ -61,8 +60,8 @@ MUTANTS = {
     ),
     "oversized ':semver' part is silently false": (
         operators,
-        "if is_digit_limit(error) and",
-        "if False and",
+        "if is_digit_limit(error):",
+        "if False:",
     ),
     "refuses MODULO beyond 2**53": (
         operators,

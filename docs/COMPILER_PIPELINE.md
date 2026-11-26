@@ -106,9 +106,9 @@ The IR is described as records. Field names are descriptive; the concrete repres
 | Override | `segment` reference, `priority` (number or none), `position` (order index), payload | Lowest priority number wins; ties keep the first-seen candidate `[code]` |
 | Segment | `key` (string), `name`, ordered `rules`, `is_system_segment`, `managed_by` | The API uses `str(pk)` as the segment key `[code]` |
 | Rule | `type` ∈ {ALL, ANY, NONE}, ordered `conditions`, ordered `rules` | `[code]` |
-| Condition | `operator` (one of 14), `property` (trait key, empty, or a `$.` context path), `value` (string) | The API maps a null condition value to `""` `[code]` |
+| Condition | `operator` (one of 14), `property` (trait key, empty, or a `$.` context path), `value` (string or null) | The API evaluation mapper converts null to `""` `[code]`. SDK mapping preserves null. [F6](../orrery/reference/tests/test_findings.py) |
 | Identity override | `identifier`, per-feature payload | Precedence confirmed in P-17 |
-| Dependency edge | (feature, referenced feature) | Only after S1 confirms the representation (§7.13) |
+| Dependency edge | (feature, referenced feature) | Read from `$.flags.<name>.enabled` (§7.13). [P-16](../reports/s1/P-16.json) |
 | Experiment annotation | experiment id, rollout segment, rollout percentage, frozen audience subtree, override | Read the audience subtree from the rollout segment (§7.14). [P-12](../reports/s1/P-12.json) |
 
 Analysis (stage 3) adds to each condition: the semver flag, its constant cast once per trait kind (§6.2), its regex translation or abstraction marker (§7.4), its parsed IN set (§6.6), its parsed MODULO pair (§6.7) and its split threshold (§7.8).
@@ -141,6 +141,7 @@ Python's `bool` is a subclass of `int`. The engine's casting function handles bo
 | Segment order used for ties | Order in the document's context mapping | Order produced by the API's evaluation mapper | P-09 |
 | Feature hashing key | Document key matched `mv_hashing_seed` | `mv_hashing_seed` | [P-11](../reports/s1/P-11.json) |
 | Identity overrides | In the document when enabled `[code]`. Matched by `$.identity.identifier IN [t]` after normalization, so some number-like identifiers never match (§7.12) | Loaded from stored identities, also for transient requests `[code]`, and guarded by `$.identity.key IS_SET` with no identifier comparison | P-17 · [F2](../reports/wp04/probes/F2.json) |
+| Null condition value | Pass through null | Map to `""` `[code]` | [F6](../orrery/reference/tests/test_findings.py) |
 
 Each difference is a parameterized rule. Wherever the probes show no difference, the parameter collapses.
 
@@ -190,7 +191,8 @@ A global term **err** is true when evaluation raises an exception (§7.10).
 | Float | Float | Float |
 | `true` / `false` | Bool | Bool |
 | `null`, or key absent | Missing | Missing; `null` handling checked in P-18 |
-| Object or array | Str(`str(value)`) `[code]` | Unverified (P-18) |
+| Object | Read the SDK trait wrapper's `value` member, or raise `KeyError` if absent. [P-18](../reports/s1/P-18.json) | See P-18 |
+| Array | Str(`str(value)`) `[code]` | See P-18 |
 
 Normalization uses a full match. `"007"` becomes integer `7` and `"1.50"` becomes float `1.5`. A final newline, leading space, leading `+` or underscore kept the tested input as a string. The API diagnostic observed the original strings in the raw trait context before operand resolution. [P-07](../reports/s1/P-07.json)
 
@@ -200,7 +202,9 @@ The encoding constrains Str-kind operands to exclude the converted language on b
 
 ### 6.2 Casting the condition constant
 
-The condition value c is always a string. For EQUAL, NOT_EQUAL, the four ordering operators and CONTAINS, the engine casts c to the type of the trait value; a failed cast makes the condition false (failures of type `TypeError` and `ValueError` are suppressed) `[code]`.
+For EQUAL, NOT_EQUAL, the four ordering operators and CONTAINS, the engine casts c to the type of the trait value. A failed cast makes the condition false (failures of type `TypeError` and `ValueError` are suppressed) `[code]`.
+
+SDK null passes through the ordinary casts. For a string operand, `str(None)` gives `"None"`. IN with null raises `AttributeError`, including when the operand is missing. PERCENTAGE_SPLIT with null and a present operand raises `TypeError`. A null stored in the database reached the SDK document as null and the API evaluation mapper as `""`. In the same fixture, the admin segment serializer stored the string `"None"` for both an omitted value and explicit JSON null. [F6 engine](../orrery/reference/tests/test_findings.py) · [F6 document](../reports/wp04/probes/F6.json)
 
 All casts apply to constants, so the compiler computes them once per trait kind at compile time, with the same Python functions the engine uses. Their exact parsing rules are inherited rather than re-implemented.
 
@@ -254,7 +258,7 @@ A missing trait (`None`) makes every operator false except IS_NOT_SET, which is 
 - c is a semver constant when its last seven characters are `:semver` `[code]`.
 - **Str traits.** The trait is parsed with `semver.Version.parse`; if parsing fails, the condition is false `[code]`. The constant c′ (c without the suffix) is parsed at compile time; what happens when c′ fails to parse is checked in P-14. EQUAL, NOT_EQUAL and the four ordering operators compare by SemVer precedence.
 - **CONTAINS with a `:semver` constant.** It searches the parts of the parsed version, so it is true exactly when c′ equals the whole pre-release string or the whole build string: `"1.2.3-rc.1"` CONTAINS `"rc.1:semver"` is true. It is false otherwise, including when the trait does not parse. c′ is not parsed. NOT_CONTAINS is unchanged: a plain substring test on the trait string. Engine: [in-process tests](../orrery/reference/tests/test_findings.py). API: `[unmeasured]`.
-- **Oversized parts.** Converting a major, minor, patch or numeric pre-release identifier of more than 4,300 digits, in the trait or in c′, fails, and the engine answers false without raising. WITNESS does not model that answer (§8.9). Engine: [in-process tests](../orrery/reference/tests/test_findings.py). API: `[unmeasured]`.
+- **Oversized parts.** Converting a major, minor, patch or numeric pre-release identifier of more than 4,300 digits fails, and the engine answers false without raising. WITNESS models a failed conversion of c′ as false and flags the configured constant with L17. A failed conversion of the trait is handled under §8.9. Engine: [in-process tests](../orrery/reference/tests/test_findings.py). API: `[unmeasured]`.
 - **Other kinds.** Normal casting applies to the whole string c. For Int and Float traits the cast fails, so the condition is false. For Bool traits K_bool(c) is true, so a boolean trait equal to true satisfies `EQUAL "1.2.3:semver"`.
 - **Encoding.**
   - SemVer 2.0 is a regular language, encoded as Z3 regular-expression membership.
@@ -427,7 +431,7 @@ Identity-key hash sites use the composite key from §5.1. [P-11](../reports/s1/P
 | PERCENTAGE_SPLIT, empty property | [segment key, κ] (legacy behaviour) `[code]` | h_σ, one per segment key |
 | PERCENTAGE_SPLIT on `$.identity.key`, no trait of that name | [segment key, κ] `[code]` | The same h_σ as the empty property |
 | PERCENTAGE_SPLIT on `$.identity.key`, with a trait of that name | [segment key, `str(operand)`] of the normalized trait; the empty property still hashes κ. [F3 experiment](../reports/wp04/probes/F3-experiment.json) · [F3 segments](../reports/wp04/probes/F3-segments.json) | As for a trait source |
-| PERCENTAGE_SPLIT on a trait | [segment key, `str(value)`] `[code]` | An uninterpreted function H_seg(`str(value)`); when the trait ranges over a finite set fixed by other conditions, the compiler enumerates the exact residues instead |
+| PERCENTAGE_SPLIT on a trait | [segment key, `str(operand)`] of the normalized trait, so `"007"` hashes as `"7"`. [F8](../orrery/reference/tests/test_findings.py) | An uninterpreted function H_seg(`str(operand)`); when the trait ranges over a finite set fixed by other conditions, the compiler enumerates the exact residues instead |
 | Multivariate | [payload hashing key, κ] `[code]` | h_σ, one per payload hashing key |
 
 A missing source value makes the condition false `[code]`.
@@ -459,7 +463,7 @@ A missing source value makes the condition false `[code]`.
 | NONE | negated disjunction |
 
 - An empty condition list gives true, so a rule with neither conditions nor sub-rules matches everything, even a NONE rule `[code]`.
-- Whether an empty sub-rule list is treated the same way, rather than as Python's `any([]) = false`, is checked in P-08.
+- An empty sub-rule list also gives true. [P-08](../reports/s1/P-08.json)
 
 **Segments.**
 
@@ -470,13 +474,9 @@ A segment with no rules never matches `[code]`.
 **Error propagation.**
 
 - Python's `all` and `any` short-circuit over generators, so a condition that raises only matters if it is reached.
-- For an ordered list:
-  - ALL: raise = ⋁ over i of (⋀ over j < i of ⟦c_j⟧ ∧ raises(c_i));
-  - ANY and NONE: raise = ⋁ over i of (⋀ over j < i of ¬⟦c_j⟧ ∧ raises(c_i)).
-- Every segment is checked during evaluation `[code]`, so a raise anywhere sets **err**.
-- Each raise term keeps its exception class, which a `raises` counterexample reports (§8.1).
-- The exact order between a rule's conditions and its sub-rules is `[unmeasured]`. Until it is confirmed, the encoding over-approximates: err is possible whenever any raising condition is reachable. Over-approximating err is sound for proving `never err`; a spurious error model is refuted by Oracle A and refined.
-- Whether a raised exception becomes an API error response is checked in P-10.
+- For an ordered list, reaching an element requires that every earlier element completed and returned true for ALL or false for ANY and NONE. Apply this reachability rule to conditions, sub-rules and the top-level conjunction of each segment.
+- A rule evaluates the condition group first. If it completes, the sub-rule group runs regardless of the condition group's truth value. The raise term is err_conditions ∨ (¬err_conditions ∧ err_sub-rules). [F5](../orrery/reference/tests/test_findings.py)
+- Evaluation visits segments in context order until a raise. Set **err** and report the first reached exception class (§8.1). The live API returned HTTP 500 for the tested invalid pattern. [P-10](../reports/s1/P-10.json)
 - The out-of-range raises of §8.9 are not part of **err**.
 
 ### 7.11 Override precedence
@@ -493,7 +493,9 @@ A segment with no rules never matches `[code]`.
   | Some candidate wins | TARGETING_MATCH |
   | f has candidates, but none matches | DEFAULT |
   | f has no candidates | STATIC |
-  | The winning payload has variants and an identity key exists | SPLIT |
+  | A variant is selected from the winning payload | SPLIT |
+
+  Control retains TARGETING_MATCH, DEFAULT or STATIC. [P-11](../reports/s1/P-11.json)
 
 - **Ties.** Lint L7 flags them. Because the segment order may come from different mappers on the two paths (P-09), the tie order is a path parameter.
 
@@ -513,10 +515,9 @@ A segment with no rules never matches `[code]`.
 
 - Engine 11.1 added flag-dependency resolution and reports cycles as the reason `ERROR; code=CIRCULAR_DEPENDENCY` `[code]`.
 - On segment update, the API validates segment flag dependencies and indexes segment flag references `[code]`.
-- How a condition refers to another flag has not been read yet; S1 reads it.
+- A condition reads another flag's effective enabled state through `$.flags.<name>.enabled`. An absent flag resolves to Missing. P-16 observed the dependent flag following the referenced flag's targeting result. [P-16](../reports/s1/P-16.json)
 - **Planned encoding:** build the dependency graph; order features topologically; substitute the referenced flags' output terms symbolically. Features on a cycle are not modelled: invariants that depend on them are UNKNOWN, reason `circular-flag-dependency` (§10.4).
 - A trait named like the dependency path, such as `$.flags.<name>.enabled`, replaces the read (§7.15). [F3 segments](../reports/wp04/probes/F3-segments.json)
-- Until the representation is confirmed, any invariant whose cone of influence contains a dependency gets UNKNOWN (reason: unsupported construct) rather than a guessed encoding.
 
 ### 7.14 Experiments
 
@@ -550,8 +551,9 @@ The result goes through scalar normalization (§6.1). The empty property is neve
 ### 8.1 `never` and `always`
 
 - DSL atoms are translated to output terms and trait variables, using the DSL's own semantics (MASTER_BLUEPRINT.md §5.4).
-- never E: the violation formula is Scope ∧ E.
+- never E: the violation formula is Scope ∧ ¬err ∧ E.
 - always E: the violation formula is Scope ∧ (err ∨ ¬E). An evaluation that raises did not return the value, so it is a counterexample. It is reported with its own outcome, `raises`, and the exception class, in place of observed flag values. `raises` counts as a violation for `on_violation` and exit status. The API returns HTTP 500 for such an evaluation. [P-10](../reports/s1/P-10.json)
+- Every query records a raising evaluation as outcome `raises`, with its exception class and witness. For `never`, `split` and every EXP check, a violation requires evaluation to return values. Check for raises separately in scope and emit L18 **evaluation can raise** with the witness. This applies to EXP-2 when it uses an `always` template.
 - SAT gives a candidate witness (ORRERY_SPEC.md §6–7); UNSAT gives PROVED; a timeout gives UNKNOWN.
 
 ### 8.2 Scope
@@ -569,6 +571,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
 
   Pr[P wins | τ] is computed exactly, as a rational, by enumerating the finite grid of site-interval cells induced by the precedence chain.
 - **Quantifying over τ.** Partition trait space by the truth values of the trait literals in the relevant guards. Enumerate the satisfiable cells with AllSAT over those literals, and compute m_v exactly in each cell. There is a violation if any cell has |m_v − w_v| > t for some variant v.
+- Track raising cells separately as L18. They furnish no variant values for the split comparison.
 - **Cost** grows exponentially with the number of relevant trait literals `[unmeasured]`; slicing (§8.7) keeps it small for typical experiments.
 - A `$.`-named trait is part of τ. Where τ sets `$.identity.key`, a split on that property reads τ's value and no longer varies with the identity key. §8.8 sets the order of the search.
 
@@ -577,6 +580,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
 - Compile the two documents, D¹ and D², with shared input variables.
 - Δ = ⋁ over f of (out¹_f ≠ out²_f).
 - Transition classes are the pairs of output vectors, restricted to the changed features; they are enumerated with AllSAT and blocking clauses.
+- Include `raises` and its exception class as a distinct outcome for either document in a transition.
 - Each class gets a witness (ORRERY_SPEC.md §6) and a region summary (§10.2).
 - An optional identity count evaluates both documents on stored identities; this needs API or database access.
 
@@ -628,9 +632,9 @@ Applies to `never`, `always`, `split` and the experiment checks that search for 
 
 ### 8.9 Out-of-range integers
 
-The engine raises on an integer MODULO operand too large for a float, and on converting more than 4,300 digits (§6.7). WITNESS does not predict these. The same applies to a `:semver` comparison that converts a version part beyond 4,300 digits, where the engine returns false without raising (§6.5).
+The engine raises on an integer MODULO operand too large for a float and on converting a trait operand with more than 4,300 digits (§6.7). WITNESS refuses these and `:semver` comparisons that fail to convert a trait version part beyond 4,300 digits (§6.5). An oversized configured constant is evaluated with the operator's ordinary semantics and reported as L17.
 
-**Supported range.** A MODULO integer operand must convert to a float (magnitude below about 1.8 × 10³⁰⁸). Any integer that a condition reads, and any version part that a `:semver` comparison converts, must have at most 4,300 digits, Python's default limit; whether the Flagsmith image changes the limit is `[unmeasured]`.
+**Supported range.** A MODULO integer operand must convert to a float (magnitude below about 1.8 × 10³⁰⁸). Any integer that a condition reads, and any trait version part that a `:semver` comparison converts, must have at most 4,300 digits, Python's default limit. Whether the Flagsmith image changes the limit is `[unmeasured]`.
 
 For each solve:
 
@@ -740,6 +744,8 @@ Lints need no invariants. Their findings are warnings, unless an invariant or th
 | L14 | Condition constant that fails to cast for every kind the trait takes in observed data | Needs observed traits | B6 |
 | L15 | Identity override on an identifier that SDK local evaluation drops, while the API applies it | Check the identifier against §7.12 | [F2](../reports/wp04/probes/F2.json) |
 | L16 | A segment reads a `$.` property, so whoever sends traits can steer it | Syntactic | [F3 segments](../reports/wp04/probes/F3-segments.json) · [F3 experiment](../reports/wp04/probes/F3-experiment.json) |
+| L17 | Condition constant contains more than 4,300 consecutive digits | Scan the configured constant during compilation and keep modeling its behavior | [WP04 report](../reports/wp04/WP04_REPORT.md#open-questions-for-the-human-lead). The default pinned admin serializer rejected a 4,301-digit value at its 1,000-character limit. [F6 document](../reports/wp04/probes/F6.json) |
+| L18 | evaluation can raise | Search in scope during a `never`, `split` or EXP check. Record the witness and exception class. | §8.1 |
 
 If P-10 shows that an invalid pattern can break evaluation for a whole environment, the finding is reported to Flagsmith privately before any public demo.
 
@@ -756,7 +762,7 @@ If P-10 shows that an invalid pattern can break evaluation for a whole environme
 | Query hashes | A hash of each serialized violation formula |
 | Region summaries | For VIOLATED and DIVERGENT verdicts (§10.2) |
 | Core summaries | For PROVED verdicts (§10.3) |
-| Raises | For a `raises` counterexample, the exception class (§8.1) |
+| Raises | Exception class and witness for outcome `raises`, with L18 where applicable (§8.1) |
 | Assumptions | For each invariant, the trusted-traits assumption if it declares one (§8.8) |
 | Witness labels | `via context-path trait (F3)` where it applies (§8.8) |
 | Refusal reasons | For UNKNOWN from a refusal, its name (§10.4) |

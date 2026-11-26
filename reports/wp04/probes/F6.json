@@ -1,0 +1,19 @@
+{
+  "sdk_endpoint_status": 200,
+  "engine_version": "11.1.2",
+  "sdk_document_values": {
+    "omitted": "None",
+    "explicit": "None",
+    "stored-null": null
+  },
+  "api_evaluation_mapper_values": {
+    "omitted": "None",
+    "explicit": "None",
+    "stored-null": ""
+  },
+  "configured_condition_value_limit": 1000,
+  "serializer_accepts_4301_digit_value": false,
+  "long_value_error_codes": [
+    "max_length"
+  ]
+}

@@ -63,7 +63,6 @@ def test_integers_out_of_range_are_refused(refused):
     [
         ("EQUAL", "1.0.0:semver", "9" * 4301 + ".0.0"),
         ("CONTAINS", "rc:semver", "1.0." + "9" * 4301),
-        ("GREATER_THAN", "9" * 4301 + ".0.0:semver", "1.2.3"),
         ("GREATER_THAN", "1.2.3-1:semver", "1.2.3-" + "9" * 4301),
     ],
 )

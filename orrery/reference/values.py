@@ -8,8 +8,6 @@ import json
 import re
 from decimal import Decimal
 
-import semver
-
 from .errors import Reason, Unsupported
 
 _INTEGER = re.compile(r"-?[0-9]+")
@@ -78,11 +76,6 @@ def cast_constant(kind, constant):
 
 def is_semver_constant(constant):
     return constant is not None and constant[-len(_SEMVER_SUFFIX) :] == _SEMVER_SUFFIX
-
-
-def semver_operands(trait, constant):
-    """The (left, right) pair for a string trait against a ':semver' constant."""
-    return semver.Version.parse(trait), str(constant)[: -len(_SEMVER_SUFFIX)]
 
 
 def in_members(constant):

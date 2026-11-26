@@ -1,8 +1,8 @@
 """Places where engine 11.1.2 differs from, or goes beyond, COMPILER_PIPELINE.md.
 
-Each test asserts what O-E does in-process, and that O-R does the same. The
-spec is unchanged; reports/wp04/WP04_REPORT.md lists these for the human lead.
-Behaviour on the live API is not measured here.
+Each test asserts what O-E does in-process, and that O-R does the same or
+records a specified refusal. See reports/wp04/WP04_REPORT.md for the findings.
+These tests exercise the SDK path.
 """
 
 import pytest
@@ -95,14 +95,23 @@ def test_f4_the_engine_raises_and_the_reference_refuses(operator, value, trait, 
     assert reference_outcome(doc, "id", {"t": trait}) == {"unsupported": "integer-out-of-range"}
 
 
-@pytest.mark.parametrize(
-    ("constant", "trait"),
-    [("1.0.0:semver", "9" * 4301 + ".0.0"), ("9" * 4301 + ".0.0:semver", "1.2.3")],
-)
-def test_f4_semver_is_silently_false_in_the_engine_and_refused_by_the_reference(constant, trait):
-    doc = one_condition_document("GREATER_THAN", constant)
+def test_f4_oversized_semver_operand_is_silently_false_in_the_engine_and_refused_by_the_reference():
+    doc = one_condition_document("GREATER_THAN", "1.0.0:semver")
+    trait = "9" * 4301 + ".0.0"
     assert engine_outcome(doc, "id", {"t": trait})["flags"]["f"][0] is False
     assert reference_outcome(doc, "id", {"t": trait}) == {"unsupported": "integer-out-of-range"}
+
+
+@pytest.mark.parametrize(
+    ("constant", "trait"),
+    [
+        ("9" * 4301, 10),
+        ("9" * 4301 + ".0.0:semver", "1.2.3"),
+        ("1.2.3-" + "9" * 4301 + ":semver", "1.2.3-1"),
+    ],
+)
+def test_oversized_configured_constants_are_modelled(constant, trait):
+    assert enabled("NOT_EQUAL", constant, traits={"t": trait}) is False
 
 
 def test_f5_sub_rules_are_evaluated_after_conditions_fail():

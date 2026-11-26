@@ -6,6 +6,7 @@ engine with the context the Python SDK builds for local evaluation.
 
 import copy
 import json
+import sys
 from contextlib import contextmanager
 from functools import wraps
 from pathlib import Path
@@ -68,27 +69,46 @@ def reference_outcome(document, identifier, traits, *, reverse_segments=False, o
 
 @contextmanager
 def _semver_digit_limit_hits():
-    """Collect the digit-limit errors semver raises, which the engine then suppresses."""
+    """Collect suppressed digit-limit errors attributable to a trait operand."""
     hits = []
+    in_comparison = False
+    parse = semver.Version.__dict__["parse"]
+    comparison = semver.Version.compare
+    natural_compare = semver.Version.__dict__["_nat_cmp"]
 
-    def watch(function):
+    def watch(function, from_operand):
         @wraps(function)
         def watched(*args, **kwargs):
             try:
                 return function(*args, **kwargs)
             except ValueError as error:
-                if "integer string conversion" in str(error):
+                if "integer string conversion" in str(error) and from_operand(*args):
                     hits.append(error)
                 raise
 
         return watched
 
-    parse, comparison = semver.Version.__dict__["parse"], semver.Version.compare
-    semver.Version.parse, semver.Version.compare = classmethod(watch(parse.__func__)), watch(comparison)
+    @wraps(comparison)
+    def compare_versions(*args, **kwargs):
+        nonlocal in_comparison
+        in_comparison = True
+        try:
+            return comparison(*args, **kwargs)
+        finally:
+            in_comparison = False
+
+    def left_prerelease_is_oversized(cls, left, right):
+        limit = sys.get_int_max_str_digits()
+        return limit and any(part.isdigit() and len(part) > limit for part in (left or "").split("."))
+
+    semver.Version.parse = classmethod(watch(parse.__func__, lambda *_: not in_comparison))
+    semver.Version._nat_cmp = classmethod(watch(natural_compare.__func__, left_prerelease_is_oversized))
+    semver.Version.compare = compare_versions
     try:
         yield hits
     finally:
         semver.Version.parse, semver.Version.compare = parse, comparison
+        semver.Version._nat_cmp = natural_compare
 
 
 def compare(document, identifier, traits, **options):

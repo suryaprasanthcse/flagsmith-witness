@@ -7,6 +7,10 @@ need the segment key and the context.
 import operator
 import re
 
+import sys
+
+import semver
+
 from .errors import Reason, Unsupported
 from .values import (
     cast_constant,
@@ -14,7 +18,6 @@ from .values import (
     is_digit_limit,
     is_semver_constant,
     kind_of,
-    semver_operands,
     text_of,
 )
 
@@ -57,16 +60,39 @@ def apply(name, constant, operand):
 
 def _compare(compare, constant, operand):
     kind = kind_of(operand)
+    if kind == "str" and is_semver_constant(constant):
+        return _compare_and_parse_semver(compare, constant[:-7], operand)
     try:
-        if kind == "str" and is_semver_constant(constant):
-            left, right = semver_operands(operand, constant)
-        else:
-            left, right = operand, cast_constant(kind, constant)
+        return compare(operand, cast_constant(kind, constant))
+    except (TypeError, ValueError):
+        return False
+
+
+def _compare_and_parse_semver(compare, constant, operand):
+    try:
+        left = semver.Version.parse(operand)
+    except ValueError as error:
+        if is_digit_limit(error):
+            raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "':semver' operand beyond the digit limit") from error
+        return False
+
+    if compare is operator.contains:
+        return compare(left, constant)
+
+    try:
+        right = semver.Version.parse(constant)
+    except ValueError:
+        return False
+
+    try:
         return compare(left, right)
-    except (TypeError, ValueError) as error:
-        # The engine silently answers false when a ':semver' part is too long to convert.
-        if is_digit_limit(error) and kind == "str" and is_semver_constant(constant):
-            raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "':semver' part beyond the digit limit") from error
+    except ValueError as error:
+        # Semver converts the operand's prerelease identifiers first, and only
+        # compares prereleases when the core versions are equal.
+        limit = sys.get_int_max_str_digits()
+        identifiers = (left.prerelease or "").split(".")
+        if is_digit_limit(error) and limit and any(part.isdigit() and len(part) > limit for part in identifiers):
+            raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "':semver' operand beyond the digit limit") from error
         return False
 
 

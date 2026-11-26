@@ -248,13 +248,13 @@ The domain of quantification is every identifier string combined with every trai
 
 | Kind | Holds when | Violation query |
 |---|---|---|
-| `never E` | No identity in scope satisfies E | Scope(x) ∧ E(x) is satisfiable |
+| `never E` | No identity in scope satisfies E | Scope(x) ∧ ¬raises(x) ∧ E(x) is satisfiable |
 | `always E` | Every identity in scope evaluates without raising and satisfies E | Scope(x) ∧ (raises(x) ∨ ¬E(x)) is satisfiable |
 | `split F {v: w, …} tolerance t` | For every trait assignment in scope, each variant's share of the identity-key bucket grid is within t of its weight | Some trait assignment τ in scope and some variant v have \|m_v(τ) − w_v\| > t (COMPILER_PIPELINE.md §8.3) |
 
 The `split` measure assumes MD5-derived buckets are uniformly distributed over identity keys `[unmeasured]`.
 
-For `always`, an evaluation that raises is a counterexample: it did not return the value. It is reported with the outcome `raises` and the exception class, and it blocks and exits like a violation (COMPILER_PIPELINE.md §8.1). The API returns HTTP 500 in that case (B10).
+Every query records an evaluation that raises with the outcome `raises`, its exception class and its witness. It blocks and exits like a violation for `always`. For `never`, `split` and the EXP checks, it produces the separate lint **evaluation can raise** (COMPILER_PIPELINE.md §8.1, §12). The API returned HTTP 500 in the measured case (B10).
 
 ### 5.6 Examples
 
@@ -413,7 +413,7 @@ Certificates use canonical ordering and fixed seeds, so the same inputs give byt
 | Check | Statement | Method |
 |---|---|---|
 | EXP-1 | Within the rollout bucket and the frozen audience, no higher-precedence override pre-empts the experiment. | `never` query over the precedence chain on each path. [P-12](../reports/s1/P-12.json) |
-| EXP-2 | Identities outside the frozen audience or rollout bucket receive control. | `always` query on the effective variant, including ordinary overrides. [S4 assignments](../reports/s4/assignments.json) |
+| EXP-2 | Identities outside the frozen audience or rollout bucket receive control. | `always` template on the effective variant, including ordinary overrides. Raising evaluations produce the separate lint. [S4 assignments](../reports/s4/assignments.json) |
 | EXP-3 | The variant split among identities assigned by the rollout override matches the experiment's configured weights. | `split` query over the joint rollout and variant buckets, conditioned on the rollout override winning. [S4 rollout](../reports/s4/running-document.json) |
 | EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumerate stored identities and inspect their effective assignment on each path. [S4 assignments](../reports/s4/assignments.json) |
 | EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Compare both effective precedence chains before and after the edit, with the materialized audience copy. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |

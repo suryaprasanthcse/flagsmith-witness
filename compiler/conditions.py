@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 import z3
 
+from . import extended_conditions
 from .ir import Condition
 from .operands import MAX_CODE_POINT, Kind, Operand, UnsupportedOperand, float_term, normalize, string_term
 
@@ -118,15 +119,18 @@ def _string_predicate(op, analysis, variable):
     return _COMPARISONS[op](variable, constant), None
 
 
-def _formula(op, analysis, operand):
+def _formula(op, analysis, operand, *, include_strings=True):
     if analysis.error:
         return z3.BoolVal(False), None
     if op == "IS_SET":
         return operand.tag != Kind.MISSING, None
     if op == "IS_NOT_SET":
         return operand.tag == Kind.MISSING, None
-    text, abstraction = _string_predicate(op, analysis, operand.string)
-    cases = [z3.And(operand.tag == Kind.STRING, text)]
+    cases = []
+    abstraction = None
+    if include_strings:
+        text, abstraction = _string_predicate(op, analysis, operand.string)
+        cases.append(z3.And(operand.tag == Kind.STRING, text))
     if op == "IN":
         in_int = z3.Or(*(operand.integer == value for value in analysis.integers))
         cases.append(z3.And(operand.tag == Kind.INTEGER, in_int))
@@ -164,36 +168,66 @@ class CompiledCondition:
     matched: z3.BoolRef
     raises: z3.SeqRef
     text_abstraction: z3.BoolRef | None
+    extension: extended_conditions.Extension | None = None
 
     @property
     def lints(self):
         return self.analysis.lints
 
-    def evaluate(self, value):
+    @property
+    def domain(self):
+        base = self.operand.domain()
+        return z3.And(base, self.extension.domain) if self.extension else base
+
+    def _resolve(self, value, identity_key):
+        prop = self.condition.property
+        if self.condition.operator == "PERCENTAGE_SPLIT" and not prop:
+            return (*normalize(identity_key, self.path), True)
+        kind, value = normalize(value, self.path)
+        if self.condition.operator == "PERCENTAGE_SPLIT" and prop == "$.identity.key" and kind == Kind.MISSING:
+            return (*normalize(identity_key, self.path), True)
+        return kind, value, False
+
+    def _extended_outcome(self, kind, value):
         try:
-            kind, value = normalize(value, self.path)
+            return Outcome(matched=self.extension.evaluate(kind, value))
+        except UnsupportedOperand as error:
+            return Outcome(unsupported=str(error))
+        except (re.error, OverflowError, TypeError, ZeroDivisionError) as error:
+            return Outcome(raises=type(error).__name__)
+
+    def evaluate(self, value, *, identity_key=None):
+        try:
+            kind, value, _ = self._resolve(value, identity_key)
         except UnsupportedOperand as error:
             return Outcome(unsupported=str(error))
         except KeyError:
             return Outcome(raises="KeyError")
+        if self.extension is not None:
+            return self._extended_outcome(kind, value)
         if self.analysis.error:
             return Outcome(raises=self.analysis.error)
         return Outcome(matched=_interpret(self.condition.operator, self.analysis, kind, value))
 
-    def evaluate_z3(self, value):
+    def evaluate_z3(self, value, *, identity_key=None):
         try:
-            kind, value = normalize(value, self.path)
+            kind, value, identity_source = self._resolve(value, identity_key)
             bindings = self.operand.bind(kind, value)
         except UnsupportedOperand as error:
             return Outcome(unsupported=str(error))
         except KeyError:
             return Outcome(raises="KeyError")
+        if self.extension is not None:
+            observed = self._extended_outcome(kind, value)
+            if observed.unsupported:
+                return observed
+            bindings.extend(self.extension.bindings(kind, value, observed.matched, identity_source))
         if self.text_abstraction is not None and kind == Kind.STRING:
             observed = _interpret(self.condition.operator, self.analysis, kind, value)
             bindings.append((self.text_abstraction, z3.BoolVal(observed)))
         domain, match, error = (
             z3.simplify(z3.substitute(term, *bindings))
-            for term in (self.operand.domain(), self.matched, self.raises)
+            for term in (self.domain, self.matched, self.raises)
         )
         if not concrete_bool(domain) or not z3.is_string_value(error):
             raise RuntimeError("Concrete condition did not reduce to a single outcome")
@@ -202,19 +236,28 @@ class CompiledCondition:
         return Outcome(matched=concrete_bool(match))
 
 
-def compile_condition(condition, *, path="sdk", operand=None):
+def compile_condition(
+    condition, *, path="sdk", operand=None, segment_key=None, identity_residue=None, identity_source=None,
+):
     if path not in ("sdk", "api"):
         raise ValueError("Unknown evaluation path")
-    if condition.operator not in OPERATORS:
-        raise NotImplementedError("Condition operator is outside WP06")
-    if (
-        condition.operator in (*_COMPARISONS, "CONTAINS")
-        and isinstance(condition.value, str) and condition.value.endswith(":semver")
-    ):
-        raise NotImplementedError("SemVer comparisons are outside WP06")
+    op = condition.operator
+    if op not in (*OPERATORS, *extended_conditions.OPERATORS):
+        raise NotImplementedError("Unknown Flagsmith condition operator")
     operand = operand or Operand.fresh()
     analysis = _analyze(condition, path)
-    matched, abstraction = _formula(condition.operator, analysis, operand)
+    if op in extended_conditions.OPERATORS:
+        extension = extended_conditions.encode(
+            op, analysis.constant, condition.property, operand, segment_key, identity_residue, identity_source,
+        )
+        return CompiledCondition(condition, path, operand, analysis, extension.matched, extension.raises, None, extension)
+    semver = op in (*_COMPARISONS, "CONTAINS") and isinstance(condition.value, str) and condition.value.endswith(":semver")
+    matched, abstraction = _formula(op, analysis, operand, include_strings=not semver)
+    if semver:
+        extension = extended_conditions.encode_semver(
+            op, analysis.text, operand, matched, lambda kind, value: _interpret(op, analysis, kind, value),
+        )
+        return CompiledCondition(condition, path, operand, analysis, extension.matched, extension.raises, None, extension)
     return CompiledCondition(
         condition, path, operand, analysis, matched, z3.StringVal(analysis.error or ""), abstraction,
     )

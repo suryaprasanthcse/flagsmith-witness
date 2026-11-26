@@ -199,6 +199,7 @@ Break-glass: a container environment variable disables the gate entirely, at the
 | `on_violation` | no | `block` (default) or `warn` |
 | `on_unknown` | no | `warn` (default) or `block` |
 | `paths` | no | Evaluation paths checked: `api` (default), `sdk`, or both (§7 of ORRERY_SPEC.md) |
+| `trusted_traits` | no | An explicit assumption that no trait is named like a `$.` context path. Off by default. Recorded in the certificate (COMPILER_PIPELINE.md §8.8) |
 | `description`, `owner` | no | Human context, shown in reports |
 
 ### 5.3 Expression grammar (draft notation)
@@ -243,7 +244,7 @@ list        := "[" literal { "," literal } "]"
 
 ### 5.5 Meaning of each kind
 
-The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean. The scalar normalization in COMPILER_PIPELINE.md §6.1 applies to both evaluation paths before the DSL compares these typed values. Identity overrides are checked separately by enumeration, because they form a finite list. [P-07](../reports/s1/P-07.json)
+The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean. The referenced keys include the `$.` properties that referenced conditions read, unless the invariant declares `trusted_traits` (COMPILER_PIPELINE.md §8.8). The scalar normalization in COMPILER_PIPELINE.md §6.1 applies to both evaluation paths before the DSL compares these typed values. Identity overrides are checked separately by enumeration, because they form a finite list. [P-07](../reports/s1/P-07.json)
 
 | Kind | Holds when | Violation query |
 |---|---|---|
@@ -321,7 +322,7 @@ The `split` measure assumes MD5-derived buckets are uniformly distributed over i
 | `code` | `witness_violation` (or `witness_unknown` when `on_unknown: block`) |
 | `invariant` | Invariant id and description |
 | `environment` | Environment name and key |
-| `witness` | Identifier and trait values exactly as sent to the oracles |
+| `witness` | Identifier and trait values exactly as sent to the oracles, labelled `via context-path trait (F3)` when it sets a `$.`-named trait |
 | `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B |
 | `region` | A human-readable summary of the violating identities, e.g. "email matches `.*@acme\.com` and does not end with `@acme.com`" (COMPILER_PIPELINE.md §10.2) |
 | `certificate` | Certificate id |
@@ -391,7 +392,7 @@ A version scheduled for the future (`live_from`) is verified as if it were live,
 | Versions | WITNESS, Flagsmith, flagsmith-flag-engine and Z3 versions; encoding version |
 | Inputs | SHA-256 of each canonical environment document; hash of the invariant set |
 | Solver settings | Random seed, timeouts, abstraction set in use |
-| Per invariant | Verdict, timing, abstractions involved, witness and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN) |
+| Per invariant | Verdict, timing, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name) |
 | Replay | The command and inputs needed to recompute the certificate |
 
 Certificates use canonical ordering and fixed seeds, so the same inputs give byte-identical output (gate G8).
@@ -426,7 +427,7 @@ All thresholds are targets `[unmeasured]`. The Verifier owns the gate reports (�
 
 | Gate | What it checks | Pass criterion | Cadence | Artifact |
 |---|---|---|---|---|
-| G0 | An executable reference specification, written from the pinned engine source, agrees with flagsmith-engine | 0 disagreements on ≥ 100,000 generated cases | From Day 1, continuous | Reference-spec report |
+| G0 | An executable reference specification, written from the pinned engine source, agrees with flagsmith-engine | 0 disagreements on ≥ 100,000 generated cases. Refused cases do not count toward the 100,000; they are reported separately, with the refusal rate per reason | From Day 1, continuous | Reference-spec report |
 | G1 | 1,000,000 generated cases: the compiled Z3 encoding against flagsmith-engine (ORRERY_SPEC.md §5) | 0 divergences | 10,000-case smoke run per compiler commit; full run nightly and on each release candidate | G1 report and regression corpus |
 | G2 | 10,000 cases against the live self-hosted API, using transient identities (ORRERY_SPEC.md §11) | 0 unexplained divergences; every API-versus-engine difference classified as a platform divergence | Daily | G2 report |
 | G3 | Small-scope exhaustive check: in bounded domains, every PROVED verdict has no counterexample and every witness confirms (ORRERY_SPEC.md §10) | 0 contradictions | Each release candidate | G3 report |
@@ -489,6 +490,8 @@ No agent both builds and verifies the same work package.
 | WP16 | Orrery harness (G1–G4, G7) | WP05 | Harness self-tests |
 | WP17 | Demo fixture project and invariants | WP09, WP12 | Demo dry run |
 | WP18 | README, module explainers, video | All | Rule 08 checklist `[docs]` |
+
+WP04 follow-up, after WP02's extractor: model the API path in the reference specification, including its identity-override mapping (COMPILER_PIPELINE.md §7.12).
 
 ### 10.3 Timeline (IST)
 

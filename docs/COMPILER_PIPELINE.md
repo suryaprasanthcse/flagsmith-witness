@@ -1,0 +1,751 @@
+# WITNESS Compiler Pipeline — Flagsmith Environment Document to Z3
+
+*Formal specification of how Flagsmith targeting configuration is compiled into SMT constraints*
+
+| Field | Value |
+|---|---|
+| Status | Pre-event planning notes, written 2026-11-23. The hackathon starts 2026-11-26 08:00 IST. Rule 04 permits ideas, notes, sketches and research before the start; main coding and design work begins after it `[docs]`. This document contains no executable code; formulas are mathematical notation. |
+| Parent document | [MASTER_BLUEPRINT.md](MASTER_BLUEPRINT.md) |
+| Companion | [ORRERY_SPEC.md](ORRERY_SPEC.md) — tests this encoding against flagsmith-engine and the live API |
+| Target semantics | flagsmith-flag-engine 11.x; the API declares `>=11.1.0,<12.0.0` `[code]`. The engine's latest changelog entry read was 11.1.2 (2026-11-04) `[code]`. The exact pinned version is fixed in S1. |
+
+> **Evidence tags.** `[docs]` — stated in official Flagsmith or hackathon documentation, read 2026-11-23. `[code]` — observed by reading source on the default branches of `Flagsmith/flagsmith`, `Flagsmith/flagsmith-engine` and `Flagsmith/flagsmith-common` on 2026-11-23; not executed, and not yet checked against the pinned release (spike S1 re-verifies every `[code]` item). `[unmeasured]` — a target, estimate, hypothesis or behaviour not yet measured or verified in this project, including general Python and Z3 behaviour that has not been checked in this project. Untagged statements are design decisions of this project.
+
+## Contents
+
+1. Scope and correctness claims
+2. Pipeline overview
+3. Input acquisition and canonicalization
+4. Intermediate representation
+5. Semantic domains
+6. Operator semantics and truth tables
+7. Encoding rules
+8. Query construction
+9. Solving strategy
+10. Extraction
+11. Abstraction catalogue and soundness
+12. Lints
+13. Certificate fields produced by the compiler
+14. Verification hooks
+15. Probe list (P-01 to P-18)
+16. References
+
+---
+
+## 1. Scope and correctness claims
+
+**Input.** A Flagsmith environment document, or the equivalent evaluation context built inside the gate's transaction, plus a set of invariants (MASTER_BLUEPRINT.md §5).
+
+**Output.** For each feature, symbolic terms for its enabled state, value, variant and reason class; violation formulas for each invariant; and metadata — hash sites, the abstractions used, and the mapping from tracking literals back to configuration elements.
+
+| Claim | Statement | How it is established |
+|---|---|---|
+| Fidelity (F) | For every concrete input (identifier, trait map) on path π, evaluating the encoding gives the same per-feature outputs as flagsmith-engine at the pinned version on π. | Empirical: G1 (SDK path against the engine), G2 (API path against the live API). |
+| Soundness (S) | Every abstraction admits every concrete behaviour, so an unsatisfiable violation formula means no concrete identity violates the invariant — given F on the parts that are not abstracted. | By construction (§11), plus G3. |
+| Completeness | Not claimed. Timeouts, abstractions that cannot be refined, and unconcretizable witnesses give UNKNOWN. | — |
+
+**Not modelled:** caching, network behaviour, SDK default-flag handlers, and presentation filters such as `hide_disabled_flags` and `hide_server_key_only` `[code]`.
+
+---
+
+## 2. Pipeline overview
+
+| Stage | Name | Input → output |
+|---|---|---|
+| 0 | Acquire | A source (HTTP, CLI, in-transaction) → raw document |
+| 1 | Canonicalize | Raw document → canonical JSON and its hash |
+| 2 | Parse | Canonical JSON → IR (§4) |
+| 3 | Analyze | IR → annotated IR: constant casts, trait references, regex translations, experiment annotations, lint findings |
+| 4 | Encode | Annotated IR and path π → per-feature output terms (§7) |
+| 5 | Query | Output terms and invariants → violation formulas (§8) |
+| 6 | Solve | Formulas → SAT, UNSAT or UNKNOWN (§9) |
+| 7 | Extract | Model → witness inputs; unsat core → explanation (§10) |
+| 8 | Certify | Everything above → certificate fields (§13) |
+
+---
+
+## 3. Input acquisition and canonicalization
+
+### 3.1 Sources
+
+| Source | How | Authentication | State seen | Evidence |
+|---|---|---|---|---|
+| SDK endpoint | `GET /api/v1/environment-document/` | `X-Environment-Key` with a server-side key (prefix `ser.`) | Committed | `[code]` `[docs]` |
+| Admin endpoint | `GET …/environments/<api_key>/document` | User authentication | Committed | `[code]` |
+| CLI | `flagsmith environment document` | CLI authentication | Committed | `[docs]` |
+| In-transaction | The API's own mappers, called by the gate on its database connection | In-process | Uncommitted (the proposed change) | Mappers `[code]`; feasibility `[unmeasured]` (S2) |
+
+- The document is produced by `map_environment_to_sdk_document`: the engine's environment model, dumped with some fields excluded. Identity overrides are included when `use_identity_overrides_in_local_eval` is on, which is the default `[code]`. The exact top-level keys are confirmed in S1 `[unmeasured]`.
+- The API's remote evaluation builds its context with a different mapper, `map_environment_to_evaluation_context` `[code]`. The two mappers are compared empirically in G2 (ORRERY_SPEC.md §11).
+- The environment-document accessor serves from a cache when `CACHE_ENVIRONMENT_DOCUMENT_SECONDS > 0` or in PERSISTENT mode `[code]`, so the gate calls the mappers directly.
+
+### 3.2 Canonicalization
+
+- **Order is preserved everywhere.** Evaluation order is observable in three places:
+  - ties between overrides keep the first segment in context order `[code]`;
+  - variants are walked by priority, so their order among equal priorities matters `[code]`;
+  - `all` and `any` short-circuit, which decides whether a condition that raises is reached at all (§7.10).
+- **Normalized:** object key order, insignificant whitespace, string escapes.
+- **Not normalized:** JSON number types. `1` and `1.0` stay distinct, because Python treats them as different types.
+- The canonical hash (SHA-256 of the canonical serialization) identifies the document in caches and certificates.
+
+---
+
+## 4. Intermediate representation
+
+The IR is described as records. Field names are descriptive; the concrete representation is chosen after the start.
+
+| Record | Fields | Evidence and notes |
+|---|---|---|
+| Environment | `key`, `name`, `hash_key_mode` (composite or internal), `identity_overrides_in_local_eval`, `features`, ordered `segments`, `identity_overrides` | The two settings come from `use_identity_composite_key_for_hashing` (model default true) and `use_identity_overrides_in_local_eval` (default true) `[code]` |
+| Feature | `name`, `id`, `type`, `default` payload, ordered `overrides` | — |
+| Payload | `enabled`, `value` (JSON-typed), ordered `variants`, `hashing_key` | On the API path the feature key used in hashing is the value source's `mv_hashing_seed`, not the feature-state id `[code]`; what the document carries on the SDK path is confirmed in P-11 |
+| Variant | `key`, `value`, `weight` (float), `priority` | Walked in ascending priority `[code]` |
+| Override | `segment` reference, `priority` (number or none), `position` (order index), payload | Lowest priority number wins; ties keep the first-seen candidate `[code]` |
+| Segment | `key` (string), `name`, ordered `rules`, `is_system_segment`, `managed_by` | The API uses `str(pk)` as the segment key `[code]` |
+| Rule | `type` ∈ {ALL, ANY, NONE}, ordered `conditions`, ordered `rules` | `[code]` |
+| Condition | `operator` (one of 14), `property` (trait key, empty, or a `$.` context path), `value` (string) | The API maps a null condition value to `""` `[code]` |
+| Identity override | `identifier`, per-feature payload | Precedence confirmed in P-17 |
+| Dependency edge | (feature, referenced feature) | Only after S1 confirms the representation (§7.13) |
+| Experiment annotation | experiment id, rollout segment, rollout percentage, audience subtree, override | §7.14 |
+
+Analysis (stage 3) adds to each condition: the semver flag, its constant cast once per trait kind (§6.2), its regex translation or abstraction marker (§7.4), its parsed IN set (§6.6), its parsed MODULO pair (§6.7) and its split threshold (§7.8).
+
+---
+
+## 5. Semantic domains
+
+### 5.1 Identity and identity key
+
+- The identifier `id` is a string.
+- The identity key κ:
+  - Composite mode: κ = `env_key` ++ `"_"` ++ `id` `[code]`.
+  - Internal mode: the internal identity id for persisted identities, or `id` for unsaved (transient) identities `[code]`.
+  - Without an explicit key, the engine defaults to `"{environment.key}_{identifier}"` `[code]`.
+- Where nothing in the configuration reads κ or `id` as a string, κ appears only inside hash sites (§7.8).
+
+### 5.2 Trait values
+
+Each referenced trait key k takes a value in
+
+V = Missing | Str(s) | Int(n) | Float(x) | Bool(b).
+
+Python's `bool` is a subclass of `int`. The engine's casting function handles booleans separately `[code]`; whether MODULO's numeric check accepts booleans is checked in P-13.
+
+### 5.3 Path parameter π ∈ {SDK, API}
+
+| Aspect | SDK path | API path | Probe |
+|---|---|---|---|
+| Number-like JSON strings | Converted to Int or Float by the engine's context mapper `[code]` | Stored by JSON type `[code]`; conversion at evaluation time unverified | P-07 |
+| Segment order used for ties | Order in the document's context mapping | Order produced by the API's evaluation mapper | P-09 |
+| Feature hashing key | From the document | `mv_hashing_seed` `[code]` | P-11 |
+| Identity overrides | In the document when enabled `[code]` | Loaded from stored identities, also for transient requests `[code]` | P-17 |
+
+Each difference is a parameterized rule. Wherever the probes show no difference, the parameter collapses.
+
+### 5.4 Strings and the Z3 alphabet
+
+- Python strings are sequences of Unicode code points (0 to 0x10FFFF), compared by code point `[unmeasured]`.
+- Z3's string theory with Unicode encoding represents code points up to a maximum M (believed to be 0x2FFFF by default) `[unmeasured]`.
+- **Substitution argument.** Flagsmith conditions compare one symbolic string with constants. Let every constant contain only code points below M; constants that contain M or higher are routed to abstraction. Replace each code point above M in a symbolic string by M. This preserves:
+  - equality with a constant;
+  - substring containment, prefix and suffix tests with a constant;
+  - lexicographic order against a constant — the first differing position compares the same way, because both the original code point and M exceed every code point in the constant;
+  - regular-expression membership for patterns whose character classes do not single out code points above M.
+- The invariant DSL has no trait-to-trait comparisons, so no relation between two symbolic strings depends on the substitution. Concatenating κ with constants is unaffected.
+- G1 includes cases with code points above M to test this argument (ORRERY_SPEC.md §4.2).
+
+### 5.5 Numbers
+
+- **Int** → Z3 integers: unbounded, like Python `int`.
+- **Float** → Z3 floating point with an 11-bit exponent and 53-bit significand (IEEE binary64), round-to-nearest-even. Python float equality and ordering follow IEEE semantics: comparisons with NaN are false, and +0.0 = −0.0 `[unmeasured]`.
+- **JSON input.** How the API's JSON parser turns numbers into Python `int` or `float`, and whether it accepts `NaN` or `Infinity` tokens, is checked in P-18.
+
+### 5.6 Outputs
+
+For each feature f:
+
+| Term | Sort | Meaning |
+|---|---|---|
+| en_f | Boolean | Enabled |
+| val_f | Tagged JSON value: string, integer, float, boolean or null | Value |
+| var_f | Enumeration over the variant keys ∪ {control, none} | Variant; `control` when variants exist but none was selected `[code]` |
+| rc_f | Enumeration: TARGETING_MATCH, SPLIT, DEFAULT, STATIC, ERROR | Reason class `[code]` |
+
+A global term **err** is true when evaluation raises an exception (§7.10).
+
+---
+
+## 6. Operator semantics and truth tables
+
+### 6.1 Normalization of trait values
+
+| JSON input value | SDK path (engine context mapper) | API path |
+|---|---|---|
+| String matching `-?[0-9]+` | Int `[code]` | Str; evaluation-time conversion unverified (P-07) `[code]` |
+| String matching `-?[0-9]+\.[0-9]+` | Float `[code]` | Str; same caveat |
+| Any other string | Str | Str |
+| Integer | Int | Int |
+| Float | Float | Float |
+| `true` / `false` | Bool | Bool |
+| `null`, or key absent | Missing | Missing; `null` handling checked in P-18 |
+| Object or array | Str(`str(value)`) `[code]` | Unverified (P-18) |
+
+How the pattern is matched — a full match or a `$`-anchored match, and so how a string like `"10\n"` is treated — is part of P-07.
+
+**Encoding consequence.** If P-07 confirms conversion on the SDK path, a Str-kind trait on that path cannot hold a string in the converted language; the encoding adds that constraint (§7.1).
+
+### 6.2 Casting the condition constant
+
+The condition value c is always a string. For EQUAL, NOT_EQUAL, the four ordering operators and CONTAINS, the engine casts c to the type of the trait value; a failed cast makes the condition false (failures of type `TypeError` and `ValueError` are suppressed) `[code]`.
+
+All casts apply to constants, so the compiler computes them once per trait kind at compile time, with the same Python functions the engine uses. Their exact parsing rules are inherited rather than re-implemented.
+
+| Trait kind | Cast of c | Notes |
+|---|---|---|
+| Str | c | `[code]` |
+| Int | `int(c)`, or ⊥ on failure | Python accepts surrounding whitespace and underscores; `int("7.5")` fails `[unmeasured]` |
+| Float | `float(c)`, or ⊥ on failure | `float("nan")` gives NaN and `float("inf")` gives +∞ `[unmeasured]` |
+| Bool | c ∉ {`"False"`, `"false"`} | `"FALSE"`, `"0"` and `""` all cast to true `[code]` |
+
+Notation: K_int(c), K_float(c), K_bool(c) are these cast results; ⊥ means the cast failed.
+
+### 6.3 Truth table per operator
+
+Notation: dec(n) is Python `str(n)` for an integer; repr(x) is Python `str(x)` for a float; Set(c) is the IN parse (§6.6); pm(P, s) means `re.match(P, s)` succeeds; valid(P) means P compiles.
+
+| Operator | Str s | Int n | Float x | Bool b | Missing |
+|---|---|---|---|---|---|
+| EQUAL | s = c | K_int(c) ≠ ⊥ ∧ n = K_int(c) | K_float(c) ≠ ⊥ ∧ x = K_float(c) | b = K_bool(c) | false |
+| NOT_EQUAL | s ≠ c | K_int(c) ≠ ⊥ ∧ n ≠ K_int(c) | K_float(c) ≠ ⊥ ∧ x ≠ K_float(c) | b ≠ K_bool(c) | false |
+| GREATER_THAN | s > c in code-point order | K_int(c) ≠ ⊥ ∧ n > K_int(c) | K_float(c) ≠ ⊥ ∧ x > K_float(c) | b > K_bool(c) (false < true) | false |
+| GREATER_THAN_INCLUSIVE | s ≥ c | … ≥ … | … ≥ … | b ≥ K_bool(c) | false |
+| LESS_THAN | s < c | … < … | … < … | b < K_bool(c) | false |
+| LESS_THAN_INCLUSIVE | s ≤ c | … ≤ … | … ≤ … | b ≤ K_bool(c) | false |
+| CONTAINS | c is a substring of s | false | false | false | false |
+| NOT_CONTAINS | c is not a substring of s | false | false | false | false |
+| REGEX | valid(c) ∧ pm(c, s) | valid(c) ∧ pm(c, dec(n)) | valid(c) ∧ pm(c, repr(x)) | valid(c) ∧ pm(c, "True" or "False") | false |
+| IN | s ∈ Set(c) | dec(n) ∈ Set(c) | x ∈ Set(c) | b ∈ Set(c) | false |
+| IS_SET | true | true | true | true | false |
+| IS_NOT_SET | false | false | false | false | true |
+| MODULO | false | M(c) ≠ ⊥ ∧ n % d = m | M(c) ≠ ⊥ ∧ x % d = m | per P-13 | false |
+| PERCENTAGE_SPLIT | §7.8 | §7.8 | §7.8 | §7.8 | false |
+
+Evidence and notes:
+
+- Every row is `[code]`, with these exceptions:
+  - IN for Float and Bool traits (§6.6) is `[unmeasured]`.
+  - MODULO for Bool traits is `[unmeasured]` (P-13).
+  - The effect of an invalid REGEX pattern is `[unmeasured]` (P-10). The pattern is compiled without a handler for `re.error` `[code]`, so the encoding treats ¬valid(c) as a raising condition (§7.10).
+- CONTAINS on a non-string trait raises `TypeError`, which the engine suppresses, giving false. NOT_CONTAINS checks that the trait is a string first `[code]`.
+- With a NaN constant: EQUAL is always false and NOT_EQUAL always true for float traits (IEEE semantics) `[unmeasured]`.
+- A `:semver` suffix on c changes the Str column of the comparison operators (§6.5).
+- Code-point order in Python and Z3's string order agree within Z3's alphabet `[unmeasured]`; G1 checks this.
+
+### 6.4 Missing traits
+
+A missing trait (`None`) makes every operator false except IS_NOT_SET, which is true `[code]`. This includes NOT_EQUAL and NOT_CONTAINS: "country ≠ US" does not match an identity with no country. IN handles `None` on a separate code path; its result is confirmed in P-05.
+
+### 6.5 The `:semver` suffix
+
+- c is a semver constant when its last seven characters are `:semver` `[code]`.
+- **Str traits.** The trait is parsed with `semver.Version.parse`; if parsing fails, the condition is false `[code]`. The constant c′ (c without the suffix) is parsed at compile time; what happens when c′ fails to parse is checked in P-14. EQUAL, NOT_EQUAL and the four ordering operators compare by SemVer precedence. CONTAINS compares version objects, raises `TypeError`, and is false.
+- **Other kinds.** Normal casting applies to the whole string c. For Int and Float traits the cast fails, so the condition is false. For Bool traits K_bool(c) is true, so a boolean trait equal to true satisfies `EQUAL "1.2.3:semver"`.
+- **Encoding.**
+  - SemVer 2.0 is a regular language, encoded as Z3 regular-expression membership.
+  - The numeric components come from the decomposition s = A ++ "." ++ B ++ "." ++ C ++ T, with A, B, C ∈ (0 | [1-9][0-9]*), and their values from string-to-integer conversion.
+  - Precedence is exact when it is decided by (major, minor, patch, has-prerelease).
+  - Comparing two prereleases (identifier by identifier: numeric identifiers before alphanumeric ones, numeric by value, alphanumeric in ASCII order) is abstracted (§11).
+  - The Python library's exact handling of build metadata and prerelease ordering is checked in P-14.
+
+### 6.6 IN parsing and membership
+
+- **Parsing** `[code]`:
+  - If c starts with `[`, it is parsed as JSON. A list becomes a frozenset of its elements, which keep their JSON types. On a JSON error, c falls back to comma splitting.
+  - Otherwise `c.split(",")`, with no whitespace stripping. As a result `""` gives {`""`}, and `"US, UK"` gives {`"US"`, `" UK"`}.
+- **Membership.**
+  - A Str trait is tested directly.
+  - An Int trait is converted with `str()` first, so only canonical decimal strings can match: `"007"`, `"+5"` and `" 5"` never match an integer `[code]`.
+  - Float and Bool traits are not converted `[code]`. Under Python equality they can still match numeric elements of a JSON list: 1.0 equals 1, and true equals 1 `[unmeasured]` (P-04).
+  - An unhashable element in a JSON list (a nested list, for example) is checked in P-04.
+
+### 6.7 MODULO parsing
+
+- c is split on `|` into two parts, both parsed as floats, giving (d, m); a parse failure makes the condition false `[code]`.
+- The trait must be an Int or a Float `[code]`; for Bool see P-13.
+- The engine evaluates `value % d == m` with Python semantics `[code]`. Because d is a float, the arithmetic is floating-point even for integer traits `[unmeasured]`.
+- With d = 0, Python raises `ZeroDivisionError`, which the engine's `TypeError`/`ValueError` suppression would not catch `[unmeasured]` (P-13).
+
+### 6.8 The fourteen operators
+
+EQUAL, NOT_EQUAL, GREATER_THAN, GREATER_THAN_INCLUSIVE, LESS_THAN, LESS_THAN_INCLUSIVE, CONTAINS, NOT_CONTAINS, REGEX, IN, IS_SET, IS_NOT_SET, MODULO, PERCENTAGE_SPLIT `[code]`.
+
+The project brief lists SEMVER as an operator. In the engine it is the `:semver` suffix (§6.5), not an operator.
+
+---
+
+## 7. Encoding rules
+
+### 7.1 Variables
+
+| Variable | Sort | Meaning |
+|---|---|---|
+| tag_k | Enumeration {MISS, STR, INT, FLT, BOOL} | Kind of trait k |
+| s_k, n_k, x_k, b_k | String, integer, binary64 float, Boolean | The component selected by tag_k; the others are unconstrained |
+| id | String | Identifier (materialized only when read as a string) |
+| κ | String | Identity key; κ = env_key ++ "_" ++ id in composite mode |
+| h_σ | Integer, 0 ≤ h_σ ≤ 9997 | Residue at hash site σ (§7.8) |
+
+Trait variables exist only for keys referenced by a condition, an invariant atom or a `within` expression.
+
+**SDK-path constraint,** added only if P-07 confirms conversion: tag_k = STR ⇒ s_k ∉ L_num, where L_num is the converted language with the matching rule P-07 establishes.
+
+### 7.2 Encoding a condition
+
+For a condition on trait k:
+
+⟦cond⟧ = ⋁ over K ∈ {STR, INT, FLT, BOOL} of (tag_k = K ∧ Φ_op,K)
+
+Φ_op,K is the cell of §6.3 for that operator and kind, with constants pre-cast. A cell whose constant failed to cast is the literal false and is dropped. tag_k = MISS contributes only to IS_NOT_SET.
+
+A condition that can raise (an invalid pattern, or MODULO with d = 0 if P-13 confirms raising) also contributes a raise term (§7.10).
+
+### 7.3 String operators
+
+| Flagsmith or DSL construct | Z3 string theory |
+|---|---|
+| Equality with a constant | String equality |
+| Code-point order against a constant | The theory's lexicographic order (`str.<`, `str.<=`) |
+| CONTAINS, NOT_CONTAINS | Containment test and its negation |
+| DSL `startswith`, `endswith`, `contains` | Prefix, suffix and containment tests |
+| Concatenation (κ) | String concatenation |
+
+### 7.4 REGEX translation
+
+**Compile-time steps.**
+
+1. Compile c with Python `re`. A failure means ¬valid(c), a raising condition (§7.10).
+2. Parse c into a regular-expression syntax tree using Python's own regex parser semantics.
+3. Translate the supported constructs to a Z3 regular expression; mark anything unsupported for abstraction.
+
+**Supported subset.**
+
+| Construct | Translation |
+|---|---|
+| Literal character | The character |
+| `.` | Any character except `"\n"` (DOTALL is off) |
+| `[set]`, `[^set]`, ranges | Union, or complement within the alphabet |
+| `\d`, `\w`, `\s` | Explicit code-point sets with Python's Unicode semantics for string patterns, computed at compile time on the Python version the engine runs `[unmeasured]` |
+| `\D`, `\W`, `\S` | Complements of the above |
+| Concatenation, alternation | Concatenation, union |
+| Groups (capturing, non-capturing, named) | The inner expression; captures do not affect membership |
+| `*`, `+`, `?`, `{m}`, `{m,}`, `{m,n}`, and their lazy forms | Star, plus, option, bounded loop; laziness does not affect membership |
+| `^` at the start of the pattern; `\A` | Start anchor (redundant under `re.match`) |
+| `$` at the end of the pattern; `\Z` | End of string; `$` also allows one final `"\n"` `[unmeasured]` |
+
+**Unsupported, so abstracted (§11).** Lookahead, lookbehind, backreferences, conditional groups, inline flags (`(?i)`, `(?m)`, `(?s)`, `(?x)`, `(?a)` and others), word boundaries `\b` and `\B`, atomic groups and possessive quantifiers, `^` or `$` anywhere other than the pattern's ends, and characters above the Z3 maximum.
+
+**Membership semantics** for `re.match`, which anchors at the start only:
+
+| Pattern ending | Language over whole strings |
+|---|---|
+| No end anchor | L(R) · Σ* |
+| Final `$` | L(R) · {ε, "\n"} |
+| Final `\Z` | L(R) |
+
+**Subject string for non-string traits.**
+
+- Int: dec(n), built from integer-to-string conversion, with a `"-"` prefix for negative values. Exact.
+- Bool: the constants `"True"` and `"False"`. Exact.
+- Float: repr(x) is abstracted.
+
+### 7.5 Numeric comparisons
+
+- **Int:** exact integer arithmetic.
+- **Float:** IEEE comparisons in floating-point theory — `fp.lt`, `fp.leq`, `fp.eq` — with NaN comparing false and the two zeros equal.
+- **Bool ordering:** false < true, encoded through an if-then-else to 0 and 1.
+
+### 7.6 IN
+
+| Trait kind | Encoding |
+|---|---|
+| Str | ⋁ over string elements e of Set(c) of (s_k = e) |
+| Int | n_k ∈ {int(e) : e a string element of Set(c), and e equals the canonical decimal form of int(e)} |
+| Float | ⋁ over numeric elements e of (x_k =_IEEE e) `[unmeasured]` |
+| Bool | b_k ∈ {elements equal to true or false under Python equality, including 1 and 0} `[unmeasured]` |
+| Missing | false (P-05) |
+
+### 7.7 MODULO
+
+**Exact integer encoding,** used when all of the following hold:
+
+- tag_k = INT;
+- d and m are integral, with |d| and |m| at most 2⁵³, and d ≠ 0;
+- a guard |n_k| ≤ 2⁵³ is added.
+
+Under these bounds, integer and floating-point arithmetic agree `[unmeasured]`; G1 checks this. Python's `%` takes the sign of the divisor:
+
+- d > 0: py_mod(n, d) = n mod d (Z3's Euclidean mod agrees for positive divisors);
+- d < 0: py_mod(n, d) = −((−n) mod (−d)).
+
+The condition is py_mod(n_k, d) = m.
+
+**Everything else** is abstracted: float traits, values beyond 2⁵³, non-integral d or m. d = 0 follows P-13, as either a raising condition or false. Bool traits follow P-13.
+
+### 7.8 PERCENTAGE_SPLIT and the bucket grid
+
+**The engine's computation** `[code]`:
+
+- H = int(MD5(join(ids)), 16), where join(ids) is the ids converted to strings and joined with `","`.
+- p = ((H mod 9999) / 9998) × 100, computed in floating point.
+- If p = 100 — that is, H mod 9999 = 9998 — the computation repeats with the id list repeated, one more iteration.
+
+**Exact grid.**
+
+- The residues that can actually occur are n ∈ {0, …, 9997}.
+- Define P(n) = fl(fl(n / 9998) × 100), the exact float the engine produces. The compiler computes it at compile time for all 9,998 residues.
+- P is non-decreasing in n `[unmeasured]`; this is verified by enumeration at compile time.
+
+**Condition `PERCENTAGE_SPLIT v`.**
+
+- p ≤ K_float(v) holds exactly when n ≤ N(v), where N(v) = max{n : P(n) ≤ K_float(v)}, or −1 if no residue qualifies.
+- The comparison is ≤, inclusive `[code]`.
+- If v fails to parse as a float, the condition is false `[code]`.
+
+**Hash sites.**
+
+| Site | Hashed ids | Variable |
+|---|---|---|
+| PERCENTAGE_SPLIT, empty property | [segment key, κ] (legacy behaviour) `[code]` | h_σ, one per segment key |
+| PERCENTAGE_SPLIT on `$.identity.key` | [segment key, κ] `[code]` | h_σ, one per segment key |
+| PERCENTAGE_SPLIT on a trait | [segment key, `str(value)`] `[code]` | An uninterpreted function H_seg(`str(value)`); when the trait ranges over a finite set fixed by other conditions, the compiler enumerates the exact residues instead |
+| Multivariate | [payload hashing key, κ] `[code]` | h_σ, one per payload hashing key |
+
+A missing source value makes the condition false `[code]`.
+
+**Independence.** Distinct sites get independent variables. This over-approximates, since real residues are all functions of the same κ, so it is sound for PROVED. Witness synthesis must then realize the joint residues (ORRERY_SPEC.md §6).
+
+### 7.9 Multivariate selection
+
+- Variants are taken in ascending priority `[code]`.
+- Boundaries accumulate in floating point in the engine's order: B₀ = 0 and B_j = fl(B_{j−1} + w_j) `[code]`. The compiler replicates this at compile time.
+- Variant j is selected when B_{j−1} ≤ p < B_j, a half-open interval `[code]`. In residues this becomes L_j ≤ h ≤ U_j, with:
+  - L_j = min{n : P(n) ≥ B_{j−1}};
+  - U_j = max{n : P(n) < B_j}.
+- If no variant matches, the variant is `control` and the value is the payload's default value `[code]`.
+- Weights summing to less than 100 leave the remainder to control; weights above 100 truncate later variants `[code]`.
+- Variant selection applies only when an identity key exists `[code]`.
+- The hash site is the winning payload's hashing key: the environment default's, or the winning override's `[code]`.
+
+### 7.10 Rules, segments and error propagation
+
+**Rules.**
+
+⟦rule⟧ = G_type(conditions) ∧ G_type(sub-rules)
+
+| Rule type | G over a non-empty ordered list |
+|---|---|
+| ALL | conjunction |
+| ANY | disjunction |
+| NONE | negated disjunction |
+
+- An empty condition list gives true, so a rule with neither conditions nor sub-rules matches everything, even a NONE rule `[code]`.
+- Whether an empty sub-rule list is treated the same way, rather than as Python's `any([]) = false`, is checked in P-08.
+
+**Segments.**
+
+⟦segment⟧ = (the rule list is non-empty) ∧ ⋀ ⟦rule⟧ over its rules
+
+A segment with no rules never matches `[code]`.
+
+**Error propagation.**
+
+- Python's `all` and `any` short-circuit over generators, so a condition that raises only matters if it is reached.
+- For an ordered list:
+  - ALL: raise = ⋁ over i of (⋀ over j < i of ⟦c_j⟧ ∧ raises(c_i));
+  - ANY and NONE: raise = ⋁ over i of (⋀ over j < i of ¬⟦c_j⟧ ∧ raises(c_i)).
+- Every segment is checked during evaluation `[code]`, so a raise anywhere sets **err**.
+- The exact order between a rule's conditions and its sub-rules is `[unmeasured]`. Until it is confirmed, the encoding over-approximates: err is possible whenever any raising condition is reachable. Over-approximating err is sound for proving `never err`; a spurious error model is refuted by Oracle A and refined.
+- Whether a raised exception becomes an API error response is checked in P-10.
+
+### 7.11 Override precedence
+
+- **Candidates for feature f:** all of f's segment overrides. A candidate wins if its segment matches and its priority is strictly lower than the incumbent's. Missing priority counts as +∞ (`DEFAULT_PRIORITY`). On a tie, the first-seen candidate in context order wins `[code]`. Overrides from all matching segments compete across segments `[code]`.
+- **Encoding.** Sort the candidates by (priority, position) into o₁, …, o_r, then build a chain of if-then-else terms:
+
+  out_f = ite(⟦seg(o₁)⟧, pay(o₁), ite(⟦seg(o₂)⟧, pay(o₂), … ite(⟦seg(o_r)⟧, pay(o_r), default_f)))
+
+- **Reason class** `[code]`:
+
+  | Situation | Reason class |
+  |---|---|
+  | Some candidate wins | TARGETING_MATCH |
+  | f has candidates, but none matches | DEFAULT |
+  | f has no candidates | STATIC |
+  | The winning payload has variants and an identity key exists | SPLIT |
+
+- **Ties.** Lint L7 flags them. Because the segment order may come from different mappers on the two paths (P-09), the tie order is a path parameter.
+
+### 7.12 Identity overrides
+
+- They form a finite exception table T: identifier → payload per feature.
+- **Symbolic queries** add id ∉ dom(T) as string disequalities.
+- **Each identifier t in T** is checked by a separate query with id = t fixed and its payloads substituted; its traits stay symbolic, because other features may still depend on them.
+- Identity overrides are assumed to take precedence over segment overrides; this is checked in P-17 `[unmeasured]`.
+- **API path:** overrides are loaded from stored identities, also for transient requests `[code]`. **SDK path:** they appear in the document when `use_identity_overrides_in_local_eval` is on `[code]`.
+
+### 7.13 Flag dependencies
+
+- Engine 11.1 added flag-dependency resolution and reports cycles as the reason `ERROR; code=CIRCULAR_DEPENDENCY` `[code]`.
+- On segment update, the API validates segment flag dependencies and indexes segment flag references `[code]`.
+- How a condition refers to another flag has not been read yet; S1 reads it.
+- **Planned encoding:** build the dependency graph; order features topologically; substitute the referenced flags' output terms symbolically; give features on a cycle rc = ERROR.
+- Until the representation is confirmed, any invariant whose cone of influence contains a dependency gets UNKNOWN (reason: unsupported construct) rather than a guessed encoding.
+
+### 7.14 Experiments
+
+- An experiment's rollout is a system segment named `experiment-<id>-rollout`, with `is_system_segment` set and `managed_by` the experiment `[code]`.
+- Its rules: an ALL rule with a PERCENTAGE_SPLIT condition on `$.identity.key` whose value is the rollout percentage, followed by the audience rules `[code]`.
+- A segment override carries the enabled state, value and variant weights. On first rollout, the environment default's variant weights are set to zero `[code]`.
+- These are encoded as ordinary segments and overrides; no special semantics are needed. The annotation only enables the EXP templates (§8.6).
+
+### 7.15 Context-path properties
+
+| Property | Resolves to | Evidence |
+|---|---|---|
+| `$.identity.key` | κ | `[code]` (used by experiment rollouts) |
+| `$.identity.identifier` | id | `[unmeasured]` (P-16) |
+| Other `$.` paths | The corresponding value in the evaluation context, e.g. environment key and name constants | `[unmeasured]` (P-16) |
+| Unknown `$.` paths | Missing | `[unmeasured]` (P-16) |
+| Empty property (PERCENTAGE_SPLIT only) | κ | `[code]` |
+
+---
+
+## 8. Query construction
+
+### 8.1 `never` and `always`
+
+- DSL atoms are translated to output terms and trait variables, using the DSL's own semantics (MASTER_BLUEPRINT.md §5.4).
+- never E: the violation formula is Scope ∧ E.
+- always E: the violation formula is Scope ∧ ¬E.
+- SAT gives a candidate witness (ORRERY_SPEC.md §6–7); UNSAT gives PROVED; a timeout gives UNKNOWN.
+
+### 8.2 Scope
+
+- Each environment named by the invariant gets its own formula.
+- A `within` expression is conjoined.
+- Identity overrides are handled as in §7.12.
+
+### 8.3 The measure for `split`
+
+- **Assumption:** each hash site's residue is uniform on {0, …, 9997} and independent across sites `[unmeasured]`.
+- **Fixed trait assignment τ.** Every payload P (the default, and each override with variants) has a guard G_P made of trait literals and bucket-interval literals at rollout sites. Its variant intervals I_{P,v} are constants (§7.9). Then:
+
+  m_v(τ) = Σ over P of Pr[P wins | τ] × |I_{P,v}| / 9998
+
+  Pr[P wins | τ] is computed exactly, as a rational, by enumerating the finite grid of site-interval cells induced by the precedence chain.
+- **Quantifying over τ.** Partition trait space by the truth values of the trait literals in the relevant guards. Enumerate the satisfiable cells with AllSAT over those literals, and compute m_v exactly in each cell. There is a violation if any cell has |m_v − w_v| > t for some variant v.
+- **Cost** grows exponentially with the number of relevant trait literals `[unmeasured]`; slicing (§8.7) keeps it small for typical experiments.
+
+### 8.4 `diff`
+
+- Compile the two documents, D¹ and D², with shared input variables.
+- Δ = ⋁ over f of (out¹_f ≠ out²_f).
+- Transition classes are the pairs of output vectors, restricted to the changed features; they are enumerated with AllSAT and blocking clauses.
+- Each class gets a witness (ORRERY_SPEC.md §6) and a region summary (§10.2).
+- An optional identity count evaluates both documents on stored identities; this needs API or database access.
+
+### 8.5 Mining templates for `init`
+
+| Template | Query |
+|---|---|
+| Implication | always (enabled(a) implies enabled(b)) |
+| Exclusion | never (enabled(a) and enabled(b)) |
+| Trait gating | always (enabled(a) implies P), with P translated into DSL terms from the conditions guarding a's enabling payloads — for example, an end-anchored email REGEX becomes `endswith` |
+| Variant range | always (variant(f) in V), with V the variants reachable today |
+
+- A candidate is kept only if it is PROVED on the current document.
+- Pairs (a, b) are limited to features that share segments or appear together in overrides; this keeps the number of queries below O(F²) in typical projects.
+
+### 8.6 Experiment templates
+
+E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the audience formula, and O_R the experiment's override in E's precedence chain.
+
+| Check | Violation formula, or method |
+|---|---|
+| EXP-1 | A ∧ (h_R ≤ N_R) ∧ (some candidate that precedes O_R in E's chain matches): an identity the experiment means to enroll, pre-empted by a higher-precedence override. Reported with its trait region. |
+| EXP-2 | No override for E matches ∧ var_E ≠ control (the default payload must give control; its weights are set to zero on rollout `[code]`) |
+| EXP-3 | The `split` measure (§8.3) over enrolled identities, against the experiment's configured weights |
+| EXP-4 | List the identity overrides on E |
+| EXP-5 | At save time, compare EXP-1 to EXP-3 before and after a segment write while the experiment runs |
+| EXP-6 | Lint: hash_key_mode = composite |
+
+### 8.7 Slicing
+
+The cone of influence of an invariant contains:
+
+- the features its atoms reference, closed under dependencies;
+- the segments used by those features' overrides;
+- the traits those segments read.
+
+Only the cone is encoded.
+
+---
+
+## 9. Solving strategy
+
+- **Theories:** strings (Unicode encoding), integers, floating point, enumerations.
+- **Incremental solving:** one solver per environment; push and pop per invariant.
+- **Case splitting:** on tag variables first, because their domain is small and finite. Conditions that are constant across all kinds are simplified at compile time.
+- **Caching:** compiled segment formulas are cached by segment hash and shared across invariants.
+- **Timeouts per query:** 1.0 s in the save-time gate and 30 s in the CLI by default `[unmeasured]`. A timeout gives UNKNOWN.
+- **Parallelism:** invariants are solved in separate processes; environments in parallel.
+- **Determinism:** canonical assertion order, fixed random seeds and a pinned Z3 version, as G8 requires.
+
+---
+
+## 10. Extraction
+
+### 10.1 From a model to witness inputs
+
+- **Traits:** tag_k and the component it selects.
+- **Residues.** Each h_σ is generalized from a single value to the largest residue set consistent with the model's other choices. Because h_σ occurs only in interval literals, that set is the intersection of the intervals from the literals the model makes true. This gives R_σ.
+- **Identifier constraints:** any string constraints on id or κ.
+- The result is passed to the witness synthesizer (ORRERY_SPEC.md §6).
+
+### 10.2 Region summaries
+
+- Start from every guard literal (conditions as written, plus DSL atoms) that the model makes true.
+- Drop literals one at a time while the remaining conjunction still implies the violation (checked by an UNSAT test of the conjunction with the violation negated).
+- Render the remaining literals in the configuration's own terms. For example: "segment `staff`: email REGEX `.*@acme\.com` is true" and "email does not end with `@acme.com`".
+- These summaries appear in 409 responses, `diff` reports and certificates.
+
+### 10.3 Unsat cores
+
+- Every configuration element — condition, rule, override, precedence fact, invariant clause — is asserted under a tracking literal.
+- On UNSAT, the core is minimized by deletion within a budget and rendered as "the invariant holds because …", for certificates and `explain`.
+
+### 10.4 Reasons for UNKNOWN
+
+| Reason | Cause |
+|---|---|
+| Timeout | Solver limit reached |
+| Abstraction | The model relies on abstract atoms that refinement could not settle (ORRERY_SPEC.md §7.4) |
+| Concretization | The witness search exceeded its budget (ORRERY_SPEC.md §6.3) |
+| Oracle B unavailable | Offline mode (ORRERY_SPEC.md §7.1) |
+| Unsupported construct | For example, unconfirmed flag dependencies (§7.13) |
+
+---
+
+## 11. Abstraction catalogue and soundness
+
+| Construct | Abstraction | Why it is sound | Refinement |
+|---|---|---|---|
+| Unsupported REGEX construct | A fresh Boolean atom per (condition, subject term) | Any truth value is allowed, so every concrete behaviour is included | Lemma from the concrete evaluation of the model's string |
+| REGEX on float traits (repr) | A fresh Boolean per (condition, x) | Same | Lemma for each concrete float |
+| MODULO outside the exact-integer bounds | A fresh Boolean | Same | Lemma |
+| SemVer precedence between prereleases | A fresh Boolean, constrained only by the (major, minor, patch) ordering | Same | Lemma |
+| Independent hash sites | A free h_σ per site | Includes every realizable joint residue combination | None in the solver; a concretization failure gives UNKNOWN |
+| PERCENTAGE_SPLIT on an unbounded trait source | An uninterpreted function of `str(value)` | Any function, including the real MD5-based one | Lemmas from concrete hashing |
+| Code points above the Z3 maximum | Substitution by the maximum | Argument in §5.4 | G1 cases with such code points |
+| Unknown context paths | Missing if P-16 confirms; otherwise a fresh value | Exact, or a superset | — |
+| Uncertain error-evaluation order | err is possible whenever a raising condition is reachable | A superset of the raising behaviours | Lemma from engine evaluation |
+| Unconfirmed flag dependencies | Not encoded; the affected invariants get UNKNOWN | No claim is made | After S1 |
+
+**Soundness statement.** Suppose (i) every rule that is not abstracted is exact — fidelity F, which is empirical and measured by G1 and G2 — and (ii) every abstraction admits all concrete behaviours, which holds by construction for the rows above. Then an unsatisfiable abstract violation formula implies that no concrete identity violates the invariant.
+
+---
+
+## 12. Lints
+
+Lints need no invariants. Their findings are warnings, unless an invariant or the gate configuration promotes them.
+
+| Id | Lint | Detection | Basis |
+|---|---|---|---|
+| L1 | REGEX without an end anchor on a trait whose name suggests an email, domain or URL | Syntactic, plus a name heuristic | B3 |
+| L2 | IN value with spaces around comma-separated elements | Syntactic | B4 |
+| L3 | Condition on a boolean trait with a value other than `True`, `False`, `true` or `false` | Needs the trait's type, from invariant typing or observed traits | B2 |
+| L4 | Ordering operator with a version-like constant and no `:semver` | Syntactic | B1 |
+| L5 | NOT_EQUAL or NOT_CONTAINS on a trait that can be missing | Semantic: optionality from invariants or observed data | B5 |
+| L6 | Empty rule, empty NONE rule, or segment without rules | Syntactic | B8 |
+| L7 | Equal priorities among one feature's overrides | Syntactic | B9 |
+| L8 | Variant weights that do not sum to 100 | Arithmetic | B11 |
+| L9 | Dead segment (unsatisfiable) or shadowed override (can never win) | SMT: for an override o, ⟦seg(o)⟧ ∧ ¬(the guards of every higher-precedence candidate) is UNSAT | — |
+| L10 | Environment hashing on internal identity ids | Setting | B11 |
+| L11 | Invalid REGEX, or a REGEX with catastrophic-backtracking structure | Python compile; structural heuristics, method chosen after the start `[unmeasured]` | B10 |
+| L12 | MODULO with a zero, non-numeric or malformed value | Parse | P-13 |
+| L13 | PERCENTAGE_SPLIT value outside [0, 100], or unparsable | Parse | P-15 |
+| L14 | Condition constant that fails to cast for every kind the trait takes in observed data | Needs observed traits | B6 |
+
+If P-10 shows that an invalid pattern can break evaluation for a whole environment, the finding is reported to Flagsmith privately before any public demo.
+
+---
+
+## 13. Certificate fields produced by the compiler
+
+| Field | Content |
+|---|---|
+| Encoding version | Version of these rules, for replay |
+| Path | SDK or API, for each invariant |
+| Slicing summary | The features, segments and traits in each cone of influence |
+| Abstractions used | For each invariant, which rows of §11 were involved |
+| Query hashes | A hash of each serialized violation formula |
+| Region summaries | For VIOLATED and DIVERGENT verdicts (§10.2) |
+| Core summaries | For PROVED verdicts (§10.3) |
+
+The remaining certificate fields are listed in MASTER_BLUEPRINT.md §6.5.
+
+---
+
+## 14. Verification hooks
+
+| Hook | Gate | What it checks |
+|---|---|---|
+| Reference-spec parity | G0 | The reference specification agrees with the engine |
+| Substitution check | G1 | The encoding equals the engine on each concrete input (ORRERY_SPEC.md §3, §5) |
+| Live parity | G2 | The API path agrees with the document path (ORRERY_SPEC.md §11) |
+| Small-scope exhaustive | G3 | No UNSAT verdict has an enumerated counterexample (ORRERY_SPEC.md §10) |
+| Planted faults | G4 | Recall on realistic faults (ORRERY_SPEC.md §9) |
+| Determinism | G8 | Canonical query order and seeds give identical certificates |
+
+---
+
+## 15. Probe list (P-01 to P-18)
+
+Run in S1 against the pinned image three ways: the API with transient identities, flagsmith-engine in-process with SDK-style mapping, and Python SDK local evaluation. "Expected" is what the source reading predicts.
+
+| Probe | Behaviour | Method | Expected | If different |
+|---|---|---|---|---|
+| P-01 | String ordering (B1) | String trait `"10.2.1"` with GREATER_THAN `"9.0.0"`; then `"9.0.0:semver"` | false; then true `[code]` | Update §6.3 and §6.5 |
+| P-02 | Boolean casting (B2) | Boolean trait true, EQUAL `"FALSE"`; boolean trait false, EQUAL `"0"` | true; false `[code]` | Update §6.2 |
+| P-03 | REGEX anchoring (B3) | `.*@acme\.com` against `"x@acme.com.evil.io"`; `b` against `"abc"`; `abc$` against `"abc\n"` | true; false; true | Update §7.4 |
+| P-04 | IN parsing (B4) | `"US, UK"` with `"UK"`; `["UK"]` with `"UK"`; `[1]` with float 1.0, boolean true and integer 1; a JSON list containing a nested list | false; true; true / true / false (per Python equality); unknown | Update §6.6 and §7.6 |
+| P-05 | Missing trait (B5) | Missing trait with every operator, including IN | false everywhere except IS_NOT_SET | Update §6.4 |
+| P-06 | Cast failure (B6) | Integer trait, NOT_EQUAL `"abc"`; integer trait, GREATER_THAN `"7.5"` | false; false `[code]` | Update §6.2 |
+| P-07 | Number-like strings (B7) | JSON string `"10"` with GREATER_THAN `"9"` on all three paths; also `"10\n"`, `" 10"`, `"+10"`, `"1_000"`, `"007"` | SDK path converts (true); API path unknown | Path parameter §5.3; constraint §7.1 |
+| P-08 | Empty structures (B8) | Segment with no rules; rule with no conditions or sub-rules; empty NONE rule; ANY rule with conditions and no sub-rules | never matches; matches; matches; decided by its conditions | Update §7.10 |
+| P-09 | Priority ties (B9) | Two matching overrides with equal priority, on each path | First in context order wins; order source per path unknown | Update §7.11 |
+| P-10 | Invalid REGEX (B10) | Save a segment with REGEX `[` through the API; evaluate an identity | Unknown: rejected at save, an error reason, or an API error | Update §7.10 and lint L11 |
+| P-11 | Hash keys (B11) | Composite key off: bucket for one identifier on both paths; document's feature hashing key against `mv_hashing_seed` | With composite on: identical buckets | Update §7.8, §7.9 and lint L10 |
+| P-12 | Experiment shape (B12) | Create and start an experiment; inspect the document; try a segment edit while it runs | System segment and override as described; edit behaviour unknown | Update §7.14 and §8.6 |
+| P-13 | MODULO edges | Boolean trait; float trait; negative divisor; divisor 0 | Booleans may pass the numeric check; d = 0 may raise | Update §6.7 and §7.7 |
+| P-14 | `:semver` edges | Invalid constant `"bad:semver"`; prerelease ordering; build metadata | Unknown | Update §6.5 |
+| P-15 | PERCENTAGE_SPLIT boundaries | Values `"0"` and `"100"`; a value exactly equal to some P(n); a trait property as the source | Inclusive ≤ `[code]` | Update §7.8 |
+| P-16 | Context paths | `$.identity.key`, `$.identity.identifier`, an unknown `$.x` | Resolved; resolved; Missing | Update §7.15 |
+| P-17 | Identity overrides and transient identities | Identity override against a segment override; POST with `transient: true` for an identifier that has stored overrides | Identity override wins; stored overrides loaded `[code]` | Update §7.12 |
+| P-18 | JSON edge values | Traits that are `null`, `NaN` / `Infinity` tokens, objects or arrays, very large integers | Unknown | Update §5.5 and §6.1 |
+
+---
+
+## 16. References
+
+| Source | Used for | Tag |
+|---|---|---|
+| https://github.com/Flagsmith/flagsmith-engine (main): `flag_engine/segments/evaluator.py`, `flag_engine/segments/constants.py`, `flag_engine/utils/hashing.py`, `flag_engine/utils/types.py`, `flag_engine/context/mappers.py`, `flag_engine/context/types.py`, `CHANGELOG.md` | Operators, casting, rules, priorities, hashing, normalization, context schema, version | `[code]` |
+| https://github.com/Flagsmith/flagsmith (main): `api/evaluation/services.py`, `api/evaluation/mappers.py` | API evaluation path and its mapper; `mv_hashing_seed`; identity hash keys | `[code]` |
+| https://github.com/Flagsmith/flagsmith (main): `api/experimentation/services.py` | Experiment rollout representation | `[code]` |
+| https://github.com/Flagsmith/flagsmith (main): `api/environments/sdk/views.py`, `api/environments/models.py`, `api/util/mappers/sdk.py` | Environment-document endpoint, cache behaviour, document mapper | `[code]` |
+| https://github.com/Flagsmith/flagsmith (main): `api/environments/sdk/serializers.py`, `api/environments/identities/models.py`, `api/environments/identities/traits/models.py` | Transient identities; trait storage by JSON type | `[code]` |
+| https://github.com/Flagsmith/flagsmith (main): `api/segments/serializers.py` | Segment flag-dependency validation | `[code]` |
+| https://docs.flagsmith.com/sdk-api/sdk-v-1-environment-document | Environment-document endpoint | `[docs]` |
+| https://github.com/Flagsmith/flagsmith-cli | `flagsmith environment document` | `[docs]` |

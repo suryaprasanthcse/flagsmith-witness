@@ -15,7 +15,8 @@ class Reason(StrEnum):
     UNSUPPORTED_JSONPATH = "unsupported-jsonpath"
     UNMODELLED_CONTEXT_ROOT = "unmodelled-context-root"
     FLAG_METADATA = "flag-metadata"
-    # A MODULO operand too large for a float, or more digits than Python converts (F4).
+    # A MODULO operand too large for a float, or an integer or ':semver' part with
+    # more digits than Python converts (F4).
     INTEGER_OUT_OF_RANGE = "integer-out-of-range"
 
 

@@ -8,7 +8,15 @@ import operator
 import re
 
 from .errors import Reason, Unsupported
-from .values import cast_constant, in_members, is_semver_constant, kind_of, semver_operands, text_of
+from .values import (
+    cast_constant,
+    in_members,
+    is_digit_limit,
+    is_semver_constant,
+    kind_of,
+    semver_operands,
+    text_of,
+)
 
 _COMPARISONS = {
     "EQUAL": operator.eq,
@@ -55,7 +63,10 @@ def _compare(compare, constant, operand):
         else:
             left, right = operand, cast_constant(kind, constant)
         return compare(left, right)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError) as error:
+        # The engine silently answers false when a ':semver' part is too long to convert.
+        if is_digit_limit(error) and kind == "str" and is_semver_constant(constant):
+            raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "':semver' part beyond the digit limit") from error
         return False
 
 

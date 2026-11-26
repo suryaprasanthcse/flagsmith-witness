@@ -22,6 +22,11 @@ def is_scalar(value):
     return isinstance(value, _SCALARS)
 
 
+def is_digit_limit(error):
+    """Whether a ValueError came from Python's integer digit limit."""
+    return "integer string conversion" in str(error)
+
+
 def _within_digit_limit(convert, value):
     """convert(value), refusing where Python's integer digit limit makes it raise."""
     try:

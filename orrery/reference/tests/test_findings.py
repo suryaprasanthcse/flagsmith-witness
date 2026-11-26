@@ -95,9 +95,14 @@ def test_f4_the_engine_raises_and_the_reference_refuses(operator, value, trait, 
     assert reference_outcome(doc, "id", {"t": trait}) == {"unsupported": "integer-out-of-range"}
 
 
-def test_f4_a_semver_part_beyond_the_digit_limit_is_silently_false():
-    """Not a refusal: the engine suppresses this ValueError inside the comparison."""
-    assert enabled("GREATER_THAN", "1.0.0:semver", traits={"t": "9" * 4301 + ".0.0"}) is False
+@pytest.mark.parametrize(
+    ("constant", "trait"),
+    [("1.0.0:semver", "9" * 4301 + ".0.0"), ("9" * 4301 + ".0.0:semver", "1.2.3")],
+)
+def test_f4_semver_is_silently_false_in_the_engine_and_refused_by_the_reference(constant, trait):
+    doc = one_condition_document("GREATER_THAN", constant)
+    assert engine_outcome(doc, "id", {"t": trait})["flags"]["f"][0] is False
+    assert reference_outcome(doc, "id", {"t": trait}) == {"unsupported": "integer-out-of-range"}
 
 
 def test_f5_sub_rules_are_evaluated_after_conditions_fail():

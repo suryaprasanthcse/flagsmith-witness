@@ -6,8 +6,11 @@ engine with the context the Python SDK builds for local evaluation.
 
 import copy
 import json
+from contextlib import contextmanager
+from functools import wraps
 from pathlib import Path
 
+import semver
 from flag_engine.engine import get_evaluation_result
 from flagsmith.local_evaluation import LocalEvaluation
 
@@ -63,20 +66,45 @@ def reference_outcome(document, identifier, traits, *, reverse_segments=False, o
     }
 
 
+@contextmanager
+def _semver_digit_limit_hits():
+    """Collect the digit-limit errors semver raises, which the engine then suppresses."""
+    hits = []
+
+    def watch(function):
+        @wraps(function)
+        def watched(*args, **kwargs):
+            try:
+                return function(*args, **kwargs)
+            except ValueError as error:
+                if "integer string conversion" in str(error):
+                    hits.append(error)
+                raise
+
+        return watched
+
+    parse, comparison = semver.Version.__dict__["parse"], semver.Version.compare
+    semver.Version.parse, semver.Version.compare = classmethod(watch(parse.__func__)), watch(comparison)
+    try:
+        yield hits
+    finally:
+        semver.Version.parse, semver.Version.compare = parse, comparison
+
+
 def compare(document, identifier, traits, **options):
     """(status, reference outcome, engine outcome); status is agree, disagree or unsupported (refused)."""
     observer = options.pop("observer", None)
     reference = reference_outcome(document, identifier, traits, observer=observer, **options)
-    engine = engine_outcome(document, identifier, traits, **options)
+    with _semver_digit_limit_hits() as silent:
+        engine = engine_outcome(document, identifier, traits, **options)
     if "unsupported" in reference:
-        # A range refusal claims the engine raises here. Hold it to that.
-        if reference["unsupported"] == Reason.INTEGER_OUT_OF_RANGE and engine.get("error") not in (
-            "OverflowError",
-            "ValueError",
-        ):
+        # A range refusal claims the engine raises here, or fails silently in semver.
+        raised = engine.get("error") in ("OverflowError", "ValueError")
+        if reference["unsupported"] == Reason.INTEGER_OUT_OF_RANGE and not (raised or silent):
             return "disagree", reference, engine
         return "unsupported", reference, engine
-    return ("agree" if reference == engine else "disagree"), reference, engine
+    # Where the engine failed silently, matching its answer is not enough: refuse.
+    return ("agree" if reference == engine and not silent else "disagree"), reference, engine
 
 
 def _reductions(node):

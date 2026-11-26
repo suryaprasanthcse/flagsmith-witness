@@ -58,6 +58,26 @@ def test_integers_out_of_range_are_refused(refused):
     assert refusal.value.reason == Reason.INTEGER_OUT_OF_RANGE
 
 
+@pytest.mark.parametrize(
+    ("operator", "constant", "trait"),
+    [
+        ("EQUAL", "1.0.0:semver", "9" * 4301 + ".0.0"),
+        ("CONTAINS", "rc:semver", "1.0." + "9" * 4301),
+        ("GREATER_THAN", "9" * 4301 + ".0.0:semver", "1.2.3"),
+        ("GREATER_THAN", "1.2.3-1:semver", "1.2.3-" + "9" * 4301),
+    ],
+)
+def test_oversized_semver_parts_are_refused(operator, constant, trait):
+    with pytest.raises(Unsupported) as refusal:
+        holds(operator, constant, trait)
+    assert refusal.value.reason == Reason.INTEGER_OUT_OF_RANGE
+
+
+def test_a_long_semver_part_that_is_never_converted_is_still_modelled():
+    # The core versions already differ, so the pre-release is not compared.
+    assert holds("GREATER_THAN", "1.0.0:semver", "2.0.0-" + "9" * 4301) is True
+
+
 def test_the_digit_limit_boundary_is_still_modelled():
     assert normalize("1" * 4300) == int("1" * 4300)
     # A float conversion has no digit limit.

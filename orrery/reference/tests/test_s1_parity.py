@@ -49,6 +49,14 @@ def test_an_unjustified_range_refusal_is_a_disagreement(monkeypatch):
     assert compare(document, "id", {"t": 3})[0] == "disagree"
 
 
+def test_modelling_the_silent_semver_false_is_a_disagreement(monkeypatch):
+    from orrery.reference import operators
+
+    monkeypatch.setattr(operators, "is_digit_limit", lambda error: False)
+    document = one_condition_document("EQUAL", "1.0.0:semver")
+    assert compare(document, "id", {"t": "9" * 4301 + ".0.0"})[0] == "disagree"
+
+
 def test_compare_marks_refusals():
     document = {"use_identity_composite_key_for_hashing": False, "api_key": "k", "name": "n"}
     document.update(feature_states=[], project={"segments": []})

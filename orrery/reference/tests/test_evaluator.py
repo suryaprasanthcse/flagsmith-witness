@@ -66,6 +66,13 @@ def test_sub_rules_are_evaluated_after_failing_conditions():
         matches([rule(BROKEN, rules=[rule(FALSE)])], {"t": "a"})
 
 
+def test_an_unreached_out_of_range_condition_is_not_refused():
+    huge = condition("MODULO", "2|0")
+    assert matches([rule(FALSE, huge)], {"t": 10**400}) is False
+    with pytest.raises(Unsupported):
+        matches([rule(huge)], {"t": 10**400})
+
+
 def overridden(*priorities):
     """One feature, one matching segment per priority; returns the winning value."""
     segments = [

@@ -7,7 +7,8 @@ need the segment key and the context.
 import operator
 import re
 
-from .values import cast_constant, in_members, is_semver_constant, kind_of, semver_operands
+from .errors import Reason, Unsupported
+from .values import cast_constant, in_members, is_semver_constant, kind_of, semver_operands, text_of
 
 _COMPARISONS = {
     "EQUAL": operator.eq,
@@ -27,7 +28,7 @@ def apply(name, constant, operand):
     if name == "IN":
         members = in_members(constant)
         # Only an exact int is stringified; float and bool operands miss the set.
-        return (str(operand) if type(operand) is int else operand) in members
+        return (text_of(operand) if type(operand) is int else operand) in members
     if name == "IS_SET":
         return operand is not None
     if name == "IS_NOT_SET":
@@ -38,7 +39,7 @@ def apply(name, constant, operand):
         return isinstance(operand, str) and str(constant) not in operand
     if name == "REGEX":
         # Not guarded: an invalid pattern raises re.error.
-        return re.compile(str(constant)).match(str(operand)) is not None
+        return re.compile(str(constant)).match(text_of(operand)) is not None
     if name == "MODULO":
         return _modulo(constant, operand)
     if name in _COMPARISONS:
@@ -66,6 +67,8 @@ def _modulo(constant, operand):
         divisor, remainder = float(divisor_text), float(remainder_text)
     except ValueError:
         return False
-    # Not guarded: a zero divisor raises ZeroDivisionError, and an integer too
-    # large for a float raises OverflowError.
-    return operand % divisor == remainder
+    try:
+        # Not guarded: a zero divisor raises ZeroDivisionError.
+        return operand % divisor == remainder
+    except OverflowError as error:
+        raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "MODULO operand too large for a float") from error

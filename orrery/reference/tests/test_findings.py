@@ -12,7 +12,7 @@ from flagsmith.offline_handlers import OfflineHandler
 from orrery.reference.hashing import percentage
 
 from .builders import condition, document, identity_override, one_condition_document, rule, segment, state, variant
-from .parity import compare
+from .parity import compare, engine_outcome, reference_outcome
 
 
 def engine(doc, identifier="id", traits=None):
@@ -85,9 +85,19 @@ def test_f3_a_trait_can_choose_the_split_input_of_an_identity_key_split():
     assert engine(doc, traits={"$.identity.key": chosen})["flags"]["f"][0] is False
 
 
-def test_f4_errors_beyond_zero_divisor_and_invalid_regex():
-    assert enabled("MODULO", "2|0", traits={"t": 10**400}) == "OverflowError"
-    assert enabled("IS_SET", "", traits={"t": "1" * 5000}) == "ValueError"
+@pytest.mark.parametrize(
+    ("operator", "value", "trait", "error"),
+    [("MODULO", "2|0", 10**400, "OverflowError"), ("IS_SET", "", "1" * 5000, "ValueError")],
+)
+def test_f4_the_engine_raises_and_the_reference_refuses(operator, value, trait, error):
+    doc = one_condition_document(operator, value)
+    assert engine_outcome(doc, "id", {"t": trait}) == {"error": error}
+    assert reference_outcome(doc, "id", {"t": trait}) == {"unsupported": "integer-out-of-range"}
+
+
+def test_f4_a_semver_part_beyond_the_digit_limit_is_silently_false():
+    """Not a refusal: the engine suppresses this ValueError inside the comparison."""
+    assert enabled("GREATER_THAN", "1.0.0:semver", traits={"t": "9" * 4301 + ".0.0"}) is False
 
 
 def test_f5_sub_rules_are_evaluated_after_conditions_fail():

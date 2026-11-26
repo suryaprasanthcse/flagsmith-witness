@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from .builders import one_condition_document
 from .parity import compare, run_s1, shrink
 
 
@@ -35,6 +36,17 @@ def test_shrink_keeps_only_what_the_failure_needs():
     case = {"document": {"items": [1, 2, 3, [4, 5]]}, "identifier": "id", "traits": {"a": 1, "b": 2}}
     smallest = shrink(case, lambda c: "b" in c["traits"] and 3 in c["document"]["items"])
     assert smallest == {"document": {"items": [3]}, "identifier": "id", "traits": {"b": 2}}
+
+
+def test_an_unjustified_range_refusal_is_a_disagreement(monkeypatch):
+    from orrery.reference import Reason, Unsupported, operators
+
+    def refuse(constant, operand):
+        raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "planted")
+
+    monkeypatch.setattr(operators, "_modulo", refuse)
+    document = one_condition_document("MODULO", "2|1")
+    assert compare(document, "id", {"t": 3})[0] == "disagree"
 
 
 def test_compare_marks_refusals():

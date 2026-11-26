@@ -2,12 +2,14 @@
 
 import hashlib
 
+from .values import text_of
+
 _BUCKETS = 9999
 
 
 def percentage(object_ids):
     """The bucket in [0, 100) for a list of ids joined with commas."""
-    parts = [str(object_id) for object_id in object_ids]
+    parts = [text_of(object_id) for object_id in object_ids]
     repeats = 1
     while True:
         digest = hashlib.md5(",".join(parts * repeats).encode("utf-8")).digest()

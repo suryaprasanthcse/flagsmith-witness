@@ -6,7 +6,8 @@ from decimal import Decimal
 import pytest
 from flag_engine.context.mappers import map_any_value_to_context_value
 
-from orrery.reference import operators
+from orrery.reference import Reason, Unsupported, operators
+from orrery.reference.hashing import percentage
 from orrery.reference.values import normalize
 
 ALL_OPERATORS = (
@@ -38,9 +39,29 @@ def test_decimal_normalization_matches_the_engine(value):
     assert (type(result), result) == (type(expected), expected)
 
 
-def test_digit_string_beyond_the_int_limit_raises():
-    with pytest.raises(ValueError):
-        normalize("1" * 5000)
+@pytest.mark.parametrize(
+    "refused",
+    [
+        lambda: normalize("1" * 4301),
+        lambda: normalize("-" + "0" * 4301),
+        lambda: normalize([10**4300]),
+        lambda: operators.apply("IN", "1", 10**4300),
+        lambda: operators.apply("REGEX", "1", 10**4300),
+        lambda: percentage(["7", 10**4300]),
+        lambda: operators.apply("MODULO", "2|0", 10**400),
+        lambda: operators.apply("MODULO", "0|0", 10**400),
+    ],
+)
+def test_integers_out_of_range_are_refused(refused):
+    with pytest.raises(Unsupported) as refusal:
+        refused()
+    assert refusal.value.reason == Reason.INTEGER_OUT_OF_RANGE
+
+
+def test_the_digit_limit_boundary_is_still_modelled():
+    assert normalize("1" * 4300) == int("1" * 4300)
+    # A float conversion has no digit limit.
+    assert normalize("1" * 5000 + ".5") == float("inf")
 
 
 @pytest.mark.parametrize(
@@ -121,7 +142,6 @@ def test_unknown_operator_does_not_match():
     [
         ("REGEX", "[", "a", re.error),
         ("MODULO", "0|0", 3, ZeroDivisionError),
-        ("MODULO", "2|0", 10**400, OverflowError),
     ],
 )
 def test_unguarded_errors_propagate(operator, constant, trait, error):

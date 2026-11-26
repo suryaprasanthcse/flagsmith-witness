@@ -10,6 +10,8 @@ from decimal import Decimal
 
 import semver
 
+from .errors import Reason, Unsupported
+
 _INTEGER = re.compile(r"-?[0-9]+")
 _DECIMAL = re.compile(r"-?[0-9]+\.[0-9]+")
 _SCALARS = (type(None), bool, int, float, str)
@@ -20,19 +22,32 @@ def is_scalar(value):
     return isinstance(value, _SCALARS)
 
 
+def _within_digit_limit(convert, value):
+    """convert(value), refusing where Python's integer digit limit makes it raise."""
+    try:
+        return convert(value)
+    except ValueError as error:
+        raise Unsupported(Reason.INTEGER_OUT_OF_RANGE, "more digits than Python converts") from error
+
+
+def text_of(value):
+    """str(value) for an operand."""
+    return _within_digit_limit(str, value)
+
+
 def normalize(value):
     """Turn a raw context value into a condition operand."""
     if isinstance(value, str):
-        # A digit string longer than Python's int limit raises ValueError here.
+        # The engine raises ValueError on a digit string beyond Python's int limit.
         if _INTEGER.fullmatch(value):
-            return int(value)
+            return _within_digit_limit(int, value)
         if _DECIMAL.fullmatch(value):
             return float(value)
         return value
     if isinstance(value, Decimal):
         # Not produced by JSON parsing, but the engine converts it.
         return float(str(value)) if value.as_tuple().exponent else int(value)
-    return value if is_scalar(value) else str(value)
+    return value if is_scalar(value) else text_of(value)
 
 
 def kind_of(operand):

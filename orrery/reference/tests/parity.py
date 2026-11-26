@@ -11,7 +11,7 @@ from pathlib import Path
 from flag_engine.engine import get_evaluation_result
 from flagsmith.local_evaluation import LocalEvaluation
 
-from orrery.reference import Unsupported, evaluate
+from orrery.reference import Reason, Unsupported, evaluate
 
 ROOT = Path(__file__).resolve().parents[3]
 S1_REPORTS = ROOT / "reports" / "s1"
@@ -64,11 +64,17 @@ def reference_outcome(document, identifier, traits, *, reverse_segments=False, o
 
 
 def compare(document, identifier, traits, **options):
-    """(status, reference outcome, engine outcome); status is agree, disagree or unsupported."""
+    """(status, reference outcome, engine outcome); status is agree, disagree or unsupported (refused)."""
     observer = options.pop("observer", None)
     reference = reference_outcome(document, identifier, traits, observer=observer, **options)
     engine = engine_outcome(document, identifier, traits, **options)
     if "unsupported" in reference:
+        # A range refusal claims the engine raises here. Hold it to that.
+        if reference["unsupported"] == Reason.INTEGER_OUT_OF_RANGE and engine.get("error") not in (
+            "OverflowError",
+            "ValueError",
+        ):
+            return "disagree", reference, engine
         return "unsupported", reference, engine
     return ("agree" if reference == engine else "disagree"), reference, engine
 

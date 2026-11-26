@@ -1,0 +1,604 @@
+{
+  "fixture": {
+    "project_id": 3,
+    "environment_id": 3,
+    "environment_key": "<redacted:client-side-key>",
+    "server_key": "<redacted:server-side-key>",
+    "admin_key": "<redacted:admin-key>",
+    "feature_ids": {
+      "f2_override": 9,
+      "f3_identifier": 11,
+      "f3_key": 12,
+      "f3_environment": 13,
+      "f3_dependency": 14,
+      "f3_legacy_split": 15
+    },
+    "segment_ids": {
+      "everyone": 8,
+      "f3_identifier": 9,
+      "f3_key": 10,
+      "f3_environment": 11,
+      "f3_dependency": 12,
+      "f3_legacy_split": 13
+    },
+    "experiment_feature_id": 16,
+    "variant_ids": [
+      3,
+      4
+    ],
+    "allow_client_traits": true,
+    "persist_trait_data": true,
+    "api_engine_version": "11.1.2"
+  },
+  "experiment": {
+    "create": {
+      "method": "POST",
+      "path": "/environments/<redacted:client-side-key>/experiments/",
+      "request_body": "{\"name\": \"WP04 rollout\", \"hypothesis\": \"Can a path-named trait change enrolment\", \"feature\": 16, \"experiment_rollout\": {\"enabled\": true, \"rollout_percentage\": 50, \"feature_state_value\": {\"type\": \"string\", \"value\": \"control\"}, \"multivariate_feature_state_values\": [{\"multivariate_feature_option\": 3, \"percentage_allocation\": 50}, {\"multivariate_feature_option\": 4, \"percentage_allocation\": 50}]}}",
+      "status": 201,
+      "body": "{\"id\":2,\"feature\":16,\"name\":\"WP04 rollout\",\"hypothesis\":\"Can a path-named trait change enrolment\",\"status\":\"created\",\"created_at\":\"2026-11-26T14:10:49.052539Z\",\"updated_at\":\"2026-11-26T14:10:49.070877Z\",\"started_at\":null,\"ended_at\":null,\"rollout_decision\":null,\"rollout_variant\":null}"
+    },
+    "start": {
+      "method": "POST",
+      "path": "/environments/<redacted:client-side-key>/experiments/2/start/",
+      "request_body": "{}",
+      "status": 200,
+      "body": "{\"id\":2,\"feature\":{\"id\":16,\"name\":\"f3_experiment\",\"type\":\"MULTIVARIATE\",\"initial_value\":\"control\",\"multivariate_options\":[{\"id\":3,\"uuid\":\"ce37f668-f24c-4810-b23f-c6f782d00560\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"blue\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"blue\"},{\"id\":4,\"uuid\":\"944c111a-fe06-4f69-96a9-d142f7a2016a\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"green\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"green\"}]},\"name\":\"WP04 rollout\",\"hypothesis\":\"Can a path-named trait change enrolment\",\"status\":\"running\",\"metrics\":[],\"created_at\":\"2026-11-26T14:10:49.052539Z\",\"updated_at\":\"2026-11-26T14:10:49.389622Z\",\"started_at\":\"2026-11-26T14:10:49.386880Z\",\"ended_at\":null,\"rollout_decision\":null,\"rollout_variant\":null}"
+    },
+    "experiment_id": 2
+  },
+  "rollout_percentage": 50,
+  "rollout_condition": {
+    "operator": "PERCENTAGE_SPLIT",
+    "value": "50.0",
+    "property_": "$.identity.key"
+  },
+  "environment_document": {
+    "id": 3,
+    "api_key": "<redacted:client-side-key>",
+    "project": {
+      "id": 3,
+      "name": "WP04 probes",
+      "organisation": {
+        "id": 3,
+        "name": "WITNESS WP04 77d6fcd0c5",
+        "feature_analytics": false,
+        "stop_serving_flags": false,
+        "persist_trait_data": true
+      },
+      "hide_disabled_flags": false,
+      "segments": [
+        {
+          "id": 8,
+          "name": "everyone",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": []
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 9,
+                "name": "f2_override",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 24,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "ee7ed429-69ff-4ebd-9a68-98b1ba21f2f3",
+              "feature_state_value": "segment",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "f3_identifier",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "vip-user",
+                  "property_": "$.identity.identifier"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 11,
+                "name": "f3_identifier",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 32,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "4653df34-bad8-45a8-aea3-ad343280b3cd",
+              "feature_state_value": "targeted",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "f3_key",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "REGEX",
+                  "value": ".*_vip-user$",
+                  "property_": "$.identity.key"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 12,
+                "name": "f3_key",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 34,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "60b8a1ae-6050-4524-b8ab-2d76b4c52719",
+              "feature_state_value": "targeted",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "f3_environment",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "Staging",
+                  "property_": "$.environment.name"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 13,
+                "name": "f3_environment",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 36,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "12bf8cf3-4bb4-4d8f-bd7e-305c744095c3",
+              "feature_state_value": "targeted",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "f3_dependency",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "true",
+                  "property_": "$.flags.f3_paid.enabled"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 14,
+                "name": "f3_dependency",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 38,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "a997d472-b784-4906-a6fa-aaa685f7172c",
+              "feature_state_value": "targeted",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "f3_legacy_split",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "PERCENTAGE_SPLIT",
+                  "value": "50",
+                  "property_": ""
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 15,
+                "name": "f3_legacy_split",
+                "type": "STANDARD"
+              },
+              "enabled": true,
+              "django_id": 40,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "8fc1d501-5dfb-4658-8cb2-07c8caa890e6",
+              "feature_state_value": "targeted",
+              "multivariate_feature_state_values": []
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "experiment-2-rollout",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "PERCENTAGE_SPLIT",
+                  "value": "50.0",
+                  "property_": "$.identity.key"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 16,
+                "name": "f3_experiment",
+                "type": "MULTIVARIATE"
+              },
+              "enabled": true,
+              "django_id": 44,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "c4bc7eea-39f3-4bd3-9ef2-5256e9cbd8b7",
+              "feature_state_value": "control",
+              "multivariate_feature_state_values": [
+                {
+                  "multivariate_feature_option": {
+                    "value": "blue",
+                    "id": 3,
+                    "key": "blue"
+                  },
+                  "percentage_allocation": 50.0,
+                  "id": 15,
+                  "mv_fs_value_uuid": "68bcf366-34d3-4ebd-8a89-10d2f4e70c7c"
+                },
+                {
+                  "multivariate_feature_option": {
+                    "value": "green",
+                    "id": 4,
+                    "key": "green"
+                  },
+                  "percentage_allocation": 50.0,
+                  "id": 16,
+                  "mv_fs_value_uuid": "63a7430f-e46c-4cae-854a-0560792f4ebd"
+                }
+              ],
+              "metadata": {
+                "experiment": {
+                  "id": 2,
+                  "name": "WP04 rollout",
+                  "in_experiment": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "enable_realtime_updates": false,
+      "server_key_only_feature_ids": []
+    },
+    "feature_states": [
+      {
+        "feature": {
+          "id": 9,
+          "name": "f2_override",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 23,
+        "feature_segment": null,
+        "featurestate_uuid": "ebd1c6bd-40d8-479d-bf9a-2066ada868a5",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 10,
+          "name": "f3_paid",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 30,
+        "feature_segment": null,
+        "featurestate_uuid": "eb6ec04b-97e7-4d6f-8bf2-c762b7b1a8cb",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 11,
+          "name": "f3_identifier",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 31,
+        "feature_segment": null,
+        "featurestate_uuid": "f8e9f5f4-082e-489f-a6f3-ddb94c32c896",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 12,
+          "name": "f3_key",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 33,
+        "feature_segment": null,
+        "featurestate_uuid": "ba329d6d-6193-4665-91d9-26449d165231",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 13,
+          "name": "f3_environment",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 35,
+        "feature_segment": null,
+        "featurestate_uuid": "8478cd64-af1b-4563-9e7c-30be213a7572",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 14,
+          "name": "f3_dependency",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 37,
+        "feature_segment": null,
+        "featurestate_uuid": "3a9f3b78-e86a-4f9f-8780-c718c4a4503a",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 15,
+          "name": "f3_legacy_split",
+          "type": "STANDARD"
+        },
+        "enabled": false,
+        "django_id": 39,
+        "feature_segment": null,
+        "featurestate_uuid": "e2a9fec5-d790-4649-890b-91f47dc42fdb",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": []
+      },
+      {
+        "feature": {
+          "id": 16,
+          "name": "f3_experiment",
+          "type": "MULTIVARIATE"
+        },
+        "enabled": true,
+        "django_id": 41,
+        "feature_segment": null,
+        "featurestate_uuid": "a1c3b12e-c2fb-403e-8869-0493cf8560e6",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": [
+          {
+            "multivariate_feature_option": {
+              "value": "blue",
+              "id": 3,
+              "key": "blue"
+            },
+            "percentage_allocation": 0.0,
+            "id": 13,
+            "mv_fs_value_uuid": "b89b8c77-7959-4236-820e-676a5270553b"
+          },
+          {
+            "multivariate_feature_option": {
+              "value": "green",
+              "id": 4,
+              "key": "green"
+            },
+            "percentage_allocation": 0.0,
+            "id": 14,
+            "mv_fs_value_uuid": "9ef14458-b35c-48c0-9f97-a5128897ddf6"
+          }
+        ],
+        "metadata": {
+          "experiment": {
+            "id": 2,
+            "name": "WP04 rollout",
+            "in_experiment": false
+          }
+        }
+      }
+    ],
+    "identity_overrides": [
+      {
+        "identifier": "007",
+        "environment_api_key": "<redacted:client-side-key>",
+        "created_date": "2026-11-26T14:10:47.828116+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 9,
+              "name": "f2_override",
+              "type": "STANDARD"
+            },
+            "enabled": true,
+            "django_id": 25,
+            "feature_segment": null,
+            "featurestate_uuid": "d37f0321-09c0-47e7-958c-ad6e5fc67274",
+            "feature_state_value": "identity",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "b4bb956c-63db-4793-a702-074937291936",
+        "django_id": 11,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:client-side-key>_007"
+      },
+      {
+        "identifier": "1.50",
+        "environment_api_key": "<redacted:client-side-key>",
+        "created_date": "2026-11-26T14:10:47.837934+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 9,
+              "name": "f2_override",
+              "type": "STANDARD"
+            },
+            "enabled": true,
+            "django_id": 26,
+            "feature_segment": null,
+            "featurestate_uuid": "cea50188-c298-42cb-a93f-290a0e239afd",
+            "feature_state_value": "identity",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "69ec073d-db5d-43f2-8082-8b44778fe774",
+        "django_id": 12,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:client-side-key>_1.50"
+      },
+      {
+        "identifier": "-0",
+        "environment_api_key": "<redacted:client-side-key>",
+        "created_date": "2026-11-26T14:10:47.847155+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 9,
+              "name": "f2_override",
+              "type": "STANDARD"
+            },
+            "enabled": true,
+            "django_id": 27,
+            "feature_segment": null,
+            "featurestate_uuid": "ed3e1401-bcda-4621-b9e1-306857aa797b",
+            "feature_state_value": "identity",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "83af277e-e23b-4b87-81a2-a2156aa17afc",
+        "django_id": 13,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:client-side-key>_-0"
+      },
+      {
+        "identifier": "42",
+        "environment_api_key": "<redacted:client-side-key>",
+        "created_date": "2026-11-26T14:10:47.856040+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 9,
+              "name": "f2_override",
+              "type": "STANDARD"
+            },
+            "enabled": true,
+            "django_id": 28,
+            "feature_segment": null,
+            "featurestate_uuid": "4a87ad89-d3ce-4a88-9aae-6d2f5269c441",
+            "feature_state_value": "identity",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "e5b43262-4cfd-42cc-8a46-f3a0d00e6a6b",
+        "django_id": 14,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:client-side-key>_42"
+      },
+      {
+        "identifier": "wp04-plain-name",
+        "environment_api_key": "<redacted:client-side-key>",
+        "created_date": "2026-11-26T14:10:47.864988+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 9,
+              "name": "f2_override",
+              "type": "STANDARD"
+            },
+            "enabled": true,
+            "django_id": 29,
+            "feature_segment": null,
+            "featurestate_uuid": "69e57ab3-90af-4c4c-bacf-9d55582a7ee9",
+            "feature_state_value": "identity",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "281d8271-12a5-46f5-9898-4125388c26f2",
+        "django_id": 15,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:client-side-key>_wp04-plain-name"
+      }
+    ],
+    "name": "Probe",
+    "allow_client_traits": true,
+    "updated_at": "2026-11-26T14:10:49.394538+00:00",
+    "hide_sensitive_data": false,
+    "hide_disabled_flags": null,
+    "use_identity_composite_key_for_hashing": true,
+    "use_identity_overrides_in_local_eval": true
+  }
+}

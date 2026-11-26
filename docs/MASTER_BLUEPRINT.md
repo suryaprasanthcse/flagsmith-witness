@@ -199,6 +199,7 @@ Break-glass: a container environment variable disables the gate entirely, at the
 | `on_violation` | no | `block` (default) or `warn` |
 | `on_unknown` | no | `warn` (default) or `block` |
 | `paths` | no | Evaluation paths checked: `api` (default), `sdk`, or both (§7 of ORRERY_SPEC.md) |
+| `trusted_traits` | no | An explicit assumption that no trait is named like a `$.` context path. Off by default. Recorded in the certificate (COMPILER_PIPELINE.md §8.8) |
 | `description`, `owner` | no | Human context, shown in reports |
 
 ### 5.3 Expression grammar (draft notation)
@@ -243,15 +244,17 @@ list        := "[" literal { "," literal } "]"
 
 ### 5.5 Meaning of each kind
 
-The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean. The scalar normalization in COMPILER_PIPELINE.md §6.1 applies to both evaluation paths before the DSL compares these typed values. Identity overrides are checked separately by enumeration, because they form a finite list. [P-07](../reports/s1/P-07.json)
+The domain of quantification is every identifier string combined with every trait map over the referenced keys, where each key is either missing or holds a string, integer, float or boolean. The referenced keys include the `$.` properties that referenced conditions read, unless the invariant declares `trusted_traits` (COMPILER_PIPELINE.md §8.8). The scalar normalization in COMPILER_PIPELINE.md §6.1 applies to both evaluation paths before the DSL compares these typed values. Identity overrides are checked separately by enumeration, because they form a finite list. [P-07](../reports/s1/P-07.json)
 
 | Kind | Holds when | Violation query |
 |---|---|---|
-| `never E` | No identity in scope satisfies E | Scope(x) ∧ E(x) is satisfiable |
-| `always E` | Every identity in scope satisfies E | Scope(x) ∧ ¬E(x) is satisfiable |
+| `never E` | No identity in scope satisfies E | Scope(x) ∧ ¬raises(x) ∧ E(x) is satisfiable |
+| `always E` | Every identity in scope evaluates without raising and satisfies E | Scope(x) ∧ (raises(x) ∨ ¬E(x)) is satisfiable |
 | `split F {v: w, …} tolerance t` | For every trait assignment in scope, each variant's share of the identity-key bucket grid is within t of its weight | Some trait assignment τ in scope and some variant v have \|m_v(τ) − w_v\| > t (COMPILER_PIPELINE.md §8.3) |
 
 The `split` measure assumes MD5-derived buckets are uniformly distributed over identity keys `[unmeasured]`.
+
+Every query records an evaluation that raises with the outcome `raises`, its exception class and its witness. It blocks and exits like a violation for `always`. For `never`, `split` and the EXP checks, it produces the separate lint **evaluation can raise** (COMPILER_PIPELINE.md §8.1, §12). The API returned HTTP 500 in the measured case (B10).
 
 ### 5.6 Examples
 
@@ -321,8 +324,8 @@ The `split` measure assumes MD5-derived buckets are uniformly distributed over i
 | `code` | `witness_violation` (or `witness_unknown` when `on_unknown: block`) |
 | `invariant` | Invariant id and description |
 | `environment` | Environment name and key |
-| `witness` | Identifier and trait values exactly as sent to the oracles |
-| `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B |
+| `witness` | Identifier and trait values exactly as sent to the oracles, labelled `via context-path trait (F3)` when it sets a `$.`-named trait |
+| `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B; for `raises`, the exception class or HTTP status from each |
 | `region` | A human-readable summary of the violating identities, e.g. "email matches `.*@acme\.com` and does not end with `@acme.com`" (COMPILER_PIPELINE.md §10.2) |
 | `certificate` | Certificate id |
 | `mode` | The environment's mode at decision time |
@@ -391,7 +394,7 @@ A version scheduled for the future (`live_from`) is verified as if it were live,
 | Versions | WITNESS, Flagsmith, flagsmith-flag-engine and Z3 versions; encoding version |
 | Inputs | SHA-256 of each canonical environment document; hash of the invariant set |
 | Solver settings | Random seed, timeouts, abstraction set in use |
-| Per invariant | Verdict, timing, abstractions involved, witness and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN) |
+| Per invariant | Verdict, timing, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name), outcome `raises` with the exception class where it applies |
 | Replay | The command and inputs needed to recompute the certificate |
 
 Certificates use canonical ordering and fixed seeds, so the same inputs give byte-identical output (gate G8).
@@ -410,11 +413,13 @@ Certificates use canonical ordering and fixed seeds, so the same inputs give byt
 | Check | Statement | Method |
 |---|---|---|
 | EXP-1 | Within the rollout bucket and the frozen audience, no higher-precedence override pre-empts the experiment. | `never` query over the precedence chain on each path. [P-12](../reports/s1/P-12.json) |
-| EXP-2 | Identities outside the frozen audience or rollout bucket receive control. | `always` query on the effective variant, including ordinary overrides. [S4 assignments](../reports/s4/assignments.json) |
+| EXP-2 | Identities outside the frozen audience or rollout bucket receive control. | `always` template on the effective variant, including ordinary overrides. Raising evaluations produce the separate lint. [S4 assignments](../reports/s4/assignments.json) |
 | EXP-3 | The variant split among identities assigned by the rollout override matches the experiment's configured weights. | `split` query over the joint rollout and variant buckets, conditioned on the rollout override winning. [S4 rollout](../reports/s4/running-document.json) |
 | EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumerate stored identities and inspect their effective assignment on each path. [S4 assignments](../reports/s4/assignments.json) |
 | EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Compare both effective precedence chains before and after the edit, with the materialized audience copy. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |
 | EXP-6 | The environment uses the composite identity key for hashing. | L10 finding when composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
+
+EXP-1, EXP-2, EXP-3 and EXP-5 follow COMPILER_PIPELINE.md §8.8: a finding that needs a `$.`-named trait is labelled **via context-path trait (F3)**, and a pre-check may opt out with an explicit `trusted_traits` assumption, recorded in its certificate. [F3 experiment](../reports/wp04/probes/F3-experiment.json)
 
 In S4, the system override had priority 2, and ordinary overrides at priorities 0 and 1 took precedence when their rules matched. Read the effective override chain for each path. Other priority arrangements are `[unmeasured]` by S4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
@@ -426,7 +431,7 @@ All thresholds are targets `[unmeasured]`. The Verifier owns the gate reports (�
 
 | Gate | What it checks | Pass criterion | Cadence | Artifact |
 |---|---|---|---|---|
-| G0 | An executable reference specification, written from the pinned engine source, agrees with flagsmith-engine | 0 disagreements on ≥ 100,000 generated cases | From Day 1, continuous | Reference-spec report |
+| G0 | An executable reference specification, written from the pinned engine source, agrees with flagsmith-engine | 0 disagreements on ≥ 100,000 generated cases. Refused cases do not count toward the 100,000; they are reported separately, with the refusal rate per reason | From Day 1, continuous | Reference-spec report |
 | G1 | 1,000,000 generated cases: the compiled Z3 encoding against flagsmith-engine (ORRERY_SPEC.md §5) | 0 divergences | 10,000-case smoke run per compiler commit; full run nightly and on each release candidate | G1 report and regression corpus |
 | G2 | 10,000 cases against the live self-hosted API, using transient identities (ORRERY_SPEC.md §11) | 0 unexplained divergences; every API-versus-engine difference classified as a platform divergence | Daily | G2 report |
 | G3 | Small-scope exhaustive check: in bounded domains, every PROVED verdict has no counterexample and every witness confirms (ORRERY_SPEC.md §10) | 0 contradictions | Each release candidate | G3 report |
@@ -489,6 +494,8 @@ No agent both builds and verifies the same work package.
 | WP16 | Orrery harness (G1–G4, G7) | WP05 | Harness self-tests |
 | WP17 | Demo fixture project and invariants | WP09, WP12 | Demo dry run |
 | WP18 | README, module explainers, video | All | Rule 08 checklist `[docs]` |
+
+WP04 follow-up, after WP02's extractor: model the API path in the reference specification, including its identity-override mapping (COMPILER_PIPELINE.md §7.12).
 
 ### 10.3 Timeline (IST)
 

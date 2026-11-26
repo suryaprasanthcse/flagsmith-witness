@@ -1,0 +1,99 @@
+{
+  "generator": "wp04-interim-3",
+  "seed": 20261126,
+  "cases": 20000,
+  "mutants": {
+    "tie goes to the last candidate": {
+      "s1_disagreements": 2,
+      "random_disagreements": 851
+    },
+    "missing priority ranks first": {
+      "s1_disagreements": 0,
+      "random_disagreements": 855
+    },
+    "split threshold is exclusive": {
+      "s1_disagreements": 1,
+      "random_disagreements": 361
+    },
+    "variant interval closed at the top": {
+      "s1_disagreements": 0,
+      "random_disagreements": 2165
+    },
+    "variants walked in list order": {
+      "s1_disagreements": 0,
+      "random_disagreements": 4612
+    },
+    "no second hash on the top residue": {
+      "s1_disagreements": 0,
+      "random_disagreements": 12
+    },
+    "sub-rules skipped after failed conditions": {
+      "s1_disagreements": 0,
+      "random_disagreements": 116
+    },
+    "context path beats a same-named trait": {
+      "s1_disagreements": 0,
+      "random_disagreements": 1189
+    },
+    "context values are not normalized": {
+      "s1_disagreements": 0,
+      "random_disagreements": 533
+    },
+    "':semver' CONTAINS is always false": {
+      "s1_disagreements": 0,
+      "random_disagreements": 41
+    },
+    "':semver' applies to every kind": {
+      "s1_disagreements": 1,
+      "random_disagreements": 3
+    },
+    "only 'false' is false": {
+      "s1_disagreements": 2,
+      "random_disagreements": 39
+    },
+    "numeric match is a prefix match": {
+      "s1_disagreements": 2,
+      "random_disagreements": 186
+    },
+    "IN stringifies floats too": {
+      "s1_disagreements": 0,
+      "random_disagreements": 191
+    },
+    "IN trims CSV entries": {
+      "s1_disagreements": 2,
+      "random_disagreements": 96
+    },
+    "MODULO excludes booleans": {
+      "s1_disagreements": 1,
+      "random_disagreements": 32
+    },
+    "MODULO by zero is false": {
+      "s1_disagreements": 1,
+      "random_disagreements": 59
+    },
+    "oversized ':semver' part is silently false": {
+      "s1_disagreements": 0,
+      "random_disagreements": 215
+    },
+    "refuses MODULO beyond 2**53": {
+      "s1_disagreements": 0,
+      "random_disagreements": 422
+    },
+    "REGEX searches anywhere": {
+      "s1_disagreements": 2,
+      "random_disagreements": 96
+    },
+    "unmatched targeted flag is STATIC": {
+      "s1_disagreements": 50,
+      "random_disagreements": 10430
+    },
+    "identity override loses to priorities": {
+      "s1_disagreements": 1,
+      "random_disagreements": 340
+    },
+    "flag reads see the environment default": {
+      "s1_disagreements": 1,
+      "random_disagreements": 83
+    }
+  }
+}

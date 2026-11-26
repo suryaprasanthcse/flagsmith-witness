@@ -1,0 +1,9 @@
+{
+  "api_engine": "11.1.2",
+  "local_engine": "11.1.2",
+  "python_sdk": "6.7.0",
+  "local_python": "3.12.14",
+  "compose_project": "flagsmith-witness-wp04",
+  "started_utc": "2026-11-26T14:10:45.350244+00:00",
+  "finished_utc": "2026-11-26T14:12:12.140604+00:00"
+}

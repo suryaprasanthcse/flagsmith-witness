@@ -61,6 +61,8 @@ When sources disagree, they rank as follows:
 | Reference specification ≠ engine | Reference-spec defect, or a version mismatch | Fix the reference specification, or correct the pin |
 | The same oracle gives different answers on repeated runs | Environment defect (caching or state) | Investigate; G2 runs with caches disabled (§11) |
 
+Known platform divergence: an identity override on `"007"`, `"1.50"` or `"-0"` applies on the API and not under SDK mapping (COMPILER_PIPELINE.md §7.12). [F2](../reports/wp04/probes/F2.json)
+
 ---
 
 ## 3. Oracles
@@ -71,7 +73,9 @@ When sources disagree, they rank as follows:
 | O-E | flagsmith-engine in-process at the pinned version; context built from the environment document with SDK-style mapping | SDK | G0, G1, G3; Oracle A |
 | O-A | The live self-hosted API over HTTP: `POST /api/v1/identities/` with `transient: true` | API, committed state | G2; Oracle B outside save time |
 | O-T | The API's own evaluation service (`api/evaluation/services.py` `[code]`), called inside the gate's transaction on an unsaved identity | API, uncommitted state | Oracle B at save time |
-| O-R | The reference specification (G0) | SDK, plus API where it differs | Triangulation |
+| O-R | The reference specification (G0) | SDK for now; the API path is a follow-up after the extractor (MASTER_BLUEPRINT.md §10.2) | Triangulation |
+
+**O-R refusals.** O-R makes no prediction for some inputs and names why: `composite-hashing-disabled`, `circular-flag-dependency`, `unsupported-jsonpath`, `unmodelled-context-root`, `flag-metadata` and `integer-out-of-range` (COMPILER_PIPELINE.md §10.4). Refused cases are counted by name and reported with the refusal rate per name. An `integer-out-of-range` refusal counts as a disagreement unless O-E raises `OverflowError` or `ValueError`, or `semver` hits Python's digit limit while converting a trait operand. A case where that trait conversion hits the limit and O-R does not refuse is also a disagreement. Oversized configured constants are modeled and flagged by L17.
 
 **O-C has two evaluation modes.**
 
@@ -109,8 +113,8 @@ Each case is an environment document plus K identities (default K = 20). Default
 | Segment overrides per feature | 0–6, with tied and missing priorities included |
 | Identity overrides | 0–5 |
 | Experiment system segments | 0–1, with a frozen audience subtree in the rollout segment. Exercise API and Python SDK local assignment (MASTER_BLUEPRINT.md B12). [P-12](../reports/s1/P-12.json) |
-| Flag dependencies | Only once S1 has confirmed their semantics |
-| Traits per identity | 0–6 keys: referenced keys plus unreferenced noise keys |
+| Flag dependencies | Acyclic dependencies using `$.flags.<name>.enabled`. [P-16](../reports/s1/P-16.json) |
+| Traits per identity | 0–6 keys: referenced keys, including keys named like `$.` context paths, plus unreferenced noise keys |
 
 Two generation modes are mixed: 70% realistic templates (plans, countries, app versions, email domains, tenant ids, percentage rollouts) and 30% adversarial tokens from §4.2.
 
@@ -210,6 +214,7 @@ The input comes from compiler extraction (COMPILER_PIPELINE.md §10.1):
 - A typed trait assignment: for each referenced key, its kind (missing, string, integer, float or boolean) and its value.
 - Hash-site requirements: for each site σ (a segment key or a value-source hashing seed, plus the hashed source), an allowed set R_σ of residues in {0, …, 9997}, given as a union of integer intervals.
 - String constraints on the identifier or the identity key, when conditions reference `$.identity.identifier` or `$.identity.key`.
+- Traits named like `$.` paths are ordinary trait assignments. A witness sets one only as COMPILER_PIPELINE.md §8.8 allows, and `$.identity.*` string constraints apply to the trait when one is set.
 - The evaluation path (API or SDK) and the environment key used to form the composite identity key. Environments with composite hashing disabled produce L10 before synthesis. [P-11](../reports/s1/P-11.json)
 
 ### 6.2 Step 1 — render traits
@@ -236,7 +241,7 @@ Map the rendered JSON back through operand normalization and check that it equal
 
 ### 6.4 Trait-sourced hash sites
 
-When PERCENTAGE_SPLIT reads a trait instead of the identity key, the residue depends on `str(trait value)` `[code]`. The synthesizer then searches trait values that the other constraints allow — through fresh solver models with blocking clauses, or by varying the unconstrained parts of a string.
+When PERCENTAGE_SPLIT reads a trait instead of the identity key, the residue depends on `str(operand)` after trait normalization. The synthesizer then searches trait values that the other constraints allow through fresh solver models with blocking clauses or by varying the unconstrained parts of a string. [F8](../orrery/reference/tests/test_findings.py)
 
 ### 6.5 Output
 
@@ -246,6 +251,7 @@ A witness record contains:
 - the outputs the model expects;
 - the residue for each site;
 - the path;
+- the label **via context-path trait (F3)**, when it sets a `$.`-named trait;
 - search statistics.
 
 ---
@@ -278,7 +284,11 @@ If P-07 shows that the two paths agree, the two settings are equivalent.
 | Violates | Violates | VIOLATED | Emitted with both confirmation records |
 | Does not violate | (not run) | Refine (§7.4) or compiler defect | If no abstraction was involved, the encoding disagrees with the engine: record a G1 regression case; the verdict for this run is UNKNOWN |
 | Violates | Does not violate | DIVERGENT | A local-versus-remote (or engine-versus-API) difference for this identity; reported as a platform finding; never blocks |
-| Error | — | UNKNOWN | Reason recorded |
+| The oracle itself fails | — | UNKNOWN | Reason recorded |
+
+Both oracles receive the witness's traits, including `$.`-named ones. A VIOLATED record keeps the label of §6.5.
+
+Every query can return the outcome `raises` with its witness and exception class (COMPILER_PIPELINE.md §8.1). It is a violation for `always` and the separate lint **evaluation can raise** for `never`, `split` and EXP checks. Both oracles must raise to confirm the outcome. O-E and O-T give the class, and O-A shows HTTP 500.
 
 ### 7.4 Refinement loop (CEGAR)
 

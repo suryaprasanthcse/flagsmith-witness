@@ -1,0 +1,401 @@
+{
+  "run": {
+    "started_utc": "2026-11-26T16:24:04.120193+00:00",
+    "seconds": 20.7,
+    "code_commit": "8f39d7da96c26e7a7f284593e29dd5c0b4a1fc7c",
+    "orrery_has_uncommitted_changes": false,
+    "python": "3.12.14",
+    "packages": {
+      "flagsmith-flag-engine": "11.1.2",
+      "flagsmith": "6.7.0",
+      "jsonpath-rfc9535": "0.2.0",
+      "semver": "3.1.0",
+      "regex": "2026.9.29",
+      "iregexp-check": "0.1.4"
+    }
+  },
+  "evaluations": 67,
+  "agree": 65,
+  "disagree": 0,
+  "refused": 2,
+  "refused_by_reason": {
+    "composite-hashing-disabled": 2
+  },
+  "recordings_that_differ_on_replay": 3,
+  "rows": [
+    {
+      "id": "P-01/base/final/version",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-02/base/final/true",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-02/base/final/false",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-03/base/final/email",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-03/base/final/abc",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-03/base/final/newline",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/uk",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/space_uk",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/float",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/true",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/int",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/nested_string",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-04/base/final/malformed",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-05/base/final/missing",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-06/base/final/int",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/plain",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/lf",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/space",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/plus",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/underscore",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/leading_zero",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/decimal",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-07/base/final/number",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-08/base/final/hit",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-08/base/final/miss",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-09/base/final/matching",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-09/base/final/matching/reversed",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-10/regex_api_save/final/invalid",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-10/regex_api_save/final/missing",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-10/regex_api_save/before_attachment/invalid",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-11/composite_on/final/stored",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-11/composite_on/final/unpersisted",
+      "status": "agree",
+      "recorded_matches_replay": false,
+      "stand_in_key": "stand-in-0",
+      "reference_matches_recording_with_stand_in": true
+    },
+    {
+      "id": "P-11/composite_off/final/stored",
+      "status": "unsupported",
+      "recorded_matches_replay": true,
+      "reference": {
+        "unsupported": "composite-hashing-disabled"
+      },
+      "engine": {
+        "flags": {
+          "multivariate": [
+            true,
+            [
+              "str",
+              "'control'"
+            ],
+            "control",
+            "STATIC"
+          ]
+        },
+        "segments": []
+      }
+    },
+    {
+      "id": "P-11/composite_off/final/unpersisted",
+      "status": "unsupported",
+      "recorded_matches_replay": false,
+      "stand_in_key": "stand-in-0",
+      "reference": {
+        "unsupported": "composite-hashing-disabled"
+      },
+      "engine": {
+        "flags": {
+          "multivariate": [
+            true,
+            [
+              "str",
+              "'treatment'"
+            ],
+            "treatment",
+            "SPLIT"
+          ]
+        },
+        "segments": []
+      }
+    },
+    {
+      "id": "P-12/experiment/final/audience",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-12/experiment/final/outsider",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-12/experiment/final/edited",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-12/experiment/before_edits/audience",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-12/experiment/before_edits/outsider",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-12/experiment/before_edits/edited",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-13/base/final/true",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-13/base/final/false",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-13/base/final/float",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-13/base/final/int",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-13/zero_divisor/final/zero_divisor",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-14/base/final/invalid_trait",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-14/base/final/prerelease",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-14/base/final/build",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-14/base/final/release",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-14/base/final/bool",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-15/percentage/final/boundary",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-15/percentage/final/absent_source",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-15/percentage/final/exact_zero",
+      "status": "agree",
+      "recorded_matches_replay": false,
+      "stand_in_key": "stand-in-10531",
+      "reference_matches_recording_with_stand_in": true
+    },
+    {
+      "id": "P-16/base/final/path",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-16/base/final/different",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-17/identity_override/final/stored",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-17/identity_override/final/new",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-17/identity_override_document_off/final/stored",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-17/identity_override_document_off/final/new",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/null",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/object",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/object_value_wrapper",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/array",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/wide_int",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/nan",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/infinity",
+      "status": "agree",
+      "recorded_matches_replay": true
+    },
+    {
+      "id": "P-18/base/final/negative_infinity",
+      "status": "agree",
+      "recorded_matches_replay": true
+    }
+  ]
+}

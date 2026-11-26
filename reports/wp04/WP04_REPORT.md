@@ -10,46 +10,61 @@ Run on 2026-11-26 IST with Python `3.12.14`, `flagsmith-flag-engine` `11.1.2` an
 | --- | --- |
 | `orrery/reference/` | The evaluator: `values.py`, `hashing.py`, `operators.py`, `model.py`, `evaluator.py`. It imports neither the engine, the SDK nor the compiler (a test checks this). It does use `semver` and `jsonpath-rfc9535`, which the engine also uses. |
 | `orrery/reference/tests/parity.py` | O-R against O-E, the S1 case loader and a shrinker for disagreements |
-| `orrery/reference/tests/generator.py` | Seeded random cases, `wp04-interim-1`. Not the WP05 grammar generator. |
-| `orrery/reference/tests/mutation_check.py` | Plants 21 misreadings in the reference and checks that parity reports each one |
-| `orrery/reference/tests/test_*.py` | 160 pytest tests, all passing |
+| `orrery/reference/tests/generator.py` | Seeded random cases, `wp04-interim-2`. Not the WP05 grammar generator. |
+| `orrery/reference/tests/mutation_check.py` | Plants 22 misreadings in the reference and checks that parity reports each one |
+| `orrery/reference/tests/test_*.py` | 172 pytest tests, all passing |
 
 The entry point is `orrery.reference.evaluate(document, identifier, traits)`.
 
 **In scope:** the fourteen operators, rules and segments, override precedence, identity overrides, multivariate and percentage-split hashing, composite identity keys, dotted context paths, and acyclic flag dependencies. The last two and identity overrides are needed by the S1 cases P-12, P-16 and P-17.
 
-**Refused with `Unsupported`, so no prediction is made:**
+**Refused with `Unsupported`, so no prediction is made.** Each refusal carries a named reason (`Reason` in `errors.py`):
 
-- composite identity hashing disabled (lint L10);
-- circular flag dependencies;
-- JSONPath beyond dotted names, `$.features`, `$.segments` and flag `metadata`.
+| Reason | Input |
+| --- | --- |
+| `composite-hashing-disabled` | Composite identity hashing is off (lint L10) |
+| `circular-flag-dependency` | A cycle of flag dependencies |
+| `unsupported-jsonpath` | JSONPath beyond dotted names |
+| `unmodelled-context-root` | `$.features` or `$.segments` |
+| `flag-metadata` | A flag's `metadata` |
+| `integer-out-of-range` | A MODULO operand too large for a float, or more than 4,300 digits (F4) |
 
 **Not modelled:**
 
-- the API path. [ORRERY_SPEC §3](../../docs/ORRERY_SPEC.md) lists O-R as "SDK, plus API where it differs".
+- the API path. [ORRERY_SPEC §3](../../docs/ORRERY_SPEC.md) now lists it as a follow-up after WP02's extractor.
 - evaluation without an identity;
 - the SDK's lazy per-flag read, which can avoid an error that bulk evaluation raises (S1 P-10).
 
 ## Parity results
 
-Each comparison covers, per feature, the enabled state, the value with its JSON type, the variant key and the reason class. It also compares the ordered list of matched segments, which is stricter than ORRERY_SPEC §3. Where the engine raises, the reference must raise the same exception type.
+Each comparison covers, per feature, the enabled state, the value with its JSON type, the variant key and the reason class. It also compares the ordered list of matched segments, which is stricter than ORRERY_SPEC §3. Where the engine raises, the reference must raise the same exception type, or refuse as `integer-out-of-range`. Such a refusal counts as a disagreement unless the engine raises `OverflowError` or `ValueError`.
 
-| Set | Evaluations | Agree | Disagree | Refused |
-| --- | --- | --- | --- | --- |
-| S1 captures | 67 | 65 | 0 | 2 |
-| Random, seed `20261126` | 20,000 | 20,000 | 0 | 0 |
+| Set | Total | Compared | Agree | Disagree | Refused |
+| --- | --- | --- | --- | --- | --- |
+| S1 captures | 67 | 65 | 65 | 0 | 2 |
+| Random, seed `20261126` | 20,000 | 19,960 | 19,960 | 0 | 40 |
+
+Refused cases are not compared and, by decision, do not count toward G0.
+
+| Set | Refusal reason | Cases | Rate of all cases |
+| --- | --- | --- | --- |
+| S1 | `composite-hashing-disabled` | 2 | 3.0% |
+| Random | `integer-out-of-range` | 40 | 0.2% |
+
+The random rate is a property of this generator, which makes no dependency cycles or complex JSONPath. It says nothing about how often real configurations are refused.
 
 - **S1.** The 67 are the 62 primary cases, the P-09 reversed order, the P-10 case before the override was attached and the three P-12 cases before the edits. The two refused are P-11 `composite_off` (L10).
 - **Recordings.** Three replays differ from the recorded engine result because the captures redact the environment key, which composite identity keys hash. For each, a stand-in key reproduces the recording; where the case is in scope, the reference matches it too. [parity_s1.json](parity_s1.json)
-- **Random.** One case is one document and one identity. The run repeated with the same corpus hash and counts. In 263 cases both sides raised: `re.error` 118, `ZeroDivisionError` 55, `KeyError` 41, `AttributeError` 37, `TypeError` 11, `OverflowError` 1. Condition coverage by operator, operand kind and outcome is in [parity_random.json](parity_random.json).
+- **Random.** One case is one document and one identity. The run repeated with the same corpus hash and counts. Among compared cases, both sides raised in 245: `re.error` 119, `ZeroDivisionError` 51, `KeyError` 35, `TypeError` 23, `AttributeError` 17. Condition coverage by operator, operand kind and outcome is in [parity_random.json](parity_random.json).
 - **Disagreements.** None in the saved runs, so [disagreements.json](disagreements.json) is empty and nothing needed shrinking.
-- **Sensitivity.** All 21 planted faults were reported by the random set. The S1 set alone reported 12. The weakest signal was "`:semver` applies to every kind", with 2 random cases. [mutation_check.json](mutation_check.json)
+- **Sensitivity.** All 22 planted faults were reported by the random set, including one that refuses too much. The S1 set alone reported 12. The weakest signal was "`:semver` applies to every kind", with 5 random cases. [mutation_check.json](mutation_check.json)
 
 Found and fixed while building, before the saved runs:
 
 - The reference assumed strict RFC 9535 names. `jsonpath-rfc9535` 0.2.0 also accepts `-`, so the reference refused `$.a-b` paths. A unit test caught it. The reference was wrong.
 - The first generator never made a `:semver` CONTAINS true, so that planted fault survived. The generator was extended.
 - The reference did not convert `Decimal` values as the engine's mapper does. JSON input cannot produce one. Found by rereading the source.
+- A refusal test for flag `metadata` read the feature's own flag, so it was refused as a cycle and never tested metadata. Naming the reasons exposed it. Commit `0798ac4` has that failing test; `a6f8ad3` fixes it.
 
 ### Limits of this evidence
 
@@ -57,9 +72,9 @@ One author read the engine source, then wrote both the reference and the generat
 
 ## Where the spec and the engine disagree
 
-The specs are unchanged. Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
+Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. The specs were later updated for F1 to F4 (`e128501`); F5 to F9 are not applied. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
 
-| Id | Spec says | Engine 11.1.2 does |
+| Id | Spec said | Engine 11.1.2 does |
 | --- | --- | --- |
 | F1 | §6.3, §6.5: CONTAINS with a `:semver` constant is false | It can be **true**. A parsed version is iterable, so CONTAINS matches a whole pre-release or build part: `"1.2.3-rc.1"` CONTAINS `"rc.1:semver"`. |
 | F2 | §5.1, §7.12, §7.15: `$.identity.identifier` is the identifier string; overrides apply to identifiers in the table | The identifier is normalized like a trait. `"007"` reads as integer 7. **Identity overrides for `"007"`, `"1.50"` or `"-0"` are silently not applied** in local evaluation. `"42"` works. |
@@ -113,77 +128,37 @@ The first run of the switched-off check was invalid and was replaced. The probe 
 
 [unmeasured]: Flagsmith SaaS, the Edge API and DynamoDB identity storage, client-side SDKs (requests were plain HTTP), exposure events, the dashboard.
 
-> **Before this repository is pushed or made public:** F3 is described in this report, in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
+> **Before this repository is pushed or made public:** F3 is described in this report, in the specs (`e128501`), in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
 
 ## Decisions from the human lead (2026-11-26)
 
-1. F2: decide after the probe. The compiler models the SDK and API paths separately (π, §5.3), each as it actually behaves.
-2. F3: the compiler treats `$.`-named properties as possibly trait-supplied until the probe says otherwise.
-3. F1: model exactly. F4 (huge-integer MODULO errors): unsupported, so the compiler returns UNKNOWN with a named reason.
-4. API-path modelling in the reference: later, as a follow-up after WP02's extractor.
-5. Refusing circular dependencies and complex JSONPath is acceptable for G0 if the G0 report counts every refusal and the compiler refuses the same inputs with a named reason.
+1. F2: decide after the probe. The compiler models the SDK and API paths separately, each as it actually behaves.
+2. F3: the compiler treats `$.`-named properties as possibly trait-supplied. The probe then showed they are.
+3. F1: model exactly. F4: unsupported, with a named reason.
+4. API-path modelling in the reference: later, after WP02's extractor.
+5. Refusing circular dependencies and complex JSONPath is acceptable for G0 if every refusal is counted and the compiler refuses the same inputs by name.
+6. F3 and invariants: VIOLATED by default when the only witness uses a `$.`-named trait, labelled "via context-path trait (F3)". An invariant may opt out with an explicit trusted-traits assumption, recorded in its certificate.
+7. F4: UNKNOWN only when the answer depends on an out-of-range input.
+8. F4 covers the `ValueError` beyond 4,300 digits. The reference refuses those cases under the same reason.
+9. Refused cases do not count toward G0's 100,000. They are reported separately, with the rate per reason.
 
-## Spec changes these imply, for approval
+## Spec changes
 
-No spec file has been edited. C is [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md), O is [ORRERY_SPEC.md](../../docs/ORRERY_SPEC.md), B is [MASTER_BLUEPRINT.md](../../docs/MASTER_BLUEPRINT.md).
+Applied in one commit, `e128501`, to COMPILER_PIPELINE.md, ORRERY_SPEC.md and MASTER_BLUEPRINT.md. I read the instruction to cover decisions 6 to 9 and the changes that decisions 1 to 5 imply. F5 to F9 are not applied.
 
-**From decision 1 and the F2 probe**
+Choices made while writing them, for you to check:
 
-| Where | Proposed change |
-| --- | --- |
-| C §5.1, §7.15 | `$.identity.identifier` is read through trait normalization: `"007"` is the integer 7. |
-| C §5.3, identity-override row | SDK: matched by `$.identity.identifier IN [t]` after normalization. An override for t applies only if t is not number-like, or is a canonical decimal integer. API: taken from the stored identity, with no identifier comparison. |
-| C §7.12 | Make dom(T) depend on π. On the SDK path, a dropped identifier is an ordinary identity. Drop the [unmeasured] tag on precedence (P-17). |
-| C §12 | New lint: an identity override on an identifier that local evaluation drops (platform divergence). |
-| O §2 | List it as a known platform divergence. |
-
-**From decision 2 and the F3 probe.** The probe shows trait precedence on both paths, so it can be modelled exactly instead of over-approximated.
-
-| Where | Proposed change |
-| --- | --- |
-| C §7.15, §5.1 | For every `$.` property p: the trait named p if present and not null, otherwise the context value. |
-| C §7.1 | `$.`-named keys get trait variables like any other referenced key. |
-| C §7.8 | Split the `$.identity.key` site from the empty-property site. With the trait present, `$.identity.key` hashes the trait; the empty property always hashes κ. |
-| C §7.12 | SDK path: a `$.identity.identifier` trait can remove the identity override. API path: it cannot. |
-| C §7.13 | A trait named `$.flags.<name>.<field>` replaces the dependency read. |
-| C §7.14, §8.6 | Rollout eligibility uses the possibly trait-supplied value. Variant selection does not. |
-| C §12 | New lint: a segment that reads a `$.` property can be steered by whoever sends traits. |
-| O §4.1, §6 | Generate `$.`-named traits. Witnesses may contain them. |
-
-**From decision 3**
-
-| Where | Proposed change |
-| --- | --- |
-| C §6.3, §6.5 | `:semver` CONTAINS on a string trait that parses is true when the constant, without the suffix, equals the whole pre-release or build string, and false otherwise. NOT_CONTAINS is unchanged (plain substring). |
-| C §6.7, §7.7, §7.10 | MODULO on an integer too large for a float raises `OverflowError`. The compiler does not model it. |
-| C §10.4 | New UNKNOWN reason: MODULO on an integer outside float range. |
-
-**From decision 4**
-
-| Where | Proposed change |
-| --- | --- |
-| O §3, B §10.2 | O-R is SDK-path only for now. Add the API path as a follow-up after WP02. It needs its own identity-override mapping (F2). |
-
-**From decision 5**
-
-| Where | Proposed change |
-| --- | --- |
-| B §8 G0 | The report counts every refusal by named reason. No threshold change. |
-| C §7.13 | Replace the planned `rc = ERROR` encoding for cycles with UNKNOWN and a named reason. |
-| C §7.15, §10.4 | Define the supported path form (dotted names). Name the reasons: circular dependency, unsupported JSONPath, `$.features` or `$.segments`, flag metadata. |
-| O §3 | Record what O-R refuses. |
-
-**Corrections from F5 to F9, still awaiting a decision:** C §7.10 (order of conditions and sub-rules), §4 (null condition values are `""` on the API but pass through on the SDK path), §7.11 (reason class for control), §7.8 (hash the normalized operand), §6.1 (SDK object values) and §7.13 (dependency representation, measured in P-16).
-
-**Code that would follow, not done:** `Unsupported` refusals carry no named reason yet. The harness counts them by exception class, so cycles and unsupported paths would be counted together. This has to change before the G0 report.
+- The opt-out is an invariant field named `trusted_traits` (MASTER §5.2).
+- "Only witness" is implemented as a two-step solve: first without `$.` traits, then with them (COMPILER §8.8).
+- "Depends on an out-of-range input" is a two-step solve too: restricted to the supported range, then unrestricted (§8.9).
+- New lints L15 (dropped identity override) and L16 (segment steerable through a `$.` property).
 
 ## Open questions for the human lead
 
-1. **F2:** does the compiler follow the table above on each path?
-2. **F3 and invariants:** with exact modelling, a witness may use a `$.` trait to break any invariant that depends on a `$.` condition. Report those as VIOLATED, or let an invariant declare trait senders trusted?
-3. **F4 scope:** an integer trait is unbounded, so every MODULO condition on one has out-of-range inputs. Is any invariant whose cone includes such a condition UNKNOWN, or only one whose answer depends on an out-of-range value? Whether the API accepts such an integer is [unmeasured].
-4. **F4:** does the same decision cover `ValueError` for a trait of more than 4,300 digits? O-R still predicts both errors; should it refuse them too?
-5. **G0 count:** do refused cases count toward the 100,000? I suggest counting compared cases only.
+1. **`split` and EXP checks:** decision 6 names invariants with witnesses. A `$.identity.key` trait also changes split and experiment results. Do the same default and opt-out apply?
+2. **Raising evaluations:** the spec does not say how an evaluation that raises counts against `always`. This predates F4 (invalid REGEX, MODULO by zero).
+3. **A related case that does not raise:** a `:semver` comparison on a trait whose version part has more than 4,300 digits is silently false. O-R predicts it exactly. The compiler's SemVer encoding would accept the string as a version, so should it refuse these under `integer-out-of-range`?
+4. **F5 to F9** still await a decision.
 
 ## Replay
 

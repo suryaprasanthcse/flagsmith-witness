@@ -1,0 +1,129 @@
+"""Condition operators against the spec truth tables and the S1 measurements."""
+
+import re
+
+import pytest
+
+from orrery.reference import operators
+from orrery.reference.values import normalize
+
+ALL_OPERATORS = (
+    "EQUAL", "NOT_EQUAL", "GREATER_THAN", "GREATER_THAN_INCLUSIVE", "LESS_THAN", "LESS_THAN_INCLUSIVE",
+    "CONTAINS", "NOT_CONTAINS", "REGEX", "IN", "IS_SET", "IS_NOT_SET", "MODULO",
+)
+
+
+def holds(operator, constant, trait):
+    return operators.apply(operator, constant, normalize(trait))
+
+
+@pytest.mark.parametrize(
+    ("trait", "operand"),
+    [
+        ("10", 10), ("007", 7), ("-0", 0), ("1.50", 1.5), ("10\n", "10\n"), (" 10", " 10"), ("+10", "+10"),
+        ("1_000", "1_000"), ("1e5", "1e5"), ("0663", "0663"), (None, None), (True, True), (["a"], "['a']"),
+        ({"a": 1}, "{'a': 1}"),
+    ],
+)
+def test_normalization(trait, operand):
+    result = normalize(trait)
+    assert (type(result), result) == (type(operand), operand)
+
+
+def test_digit_string_beyond_the_int_limit_raises():
+    with pytest.raises(ValueError):
+        normalize("1" * 5000)
+
+
+@pytest.mark.parametrize(
+    ("operator", "constant", "trait", "expected"),
+    [
+        # String ordering and the semver suffix (P-01, P-14).
+        ("GREATER_THAN", "9.0.0", "10.2.1", False),
+        ("GREATER_THAN", "9.0.0:semver", "10.2.1", True),
+        ("NOT_EQUAL", "bad:semver", "1.0.0", False),
+        ("GREATER_THAN", "1.0.0-alpha.2:semver", "1.0.0-alpha.10", True),
+        ("EQUAL", "1.0.0:semver", "1.0.0+build", True),
+        ("EQUAL", "1.0.0:semver", "not-a-version", False),
+        ("EQUAL", "1.2.3:semver", True, True),
+        ("EQUAL", "1.2.3:semver", 1, False),
+        # Boolean casting (P-02).
+        ("EQUAL", "FALSE", True, True),
+        ("EQUAL", "0", True, True),
+        ("EQUAL", "", True, True),
+        ("EQUAL", "False", False, True),
+        ("EQUAL", "false", False, True),
+        ("GREATER_THAN", "False", True, True),
+        # Cast failures (P-06).
+        ("NOT_EQUAL", "abc", 10, False),
+        ("GREATER_THAN", "7.5", 10, False),
+        ("EQUAL", " 10\n", 10, True),
+        ("EQUAL", "1_0", 10, True),
+        # Number-like strings (P-07).
+        ("GREATER_THAN", "9", "10", True),
+        ("GREATER_THAN", "9", " 10", False),
+        # Containment.
+        ("CONTAINS", "b", "abc", True),
+        ("CONTAINS", "1", 100, False),
+        ("NOT_CONTAINS", "z", "abc", True),
+        ("NOT_CONTAINS", "z", 100, False),
+        # REGEX anchors at the start only (P-03).
+        ("REGEX", r".*@acme\.com", "x@acme.com.evil.io", True),
+        ("REGEX", "b", "abc", False),
+        ("REGEX", "abc$", "abc\n", True),
+        ("REGEX", "^1", 10, True),
+        ("REGEX", "^True$", True, True),
+        # IN (P-04).
+        ("IN", "US, UK", "UK", False),
+        ("IN", "US, UK", " UK", True),
+        ("IN", '["UK"]', "UK", True),
+        ("IN", "[1]", 1, True),
+        ("IN", "[1]", 1.0, False),
+        ("IN", "[1]", True, False),
+        ("IN", "[[1]]", "[1]", True),
+        ("IN", "", "", True),
+        ("IN", "[UK", "[UK", True),
+        ("IN", ["a", 2], 2, True),
+        # MODULO (P-13).
+        ("MODULO", "2|1", True, True),
+        ("MODULO", "2|1.5", 3.5, True),
+        ("MODULO", "-2|-1", 3, True),
+        ("MODULO", "a|b", 3, False),
+        ("MODULO", "2", 3, False),
+        ("MODULO", "1|2|3", 3, False),
+        ("MODULO", "", 3, False),
+        ("MODULO", "2|1", "abc", False),
+    ],
+)
+def test_operator(operator, constant, trait, expected):
+    assert holds(operator, constant, trait) is expected
+
+
+@pytest.mark.parametrize("operator", ALL_OPERATORS)
+def test_missing_trait_matches_only_is_not_set(operator):
+    assert operators.apply(operator, "a", None) is (operator == "IS_NOT_SET")
+
+
+def test_unknown_operator_does_not_match():
+    assert holds("STARTS_WITH", "a", "abc") is False
+
+
+@pytest.mark.parametrize(
+    ("operator", "constant", "trait", "error"),
+    [
+        ("REGEX", "[", "a", re.error),
+        ("MODULO", "0|0", 3, ZeroDivisionError),
+        ("MODULO", "2|0", 10**400, OverflowError),
+    ],
+)
+def test_unguarded_errors_propagate(operator, constant, trait, error):
+    with pytest.raises(error):
+        holds(operator, constant, trait)
+
+
+@pytest.mark.parametrize(
+    ("constant", "expected"), [("rc.1:semver", True), ("build.5:semver", True), ("1.2.3:semver", False)]
+)
+def test_semver_contains_searches_version_parts(constant, expected):
+    """The spec says CONTAINS is false for ':semver'; engine 11.1.2 can answer true."""
+    assert holds("CONTAINS", constant, "1.2.3-rc.1+build.5") is expected

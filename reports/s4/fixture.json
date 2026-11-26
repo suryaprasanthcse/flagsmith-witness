@@ -1,0 +1,77 @@
+{
+  "fixture": {
+    "project_id": 1,
+    "environment_id": 1,
+    "environment_key": "<redacted:environment-key>",
+    "admin_key": "<redacted:admin-key>",
+    "server_key": "<redacted:server-key>",
+    "feature_id": 1,
+    "feature_name": "checkout_cta_s4",
+    "variant_ids": [
+      1,
+      2
+    ],
+    "audience": {
+      "id": 1,
+      "rule": {
+        "type": "ALL",
+        "id": 1,
+        "rules": [],
+        "conditions": [
+          {
+            "operator": "EQUAL",
+            "property": "cohort",
+            "value": "eligible",
+            "id": 1
+          }
+        ]
+      }
+    },
+    "competitor": {
+      "id": 2,
+      "rule": {
+        "type": "ALL",
+        "id": 2,
+        "rules": [],
+        "conditions": [
+          {
+            "operator": "EQUAL",
+            "property": "role",
+            "value": "staff",
+            "id": 2
+          }
+        ]
+      },
+      "initial_priority": 0
+    },
+    "outside_competitor": {
+      "id": 3,
+      "rule": {
+        "type": "ALL",
+        "id": 3,
+        "rules": [],
+        "conditions": [
+          {
+            "operator": "EQUAL",
+            "property": "role",
+            "value": "outside-override",
+            "id": 3
+          }
+        ]
+      },
+      "initial_priority": 1
+    },
+    "stored_identity_id": 1,
+    "stored_identifier": "s4-stored-override",
+    "api_engine_version": "11.1.2"
+  },
+  "api_engine": "11.1.2",
+  "local_engine": "11.1.2",
+  "sdk": "6.7.0",
+  "python": "3.12.14",
+  "rollout_percentage": 60,
+  "weights": [
+    35,
+    65
+  ]
+}

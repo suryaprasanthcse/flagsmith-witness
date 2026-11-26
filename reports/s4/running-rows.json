@@ -1,0 +1,50 @@
+{
+  "experiment_status": "running",
+  "system_segment": {
+    "id": 4,
+    "name": "experiment-1-rollout",
+    "is_system_segment": true,
+    "managed_by": "experiment",
+    "rules_data": [
+      {
+        "type": "ALL",
+        "rules": [],
+        "conditions": [
+          {
+            "value": "60.0",
+            "operator": "PERCENTAGE_SPLIT",
+            "property": "$.identity.key",
+            "description": null
+          }
+        ]
+      },
+      {
+        "type": "ALL",
+        "rules": [
+          {
+            "type": "ALL",
+            "rules": [],
+            "conditions": [
+              {
+                "value": "eligible",
+                "operator": "EQUAL",
+                "property": "cohort",
+                "description": null
+              }
+            ]
+          }
+        ],
+        "conditions": []
+      }
+    ]
+  },
+  "live_override": {
+    "enabled": true,
+    "priority": 2,
+    "value": "control",
+    "weights": [
+      35.0,
+      65.0
+    ]
+  }
+}

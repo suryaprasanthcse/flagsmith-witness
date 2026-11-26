@@ -410,13 +410,13 @@ Certificates use canonical ordering and fixed seeds, so the same inputs give byt
 | Check | Statement | Method |
 |---|---|---|
 | EXP-1 | Within the rollout bucket and the frozen audience, no higher-precedence override pre-empts the experiment. | `never` query over the precedence chain on each path. [P-12](../reports/s1/P-12.json) |
-| EXP-2 | Identities outside the rollout receive control. | `always` query: not enrolled implies `variant == control` |
-| EXP-3 | The variant split inside the rollout matches the experiment's configured weights. | `split` query over the joint rollout and variant buckets |
-| EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumeration |
-| EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Gate rule on segment writes using the materialized rollout rules before and after the edit. [P-12](../reports/s1/P-12.json) |
+| EXP-2 | Identities outside the frozen audience or rollout bucket receive control. | `always` query on the effective variant, including ordinary overrides. [S4 assignments](../reports/s4/assignments.json) |
+| EXP-3 | The variant split among identities assigned by the rollout override matches the experiment's configured weights. | `split` query over the joint rollout and variant buckets, conditioned on the rollout override winning. [S4 rollout](../reports/s4/running-document.json) |
+| EXP-4 | Identity overrides on the experiment flag are listed; each one can contaminate the experiment. | Enumerate stored identities and inspect their effective assignment on each path. [S4 assignments](../reports/s4/assignments.json) |
+| EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Compare both effective precedence chains before and after the edit, with the materialized audience copy. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |
 | EXP-6 | The environment uses the composite identity key for hashing. | L10 finding when composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
 
-The experiment's system override priority relative to competing overrides remains `[unmeasured]` and is a question for S4. [P-12](../reports/s1/P-12.json)
+In S4, the system override had priority 2, and ordinary overrides at priorities 0 and 1 took precedence when their rules matched. Read the effective override chain for each path. Other priority arrangements are `[unmeasured]` by S4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
 ---
 

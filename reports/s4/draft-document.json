@@ -1,0 +1,483 @@
+{
+  "environment_document": {
+    "id": 1,
+    "api_key": "<redacted:environment-key>",
+    "project": {
+      "id": 1,
+      "name": "Acme",
+      "organisation": {
+        "id": 1,
+        "name": "WITNESS",
+        "feature_analytics": false,
+        "stop_serving_flags": false,
+        "persist_trait_data": true
+      },
+      "hide_disabled_flags": false,
+      "segments": [
+        {
+          "id": 1,
+          "name": "s4-audience",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "eligible",
+                  "property_": "cohort"
+                }
+              ]
+            }
+          ],
+          "feature_states": []
+        },
+        {
+          "id": 2,
+          "name": "s4-staff-competitor",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "staff",
+                  "property_": "role"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 1,
+                "name": "checkout_cta_s4",
+                "type": "MULTIVARIATE"
+              },
+              "enabled": true,
+              "django_id": 2,
+              "feature_segment": {
+                "priority": 0
+              },
+              "featurestate_uuid": "2a0eb302-c4f4-4ef5-a659-230f422aba5e",
+              "feature_state_value": "control",
+              "multivariate_feature_state_values": [
+                {
+                  "multivariate_feature_option": {
+                    "value": "blue",
+                    "id": 1,
+                    "key": "blue"
+                  },
+                  "percentage_allocation": 100.0,
+                  "id": 15,
+                  "mv_fs_value_uuid": "35581302-2c26-4c84-ba3e-e09845ad495f"
+                },
+                {
+                  "multivariate_feature_option": {
+                    "value": "green",
+                    "id": 2,
+                    "key": "green"
+                  },
+                  "percentage_allocation": 0.0,
+                  "id": 16,
+                  "mv_fs_value_uuid": "c09d24d9-8f6a-4778-b705-ff1789bb5292"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "s4-outsider-competitor",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "EQUAL",
+                  "value": "outside-override",
+                  "property_": "role"
+                }
+              ]
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 1,
+                "name": "checkout_cta_s4",
+                "type": "MULTIVARIATE"
+              },
+              "enabled": true,
+              "django_id": 3,
+              "feature_segment": {
+                "priority": 1
+              },
+              "featurestate_uuid": "f6038e8f-9a6f-42d3-b7dc-43e27cb9c845",
+              "feature_state_value": "control",
+              "multivariate_feature_state_values": [
+                {
+                  "multivariate_feature_option": {
+                    "value": "blue",
+                    "id": 1,
+                    "key": "blue"
+                  },
+                  "percentage_allocation": 0.0,
+                  "id": 17,
+                  "mv_fs_value_uuid": "a8119624-ce09-41a0-baef-0e9b51cd5317"
+                },
+                {
+                  "multivariate_feature_option": {
+                    "value": "green",
+                    "id": 2,
+                    "key": "green"
+                  },
+                  "percentage_allocation": 100.0,
+                  "id": 18,
+                  "mv_fs_value_uuid": "76197ea7-1126-4fe2-85c6-511499841c3e"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "experiment-1-rollout",
+          "rules": [
+            {
+              "type": "ALL",
+              "rules": [],
+              "conditions": [
+                {
+                  "operator": "PERCENTAGE_SPLIT",
+                  "value": "60.0",
+                  "property_": "$.identity.key"
+                }
+              ]
+            },
+            {
+              "type": "ALL",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "rules": [],
+                  "conditions": [
+                    {
+                      "operator": "EQUAL",
+                      "value": "eligible",
+                      "property_": "cohort"
+                    }
+                  ]
+                }
+              ],
+              "conditions": []
+            }
+          ],
+          "feature_states": [
+            {
+              "feature": {
+                "id": 1,
+                "name": "checkout_cta_s4",
+                "type": "MULTIVARIATE"
+              },
+              "enabled": true,
+              "django_id": 11,
+              "feature_segment": {
+                "priority": 2
+              },
+              "featurestate_uuid": "d987a47c-e3d6-4a02-bc3d-cf623693ff88",
+              "feature_state_value": "control",
+              "multivariate_feature_state_values": [
+                {
+                  "multivariate_feature_option": {
+                    "value": "blue",
+                    "id": 1,
+                    "key": "blue"
+                  },
+                  "percentage_allocation": 35.0,
+                  "id": 19,
+                  "mv_fs_value_uuid": "cb898b94-151b-40a2-a916-962c5a971b42"
+                },
+                {
+                  "multivariate_feature_option": {
+                    "value": "green",
+                    "id": 2,
+                    "key": "green"
+                  },
+                  "percentage_allocation": 65.0,
+                  "id": 20,
+                  "mv_fs_value_uuid": "40cdcafd-0d6d-439f-82ef-b5884a9899eb"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "enable_realtime_updates": false,
+      "server_key_only_feature_ids": []
+    },
+    "feature_states": [
+      {
+        "feature": {
+          "id": 1,
+          "name": "checkout_cta_s4",
+          "type": "MULTIVARIATE"
+        },
+        "enabled": true,
+        "django_id": 1,
+        "feature_segment": null,
+        "featurestate_uuid": "90eb526e-edd4-4b02-bc92-6eb64c0ac10a",
+        "feature_state_value": "control",
+        "multivariate_feature_state_values": [
+          {
+            "multivariate_feature_option": {
+              "value": "blue",
+              "id": 1,
+              "key": "blue"
+            },
+            "percentage_allocation": 0.0,
+            "id": 13,
+            "mv_fs_value_uuid": "dc5e12ab-9c4e-4b9b-9da5-8aa9129815a9"
+          },
+          {
+            "multivariate_feature_option": {
+              "value": "green",
+              "id": 2,
+              "key": "green"
+            },
+            "percentage_allocation": 0.0,
+            "id": 14,
+            "mv_fs_value_uuid": "351fea82-8a97-4cd0-b3ee-6bab66da56ea"
+          }
+        ]
+      }
+    ],
+    "identity_overrides": [
+      {
+        "identifier": "s4-stored-override",
+        "environment_api_key": "<redacted:environment-key>",
+        "created_date": "2026-11-26T13:07:53.730660+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 1,
+              "name": "checkout_cta_s4",
+              "type": "MULTIVARIATE"
+            },
+            "enabled": false,
+            "django_id": 4,
+            "feature_segment": null,
+            "featurestate_uuid": "d1ba0d93-b3e6-4e59-be86-b322f20c95c1",
+            "feature_state_value": "identity-block",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "b6206882-1ab5-451a-a1c0-b05efd87d8dc",
+        "django_id": 1,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:environment-key>_s4-stored-override"
+      }
+    ],
+    "name": "Demo",
+    "allow_client_traits": true,
+    "updated_at": "2026-11-26T13:07:54.957976+00:00",
+    "hide_sensitive_data": false,
+    "hide_disabled_flags": null,
+    "use_identity_composite_key_for_hashing": true,
+    "use_identity_overrides_in_local_eval": true
+  },
+  "shape": {
+    "default": {
+      "key": "1",
+      "name": "checkout_cta_s4",
+      "enabled": true,
+      "value": "control",
+      "metadata": {
+        "id": 1
+      },
+      "variants": [
+        {
+          "value": "blue",
+          "weight": 0.0,
+          "priority": 13,
+          "key": "blue"
+        },
+        {
+          "value": "green",
+          "weight": 0.0,
+          "priority": 14,
+          "key": "green"
+        }
+      ]
+    },
+    "overrides": {
+      "s4-staff-competitor": {
+        "segment_key": "2",
+        "rules": [
+          {
+            "type": "ALL",
+            "conditions": [
+              {
+                "property": "role",
+                "operator": "EQUAL",
+                "value": "staff"
+              }
+            ],
+            "rules": []
+          }
+        ],
+        "payload": {
+          "key": "2",
+          "name": "checkout_cta_s4",
+          "enabled": true,
+          "value": "control",
+          "metadata": {
+            "id": 1
+          },
+          "variants": [
+            {
+              "value": "blue",
+              "weight": 100.0,
+              "priority": 15,
+              "key": "blue"
+            },
+            {
+              "value": "green",
+              "weight": 0.0,
+              "priority": 16,
+              "key": "green"
+            }
+          ],
+          "priority": 0
+        }
+      },
+      "s4-outsider-competitor": {
+        "segment_key": "3",
+        "rules": [
+          {
+            "type": "ALL",
+            "conditions": [
+              {
+                "property": "role",
+                "operator": "EQUAL",
+                "value": "outside-override"
+              }
+            ],
+            "rules": []
+          }
+        ],
+        "payload": {
+          "key": "3",
+          "name": "checkout_cta_s4",
+          "enabled": true,
+          "value": "control",
+          "metadata": {
+            "id": 1
+          },
+          "variants": [
+            {
+              "value": "blue",
+              "weight": 0.0,
+              "priority": 17,
+              "key": "blue"
+            },
+            {
+              "value": "green",
+              "weight": 100.0,
+              "priority": 18,
+              "key": "green"
+            }
+          ],
+          "priority": 1
+        }
+      },
+      "experiment-1-rollout": {
+        "segment_key": "4",
+        "rules": [
+          {
+            "type": "ALL",
+            "conditions": [
+              {
+                "property": "$.identity.key",
+                "operator": "PERCENTAGE_SPLIT",
+                "value": "60.0"
+              }
+            ],
+            "rules": []
+          },
+          {
+            "type": "ALL",
+            "conditions": [],
+            "rules": [
+              {
+                "type": "ALL",
+                "conditions": [
+                  {
+                    "property": "cohort",
+                    "operator": "EQUAL",
+                    "value": "eligible"
+                  }
+                ],
+                "rules": []
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "key": "11",
+          "name": "checkout_cta_s4",
+          "enabled": true,
+          "value": "control",
+          "metadata": {
+            "id": 1
+          },
+          "variants": [
+            {
+              "value": "blue",
+              "weight": 35.0,
+              "priority": 19,
+              "key": "blue"
+            },
+            {
+              "value": "green",
+              "weight": 65.0,
+              "priority": 20,
+              "key": "green"
+            }
+          ],
+          "priority": 2
+        }
+      }
+    },
+    "document_identity_overrides": [
+      {
+        "identifier": "s4-stored-override",
+        "environment_api_key": "<redacted:environment-key>",
+        "created_date": "2026-11-26T13:07:53.730660+00:00",
+        "identity_features": [
+          {
+            "feature": {
+              "id": 1,
+              "name": "checkout_cta_s4",
+              "type": "MULTIVARIATE"
+            },
+            "enabled": false,
+            "django_id": 4,
+            "feature_segment": null,
+            "featurestate_uuid": "d1ba0d93-b3e6-4e59-be86-b322f20c95c1",
+            "feature_state_value": "identity-block",
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_traits": [],
+        "identity_uuid": "b6206882-1ab5-451a-a1c0-b05efd87d8dc",
+        "django_id": 1,
+        "dashboard_alias": null,
+        "composite_key": "<redacted:environment-key>_s4-stored-override"
+      }
+    ]
+  }
+}

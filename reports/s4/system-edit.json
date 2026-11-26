@@ -1,0 +1,7 @@
+{
+  "method": "PATCH",
+  "path": "/projects/1/segments/4/",
+  "request_body": "{\"name\": \"s4-system-edit\"}",
+  "status": 404,
+  "body": "{\"detail\":\"No Segment matches the given query.\"}"
+}

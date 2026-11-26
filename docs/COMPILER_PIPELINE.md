@@ -505,7 +505,7 @@ A segment with no rules never matches `[code]`.
 
 - An experiment's rollout is a system segment named `experiment-<id>-rollout`, with `is_system_segment` set and `managed_by=experiment`. It has an ALL rule with PERCENTAGE_SPLIT on `$.identity.key`. When an audience is configured, use the frozen subtree in the system segment. The tested rollout used a separate ALL wrapper for that subtree. [P-12](../reports/s1/P-12.json)
 - Its segment override carries the enabled state, value and variant weights. The fixture's environment-default weights were zero in the draft document. An edit to the source audience left the running rollout's copied rules and observed assignments intact. [P-12](../reports/s1/P-12.json)
-- Encode the materialized rollout as an ordinary segment and override for API and Python SDK local assignment. Use the copied subtree for the EXP templates (§8.6). The SDK returned local variant assignments and `in_experiment` metadata in the fixture. Relative override priority and exposure event delivery remain `[unmeasured]`. [P-12](../reports/s1/P-12.json)
+- Encode the materialized rollout as an ordinary segment and override for API and Python SDK local assignment. Use the copied subtree for the EXP templates (§8.6). In S4, the system override at priority 2 followed ordinary overrides at priorities 0 and 1. All three evaluators measured the same ordinary override pre-emption. Exposure event delivery remains `[unmeasured]`. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
 ### 7.15 Context-path properties
 
@@ -567,15 +567,15 @@ A segment with no rules never matches `[code]`.
 
 ### 8.6 Experiment templates
 
-E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the formula of R's frozen audience copy, and O_R the experiment's override in E's precedence chain. Evaluate EXP-1 through EXP-5 for API and Python SDK local assignment, using each path's effective configuration. Relative override priority remains `[unmeasured]`. [P-12](../reports/s1/P-12.json)
+E is the experiment flag, R its rollout segment with threshold N_R at site h_R, A the formula of R's frozen audience copy, and O_R the experiment's override in E's precedence chain. Let Q = A ∧ (h_R ≤ N_R) be intended eligibility and W_R be the condition that O_R wins on the path under evaluation. Evaluate EXP-1 through EXP-5 for API and Python SDK local assignment using each path's effective configuration. Handle finite identity exceptions as in §7.12 and list them in EXP-4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
 | Check | Violation formula, or method |
 |---|---|
-| EXP-1 | A ∧ (h_R ≤ N_R) ∧ (some candidate that precedes O_R in E's chain matches): an identity the experiment means to enroll, pre-empted by a higher-precedence override. Reported with its trait region. |
-| EXP-2 | No override for E matches ∧ var_E ≠ control (the default payload must give control; its weights are set to zero on rollout `[code]`) |
-| EXP-3 | The `split` measure (§8.3) over enrolled identities, against the experiment's configured weights |
-| EXP-4 | List the identity overrides on E |
-| EXP-5 | At save time, compare EXP-1 to EXP-3 on the materialized rollout before and after a segment write while the experiment runs. [P-12](../reports/s1/P-12.json) |
+| EXP-1 | Q ∧ ¬W_R. Report the winning override and the trait region that pre-empts enrolment. |
+| EXP-2 | ¬Q ∧ var_E ≠ control. Use the effective variant, including ordinary overrides outside the rollout. |
+| EXP-3 | Condition the §8.3 split measure on W_R. Use the joint rollout and variant bucket cells, divide by the mass of W_R in each nonempty trait region, and compare with the configured weights at the existing tolerance. A region with no rollout winners has no split; EXP-1 checks pre-emption there. |
+| EXP-4 | Enumerate stored identity overrides on E. Record the effective enabled state, value, variant and enrolment metadata on each path where available. |
+| EXP-5 | Compare EXP-1 to EXP-3 before and after a segment write while the experiment runs, including changed witness regions or split results. Use the materialized rollout and effective precedence in each configuration. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |
 | EXP-6 | Emit the L10 finding if composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
 
 ### 8.7 Slicing

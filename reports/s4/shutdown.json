@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-11-26T18:40:51.9943229+05:30",
+  "compose_project": "flagsmith-witness-s4",
+  "remaining_containers": [],
+  "retained_volume": "flagsmith-witness-s4_pgdata",
+  "runner": "exited"
+}

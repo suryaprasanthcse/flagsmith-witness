@@ -1,0 +1,2338 @@
+{
+  "running": [
+    {
+      "input": {
+        "label": "inside-blue",
+        "identifier": "s4-witness-0",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 18.353670734146828,
+          "variant": 34.89697939587917
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-0\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-0\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=35.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-0",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-0"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=35.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=35.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-green",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-staff",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "staff",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"staff\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"staff\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":9,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":5,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "staff",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            },
+            {
+              "name": "s4-staff-competitor",
+              "metadata": {
+                "id": 2,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-contractor",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "contractor",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"contractor\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"contractor\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "contractor",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-bucket",
+        "identifier": "s4-witness-3",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 91.3882776555311,
+          "variant": 17.133426685337067
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-3\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-3\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-3",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-3"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-audience",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "new-audience-only",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "new-audience"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"new-audience\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"new-audience\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "new-audience"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-preempted",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "outside-override",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"outside-override\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"outside-override\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":10,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":6,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "outside-override",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-outsider-competitor",
+              "metadata": {
+                "id": 3,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "stored-override",
+        "identifier": "s4-stored-override",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 99.6499299859972,
+          "variant": 88.66773354670934
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-stored-override\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-stored-override\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":4,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"identity-block\",\"environment\":1,\"identity\":1,\"feature_segment\":null,\"enabled\":false,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":\"control\"}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-stored-override",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-stored-override"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout",
+          "identity_overrides"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": false,
+              "name": "checkout_cta_s4",
+              "reason": "TARGETING_MATCH; segment=identity_overrides",
+              "value": "identity-block",
+              "variant": null,
+              "metadata": {
+                "id": 1
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            },
+            {
+              "name": "identity_overrides",
+              "metadata": {
+                "source": "identity_overrides"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": false,
+            "value": "identity-block",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides",
+            "is_default": false,
+            "experiment": null
+          }
+        ]
+      }
+    }
+  ],
+  "after_source_audience_edit": [
+    {
+      "input": {
+        "label": "inside-blue",
+        "identifier": "s4-witness-0",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 18.353670734146828,
+          "variant": 34.89697939587917
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-0\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-0\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=35.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-0",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-0"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=35.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=35.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-green",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-staff",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "staff",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"staff\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"staff\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":9,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":5,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "staff",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-staff-competitor",
+              "metadata": {
+                "id": 2,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-contractor",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "contractor",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"contractor\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"contractor\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "contractor",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-bucket",
+        "identifier": "s4-witness-3",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 91.3882776555311,
+          "variant": 17.133426685337067
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-3\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-3\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-3",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-3"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-audience",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "new-audience-only",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "new-audience"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"new-audience\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"new-audience\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "new-audience"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-preempted",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "outside-override",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"outside-override\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"outside-override\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":10,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":6,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "outside-override",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-outsider-competitor",
+              "metadata": {
+                "id": 3,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "stored-override",
+        "identifier": "s4-stored-override",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 99.6499299859972,
+          "variant": 88.66773354670934
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-stored-override\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-stored-override\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":4,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"identity-block\",\"environment\":1,\"identity\":1,\"feature_segment\":null,\"enabled\":false,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":\"control\"}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-stored-override",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-stored-override"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout",
+          "identity_overrides"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": false,
+              "name": "checkout_cta_s4",
+              "reason": "TARGETING_MATCH; segment=identity_overrides",
+              "value": "identity-block",
+              "variant": null,
+              "metadata": {
+                "id": 1
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "identity_overrides",
+              "metadata": {
+                "source": "identity_overrides"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": false,
+            "value": "identity-block",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides",
+            "is_default": false,
+            "experiment": null
+          }
+        ]
+      }
+    }
+  ],
+  "after_competitor_edit": [
+    {
+      "input": {
+        "label": "inside-blue",
+        "identifier": "s4-witness-0",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 18.353670734146828,
+          "variant": 34.89697939587917
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-0\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-0\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=35.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-0",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-0"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=35.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=35.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-green",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-staff",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "staff",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"staff\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"staff\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":11,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":7,\"enabled\":true,\"reason\":\"SPLIT; weight=65.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":true}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "staff",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=65.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": true
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=65.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "inside-contractor",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "contractor",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"contractor\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"contractor\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":9,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"blue\",\"environment\":1,\"identity\":null,\"feature_segment\":5,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"blue\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "contractor",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "blue",
+              "variant": "blue",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-staff-competitor",
+              "metadata": {
+                "id": 2,
+                "source": "api"
+              }
+            },
+            {
+              "name": "experiment-1-rollout",
+              "metadata": {
+                "id": 4,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "blue",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "blue",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-bucket",
+        "identifier": "s4-witness-3",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 91.3882776555311,
+          "variant": 17.133426685337067
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-3\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-3\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-3",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-witness-3"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-audience",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": []
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "new-audience-only",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "guest",
+          "cohort": "new-audience"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"new-audience\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"new-audience\",\"transient\":true}],\"flags\":[{\"id\":8,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"control\",\"environment\":1,\"identity\":null,\"feature_segment\":null,\"enabled\":true,\"reason\":\"DEFAULT\",\"variant\":\"control\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "guest",
+            "cohort": "new-audience"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "DEFAULT",
+              "value": "control",
+              "variant": "control",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-audience",
+              "metadata": {
+                "id": 1,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "control",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "control",
+            "reason": "DEFAULT",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "outside-preempted",
+        "identifier": "s4-witness-2",
+        "traits": {
+          "role": "outside-override",
+          "cohort": "external"
+        },
+        "buckets": {
+          "rollout": 35.39707941588318,
+          "variant": 97.01940388077615
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-witness-2\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"outside-override\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"external\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-witness-2\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"outside-override\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"external\",\"transient\":true}],\"flags\":[{\"id\":10,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"green\",\"environment\":1,\"identity\":null,\"feature_segment\":6,\"enabled\":true,\"reason\":\"SPLIT; weight=100.0\",\"variant\":\"green\",\"metadata\":{\"experiment\":{\"id\":1,\"name\":\"S4 checkout assignment\",\"in_experiment\":false}}}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-witness-2",
+          "traits": {
+            "role": "outside-override",
+            "cohort": "external"
+          },
+          "key": "<redacted:environment-key>_s4-witness-2"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": true,
+              "name": "checkout_cta_s4",
+              "reason": "SPLIT; weight=100.0",
+              "value": "green",
+              "variant": "green",
+              "metadata": {
+                "id": 1,
+                "experiment": {
+                  "id": 1,
+                  "name": "S4 checkout assignment",
+                  "in_experiment": false
+                }
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "s4-outsider-competitor",
+              "metadata": {
+                "id": 3,
+                "source": "api"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": true,
+            "value": "green",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": "green",
+            "reason": "SPLIT; weight=100.0",
+            "is_default": false,
+            "experiment": {
+              "id": 1,
+              "name": "S4 checkout assignment",
+              "in_experiment": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "label": "stored-override",
+        "identifier": "s4-stored-override",
+        "traits": {
+          "role": "guest",
+          "cohort": "eligible"
+        },
+        "buckets": {
+          "rollout": 99.6499299859972,
+          "variant": 88.66773354670934
+        }
+      },
+      "api": {
+        "method": "POST",
+        "path": "/identities/",
+        "request_body": "{\"identifier\": \"s4-stored-override\", \"transient\": true, \"traits\": [{\"trait_key\": \"role\", \"trait_value\": \"guest\"}, {\"trait_key\": \"cohort\", \"trait_value\": \"eligible\"}]}",
+        "status": 200,
+        "body": "{\"identifier\":\"s4-stored-override\",\"traits\":[{\"id\":null,\"trait_key\":\"role\",\"trait_value\":\"guest\",\"transient\":true},{\"id\":null,\"trait_key\":\"cohort\",\"trait_value\":\"eligible\",\"transient\":true}],\"flags\":[{\"id\":4,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"created_date\":\"2026-11-26T13:07:53.557802Z\",\"description\":null,\"initial_value\":\"control\",\"default_enabled\":true,\"type\":\"MULTIVARIATE\"},\"feature_state_value\":\"identity-block\",\"environment\":1,\"identity\":1,\"feature_segment\":null,\"enabled\":false,\"reason\":\"TARGETING_MATCH; segment=identity_overrides\",\"variant\":\"control\"}]}"
+      },
+      "engine": {
+        "identity_context": {
+          "identifier": "s4-stored-override",
+          "traits": {
+            "role": "guest",
+            "cohort": "eligible"
+          },
+          "key": "<redacted:environment-key>_s4-stored-override"
+        },
+        "condition_operand_types": {
+          "role": "str",
+          "cohort": "str"
+        },
+        "segment_context_order": [
+          "s4-audience",
+          "s4-staff-competitor",
+          "s4-outsider-competitor",
+          "experiment-1-rollout",
+          "identity_overrides"
+        ],
+        "result": {
+          "flags": {
+            "checkout_cta_s4": {
+              "enabled": false,
+              "name": "checkout_cta_s4",
+              "reason": "TARGETING_MATCH; segment=identity_overrides",
+              "value": "identity-block",
+              "variant": null,
+              "metadata": {
+                "id": 1
+              }
+            }
+          },
+          "segments": [
+            {
+              "name": "identity_overrides",
+              "metadata": {
+                "source": "identity_overrides"
+              }
+            }
+          ]
+        }
+      },
+      "python_sdk": {
+        "flags": [
+          {
+            "enabled": false,
+            "value": "identity-block",
+            "feature_id": 1,
+            "feature_name": "checkout_cta_s4",
+            "variant": null,
+            "reason": "TARGETING_MATCH; segment=identity_overrides",
+            "is_default": false,
+            "experiment": null
+          }
+        ]
+      }
+    }
+  ]
+}

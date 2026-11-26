@@ -1,0 +1,15 @@
+{
+  "edit": {
+    "method": "PATCH",
+    "path": "/projects/1/segments/2/",
+    "request_body": "{\"rules\": [{\"type\": \"ALL\", \"id\": 2, \"rules\": [], \"conditions\": [{\"operator\": \"EQUAL\", \"property\": \"role\", \"value\": \"contractor\", \"id\": 2}]}]}",
+    "status": 200,
+    "body": "{\"id\":2,\"uuid\":\"060691ba-dfe1-46b4-8b23-56bcaff4545f\",\"created_at\":\"2026-11-26T13:07:53.668534Z\",\"updated_at\":\"2026-11-26T13:07:59.892644Z\",\"name\":\"s4-staff-competitor\",\"description\":null,\"project\":1,\"feature\":null,\"version_of\":2,\"rules\":[{\"id\":2,\"type\":\"ALL\",\"rules\":[],\"conditions\":[{\"id\":2,\"operator\":\"EQUAL\",\"property\":\"role\",\"value\":\"contractor\",\"description\":null}]}],\"metadata\":[],\"membership_counts\":[],\"managed_by\":\"\",\"cohort\":null,\"has_overrides\":true}"
+  },
+  "after": {
+    "method": "GET",
+    "path": "/projects/1/segments/2/",
+    "status": 200,
+    "body": "{\"id\":2,\"uuid\":\"060691ba-dfe1-46b4-8b23-56bcaff4545f\",\"created_at\":\"2026-11-26T13:07:53.668534Z\",\"updated_at\":\"2026-11-26T13:07:59.892644Z\",\"name\":\"s4-staff-competitor\",\"description\":null,\"project\":1,\"feature\":null,\"version_of\":2,\"rules\":[{\"id\":2,\"type\":\"ALL\",\"rules\":[],\"conditions\":[{\"id\":2,\"operator\":\"EQUAL\",\"property\":\"role\",\"value\":\"contractor\",\"description\":null}]}],\"metadata\":[],\"membership_counts\":[],\"managed_by\":\"\",\"cohort\":null,\"has_overrides\":true}"
+  }
+}

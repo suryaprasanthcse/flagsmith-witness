@@ -1,0 +1,7 @@
+{
+  "method": "POST",
+  "path": "/environments/<redacted:environment-key>/experiments/1/start/",
+  "request_body": "{}",
+  "status": 200,
+  "body": "{\"id\":1,\"feature\":{\"id\":1,\"name\":\"checkout_cta_s4\",\"type\":\"MULTIVARIATE\",\"initial_value\":\"control\",\"multivariate_options\":[{\"id\":1,\"uuid\":\"86143531-4b23-4522-b361-ec3454c0fca5\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"blue\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"blue\"},{\"id\":2,\"uuid\":\"d5f74969-0be9-4ac9-ae20-a450ab84a259\",\"type\":\"unicode\",\"integer_value\":null,\"string_value\":\"green\",\"boolean_value\":null,\"default_percentage_allocation\":0.0,\"key\":\"green\"}]},\"name\":\"S4 checkout assignment\",\"hypothesis\":\"Compare frozen audience and ordinary override precedence\",\"status\":\"running\",\"metrics\":[],\"created_at\":\"2026-11-26T13:07:54.645662Z\",\"updated_at\":\"2026-11-26T13:07:55.211522Z\",\"started_at\":\"2026-11-26T13:07:55.209427Z\",\"ended_at\":null,\"rollout_decision\":null,\"rollout_variant\":null}"
+}

@@ -11,9 +11,10 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
-BASE_URL = "http://127.0.0.1:18000/api/v1"
+BASE_URL = f"http://127.0.0.1:{os.environ.get('WITNESS_PORT', '18000')}/api/v1"
 COMPOSE = [
-    "docker", "compose", "--project-name", "flagsmith-witness", "--env-file", ".env",
+    "docker", "compose", "--project-name", os.environ.get("WITNESS_COMPOSE_PROJECT", "flagsmith-witness"),
+    "--env-file", ".env",
     "-f", "deploy/compose.yml",
 ]
 
@@ -68,7 +69,8 @@ def main():
     try:
         with urlopen(request, timeout=20) as response:
             document = json.load(response)
-            if response.status != 200 or document.get("name") != "Demo":
+            if (response.status != 200 or document.get("name") != "Demo"
+                    or document.get("project", {}).get("name") != "Acme"):
                 raise SystemExit("Demo environment document health check failed")
     except URLError as error:
         raise SystemExit(f"Demo environment document health check failed ({type(error).__name__})") from None

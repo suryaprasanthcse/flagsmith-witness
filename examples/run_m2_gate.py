@@ -90,6 +90,7 @@ def replay():
         if (canonical_hash(unsigned) == certificate and len(records) == 1
                 and records[0]["verdict"] == "VIOLATED" and records[0]["witness"] == witness
                 and records[0]["oracle_a"] == a and records[0]["oracle_b"] == b
+                and proof["replay"]["command"][-1] == "<flagsmith-url>" + scenario["path"]
                 and isinstance(proof_run, dict) and proof_run.get("certificate") == certificate
                 and len(proof_run.get("invariants", [])) == 1):
             certificate_bytes = canonicalize(proof)
@@ -101,6 +102,7 @@ def replay():
                 os.fsync(stream.fileno())
             draft.replace(s2.OUTPUT / "certificate.json")
             s2.write_json(s2.OUTPUT / "proof-run.json", proof_run)
+            s2.write_json(s2.OUTPUT / "protected-write.json", scenario["body"])
             artifact_sha256 = sha256(certificate_bytes).hexdigest()
     verdict = {
         "http_status": response["status"], "code": body.get("code"), "mode": body.get("mode"),

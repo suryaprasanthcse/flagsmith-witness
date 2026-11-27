@@ -168,6 +168,15 @@ def verify(payload, invariants):
     after = payload["after"]
     before_hash, after_hash = canonical_hash(payload["before"]), canonical_hash(after)
     invariant_hash = canonical_hash({"invariants": invariants})
+    request = payload.get("request", {})
+    replay = {"endpoint": request.get("endpoint"),
+              "procedure": "Repeat the protected write against the before snapshot with the same invariant set."}
+    if request.get("method") and request.get("path"):
+        replay["command"] = [
+            "curl", "--request", request["method"], "--header", "Authorization: Token <admin-token>",
+            "--header", "Content-Type: application/json", "--data-binary", "@protected-write.json",
+            "<flagsmith-url>" + request["path"],
+        ]
     verdicts = []
     compiled_by_path = {}
     for invariant in invariants:
@@ -199,8 +208,7 @@ def verify(payload, invariants):
                                    "invariant_set_version": payload.get("invariant_set_version")},
                         "solver": {"random_seed": 0, "query_timeout_seconds": SOLVER_TIMEOUT_SECONDS,
                                    "max_refinements": MAX_REFINEMENTS, "abstractions": sorted(abstractions)},
-                        "replay": {"endpoint": payload.get("request", {}).get("endpoint"),
-                                   "procedure": "Repeat the protected write against the before snapshot with the same invariant set."},
+                        "replay": replay,
                     }
                 verdicts.append(result)
     return {"verdicts": verdicts}

@@ -191,7 +191,9 @@ class AdmissionGate:
                 except Exception:
                     denial = _failure("witness_error", environment, mode, warnings)
                 else:
-                    denial = self.verify(environment, mode, original, after, route.view_name, actor, warnings, deadline)
+                    request_info = {"endpoint": route.view_name, "actor": str(actor.pk),
+                                    "method": request.method, "path": request.path}
+                    denial = self.verify(environment, mode, original, after, request_info, warnings, deadline)
                 if denial is not None:
                     transaction.set_rollback(True)
                     return denial
@@ -201,14 +203,14 @@ class AdmissionGate:
         return response
 
     @staticmethod
-    def verify(environment, mode, before, after, endpoint, actor, warnings, deadline):
+    def verify(environment, mode, before, after, request_info, warnings, deadline):
         timeout = deadline - monotonic()
         if timeout <= 0:
             return _failure("witness_unavailable", environment, mode, warnings)
         snapshot = {
             "environment": environment.pk, "before": before, "after": after,
             "invariant_set_version": settings.WITNESS_POLICIES.get(str(environment.pk), {}).get("invariant_set_version"),
-            "request": {"endpoint": endpoint, "actor": str(actor.pk)},
+            "request": request_info,
         }
         try:
             result = _verify(snapshot, timeout)

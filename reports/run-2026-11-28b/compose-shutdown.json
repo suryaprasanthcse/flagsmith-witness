@@ -1,0 +1,48 @@
+{
+  "switchyard_running": [
+    "switchyard-quarantine-1",
+    "switchyard-broker-1",
+    "switchyard-notary-1",
+    "switchyard-verifier-1",
+    "switchyard-policy-1",
+    "switchyard-bank-1",
+    "switchyard-erp-1"
+  ],
+  "projects": [
+    {
+      "project": "flagsmith-witness-demo-48184a6883",
+      "remaining_containers": [],
+      "retained_volumes": [
+        "flagsmith-witness-demo-48184a6883_pgdata"
+      ]
+    },
+    {
+      "project": "flagsmith-witness-g2-93e5e030f8",
+      "remaining_containers": [],
+      "retained_volumes": [
+        "flagsmith-witness-g2-93e5e030f8_pgdata"
+      ]
+    },
+    {
+      "project": "flagsmith-witness-g2-e23ecb754a",
+      "remaining_containers": [],
+      "retained_volumes": [
+        "flagsmith-witness-g2-e23ecb754a_pgdata"
+      ]
+    },
+    {
+      "project": "flagsmith-witness-g4-36b73aaaba",
+      "remaining_containers": [],
+      "retained_volumes": [
+        "flagsmith-witness-g4-36b73aaaba_pgdata"
+      ]
+    },
+    {
+      "project": "flagsmith-witness-g7-47c592191d",
+      "remaining_containers": [],
+      "retained_volumes": [
+        "flagsmith-witness-g7-47c592191d_pgdata"
+      ]
+    }
+  ]
+}

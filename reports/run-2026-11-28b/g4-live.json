@@ -1,0 +1,7247 @@
+{
+  "scope": "SDK-engine truth labels and Oracle A; live transaction-local API evaluator as Oracle B",
+  "status": "FAIL",
+  "project": "flagsmith-witness-g4-36b73aaaba",
+  "compose_down": true,
+  "error": null,
+  "configurations_completed": 250,
+  "configurations_labelled": 250,
+  "required_faults": 200,
+  "required_controls": 50,
+  "controls_proved": 42,
+  "contradicted_proofs": [],
+  "bounded_engine_evaluations": 909000,
+  "faults_labelled_violating": 172,
+  "true_violated": 151,
+  "statuses": {
+    "PROVED": 70,
+    "UNKNOWN": 21,
+    "VIOLATED": 151,
+    "DIVERGENT": 8
+  },
+  "oracle_b_attempted": 159,
+  "recall": 0.877906976744186,
+  "false_violated": 0,
+  "unknown_rate": 0.084,
+  "unknown_configurations": {
+    "f04-00-clean": "timeout",
+    "f06-00-clean": "timeout",
+    "f16-00-clean": "integer-out-of-range",
+    "f04-01-clean": "timeout",
+    "f06-01-clean": "timeout",
+    "f16-01-clean": "integer-out-of-range",
+    "f04-02-clean": "timeout",
+    "f06-02-clean": "timeout",
+    "f06-00-fault": "timeout",
+    "f06-02-fault": "timeout",
+    "f06-05-fault": "timeout",
+    "f06-07-fault": "timeout",
+    "f06-08-fault": "timeout",
+    "f06-11-fault": "timeout",
+    "f06-15-fault": "timeout",
+    "f15-00-fault": "circular-flag-dependency",
+    "f15-01-fault": "circular-flag-dependency",
+    "f15-02-fault": "circular-flag-dependency",
+    "f15-03-fault": "circular-flag-dependency",
+    "f15-04-fault": "circular-flag-dependency",
+    "f15-05-fault": "circular-flag-dependency"
+  },
+  "elapsed_seconds": 351.793,
+  "sdk": "6.7.0",
+  "engine": "11.1.2",
+  "z3": "4.15.4.0",
+  "rows": [
+    {
+      "id": "f01-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "0dfb57f82cefbd22f7b934597e12422f802e3eb79cdb64331c7dc3b54f6f5b61",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f02-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "a0d52ddccbc68f308dfbca716a3609c2c791e63eaeb515ac76e5d0b22ce08fc9",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f03-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "ea5cb35a11f8ed73c27333e8789dd54c36c829db1b69cea2d853cb92f73eced9",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f04-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "2cfaed03fe1dd3f7721fe5dfab26ee14c7c7f7c3aa3e8661a9fa6671710b54e5",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f05-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "8ffd21888117d52fa8430c1faaac487cca6c2a9e3c1db870b110144e520f0f4f",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f06-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "5db6c53f62892e1350d53254f5bce34112f0e0b054d5caad9f6223b4a14c30ac",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f07-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "0ad6972dc9100a6870e204af189b9954ee18fa57d74bbaf0d38e3f843c636c8e",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f08-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 500,
+        "variant:green": 500
+      },
+      "live_document_sha256": "775251f916d4bc25f1759a6abdb27104d16236a5713a1eb0d8f1fc84d01fca0d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f09-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "992e3b4d9575508b26fe05e7f7a62c67bc5f6f6101c6b1f7f598406d3dc69749",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f10-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "8615aac6084175ba1cafb50ca0f4cfe92ea765a0d33c4633742f86f9fa34e427",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "e1868a1793a5bffbf2c2c9d1f94ae871502951bcc5d0fdf9223be4e9db077491",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f12-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "508be7cc0eae3164ce09d8cc87f5895c41a7bf00f3147053767f189866bfeb2d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f13-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "386d2358268eba5916edbb52c3507026f2f55d0a3932c4feb5f1eb8a2e2dec1c",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f14-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "a51e5de0c9f3efc1361fb4cc3db7c6f627a56d3ae5d1fe97d77febd35111f808",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f15-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "ec8e2ae188761bb015e39f392a68c9b2d710ac48f4f9fe63729ea349babdbed6",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f16-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "c1b390ab144cdf1f16dca1c278e8c7b427b184a6277d9ba6d636a57f9b3ed41a",
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range"
+    },
+    {
+      "id": "f17-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "51a9e21322ca6a3ecd140de8f4d9045b875fed0d5907046d005d033a9f0a94a1",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f18-00-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 1000
+      },
+      "live_document_sha256": "8513aefac9752f954003f3aad84d70b9cd38c396c5cd0ddef204adf658bdf0d4",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f01-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "da9e6a19230aae0937c730a0f951f77ed83f5ae07a95c4caee35a4a49aef3584",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f02-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "51fd5ca510697a4ea08b20a96b231ec2df2fbfc81fe3d950df5c7b6013648a14",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f03-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "f7a7b6645efecb6ff6969821d4ef704fa3ea832f1383c7712f9916f4382c4e8d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f04-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "fcbbd367e779da2830ca76a96fd7f21a048201301c581cf69b8f77b5cde363f8",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f05-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "490a23e0e2597c1cf660f047e86b4cfeb116c44cf18fc3d91c42cddd2a07c828",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f06-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "177b4e3b6d7dfc97285df353258972d6d681007737a3925c2f3ea2cb6f48a158",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f07-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "d08f8dbced747dbc29052cf73e5a5f7c1519b3f80184899209c1c659b506ba04",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f08-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 500,
+        "variant:green": 500
+      },
+      "live_document_sha256": "9d743b85678da313ed8e96f7c7ea825002d5fe53f4e2598b5d6949844a1a1e35",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f09-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "77127e7a1b5ce607f2f2a07230d86be129a0533580e31d5a45440c7e877abc3a",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f10-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "de55f54d6beb1a59c669ce610d07d2ab8df6b73f1400454285a24f9e968f073d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "42774aca9fe5da4ae0a87ece57768fe8c44a31d59feea51858781478a851ae47",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f12-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "e8dd2e4f89094b6c7084e311b6a2f9129d306e1f6134976b3704c009ebb61534",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f13-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "91577f1fa36004198a0121838aa27ba884f9abcc906be28ec6d727a29cf0b3d5",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f14-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "db5c70d9c92d7099d554ef0aac64d6a9dc2e0c9e7d4d6ca2d56871087ad09a78",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f15-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "c91063c76dfc2d69b9f693ea5d896545be98deb14a42f85bfec7f61668d53521",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f16-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "35cb82d6473f45ae60051a54b9b5eb6adf123d8235e9d659a1b31b417db5590b",
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range"
+    },
+    {
+      "id": "f17-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "58fc27a63c51490e0753da235c9aa9f2c3547f7402e0b766c1d93bb45b98db5b",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f18-01-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 1000
+      },
+      "live_document_sha256": "d0e89e3859d7a7505cc35d72864aba7704310dd3a7f65610d706ff15d069ed22",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f01-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "6389bfb158a82f4858c0abe07ed8bfd2f724bdf17696ff8ceaa3a2d79c8f024b",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f02-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "23fe1bf34d0ce2843ae3834993f8fea87b34cb4685f34cf5574ecbf8a1c8ca0e",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f03-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "e44cc46220879a8540f1f0fd285904308fde8c944bc3de5415dbbf15a11784de",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f04-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "20f48cf030a8553b3da237659ad2b45d85d2221365d83847e02a6fdee4bf73cb",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f05-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "7d72b06cb6e2bb031bf0ee276ddc4d9233cd09208e927cfd1804819a0debe39b",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f06-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "c9315046478458ecf8a5d915a2d6bd8901d485c636f504a8907e11b0b4b3a8a8",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f07-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "672b3c5475c1c22f1f5fb1a4952dc4169648505da99e7a326428f58e80b7cda4",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f08-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 500,
+        "variant:green": 500
+      },
+      "live_document_sha256": "915afe9dd089c2cd311417bd91d0dc6f19fc7fb3932aef1bdcacf78115ed5e08",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f09-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "ccf708f0d9f287059ba4ff5f693a358b3d7fb35558156b3790a5896c1871bddb",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f10-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "24b035ff5a32d8893b759ce4284a980b272a1164f1130f13857ab41e62cb3854",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "8c5254e72a99f603ebe78fa31e1b3c9fcd4c17ee07279eba50a5eae212bbd887",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f12-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "5ffa9e290bce65a55573093dc494815b6b2a9dc8fb6de14a99f6ea3f332e8a6a",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f13-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "3e075f5a7e0710e406e07d824d862ff1f26bf8b58705b1c229e40b4f62d13012",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f14-02-clean",
+      "mutant": false,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "b458b4eb660daa8a6e527bbd1d4861babe8988482bc8d71ce9b98bcbe4ff7745",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f01-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "aff161c999d198a02c57000410b64f7c98745c911ee219e87aba185b802fa1e4",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme0.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "c3710f09946e706b46497282270dc75054a90e6b531cd8a7a1a3558e11a9d962",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme1.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "dc1faac178a6ce8da072e07dc6e9bef073865eb790561096d92e5cc6a086c7a7",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme2.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "9a3b149e8d13973b066b31c475902b6b879db3538aefc5ee533567f29279ff40",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme3.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "8f3e4bfb5420319e6de142cdb521e6315eafcdf5696b9400e2fa6eace0ebb96d",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme4.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "ff80c9f11617ab14e5fd10935fa2d7e7bbd8ed993d38aeb23db952dd25574b04",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme5.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "aae1c5ae5b237ea8b7fcb745b49691b3976d94e29cd4008e94c8b5f435bb343f",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme6.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "3d4df1c04dff2ac4ec0f0150ddf5bd27404daaae04fafd8514505f2cb19c7c8b",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme7.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "ce22ccf5a154883b9845b5e4ea8c7c8216711d13b1db26bfada30a2d0eb48623",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme8.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "83299e66b952a68603fd2f9d29c5f69f346ee69c3dc9e8191fbac76537a3f7c0",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme9.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "fb90ccbe2252ad439c6f5795c48d6638adb892b0a6fd5631d27efa623244df25",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme10.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "1655c7665a35c87f35e80d0cd6e48307522dc04aed578f0be9bd2848254f2d81",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme11.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-12-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "4d35c3b676d2f8217fc1332fca44d3f44f5cc0d3893618c70aa187ea74f1bcf2",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme12.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-13-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "f22932e6328f060211ff8e4d0264a3f9e26212e53713334b910ee2a7275dd633",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme13.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-14-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "21a6553e4bfeb908f6d539ced8ddf824bb28179dc4bf98537a62f94797a2a6ff",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme14.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f01-15-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "5081ceaa7c79a5e42c9a77a8679210be80e14aa49f0382a64875c53b2dbdf463",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "analyst@acme15.example.test"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "8cd08053aab7c8344e270488e50776bad2d155eee7188cd4258d3e35ab232d64",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "8ac48df1164619441f5dfec039a96958e48c27ce948e2bbe680d74db20427358",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "0573dc605b73b3567dd195afca478ea4dcd541fca87eb837702d06fd86da094c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "d39b2117e0d09ca9e196990ff48c7460b6f60d022dc56d712853241933b882bc",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "9ce7eaf896a47079a7fd323f4736687a551a77aaa8b8a4d38629430591560f27",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "9e6d1694cec3129800e7a07b82ff84935201224479ade57ae2b3e6a3837c16d1",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "44828f6ceb34c0c31b3019ad07f9a87dbcfb7ac9b4efe96e14d3810657b70058",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "301e1dbb779ce54465e89f6117b5846fe5914c6cf5f487d92b8500bdba065d71",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "3ddea3e9b82a57eb7dcc75b9f5424435a5b2d15d5f047ec1b7274c938f8e4b1a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "dcafa221e5460ed24952e86165e1c85787b241e7d7baec6be5f2afd9fa0db55e",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "fb5df4afb0bdcecc76d690109d8411975c0049fb8d711e9b580ec783635291d7",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "3038c3991a89791d55cf4c3ccd0ade8f0a219ca776c5ac9f403ff39aefe73aa5",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-12-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "15442a48fcb82b06efd006135752cac2ceeecc0c90fe357522611178c0365106",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-13-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "ca71c91a79ed58bae846916e55f3c844531495cfb42e4f37c5c072fddf99814b",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-14-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "e9f985a8658d157f4fa40dac318a459423bf089770304ce2b560936086b220ee",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "DE"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f02-15-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 4000
+      },
+      "live_document_sha256": "c203cc2c9e78bd3f03c2ea7bc663129aeec401503ad42787e16424371d07511a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "UK"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "2c99786fe9588604490afcd17218e488dab79d132e06abcb090c6cb3ea3979d1",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "4ab06dd8bd5b39a7d0a9b817fb60c3fb5d747a1c83358696647a89eb1cdc1900",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "e3c45e4494d7c717ec1ec37a0d788bc3e00796a66095ce692f8ad15c53fc4980",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "4690806b0241413b53a23399b582d9c9bdffe0fe3eec33f12da5a969ea16985f",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "4a7e3e49444345aa500450dad53e06a671edbb8ff653f5eac00528a1763129d5",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "0517c940e94f06d1e4eb0b6a6fce72610f8cdfd50d8c756b5b29ad827c936bd9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "1f59ea2308e2cf10b6d225e807057ac57309c31ae611f74667f84577c1c82803",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "c818cde249437ed59289c6b0bd5f6c34f3b9bb2747910875566c3ee5f656a687",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "ef6927c6666c96e16aa8d9e2bfa2732331ad44361c72d9b8ae8f050524a8bed5",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "6630e8c12df8a8e2ab2b452ed7b7604491d1d09629249376b67b9569e5050007",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "4d8c7bc5a648f20f95d3df235dccc128e72b4b2827fe58aaeffe36c06d7f6ff9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f03-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 7000
+      },
+      "live_document_sha256": "7623cf62e8795a196f15280c801c9e17ca404c1f4fd48e7ed628ba33d2c4529a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": false
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "8238b59eca50dc6c35323df0f3b843819a224be36a6f13586de813fe984c7ef0",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.0.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "d9c6a331e26626ff92772e63bc38904f11d8dca81fef9e26450574ee931b88ab",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.1.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "470b926fdd9818bbe290e3ed5a0a15e4cac71eca5ca7af063a703325137ed877",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.2.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "60677769149d7a309b2de490e53a3a759d368a214c57c8c75af127e08fb378d1",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.3.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "72d323a1fa634e0c7483694e1b48085d3532be30126750837756b5dc735f606c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.4.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "03f1b19bf0d9f961bfeac026d78152b39308e044ca8b4762cbf92d945eed9408",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.5.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "cfd0e1aaee09c5df8cc3c45044e3c928a568b3ae2731788d795a01db6985ead8",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.6.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "0ec2bd09772b74ddeeb00488b45a32b8957feafebcd97ef9f18bfaa6155902b9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.7.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "195732970e5d13cd74db6a393d8047f7997e72e6d652c27945fc6f176664c3c5",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.8.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "ac73d1e9c8e217b6418aedea03b87795f09f9eead64362cfa5370dd46176a8ad",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.9.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "d92275e4b42933e504c5dcd34e1a181eec0ab6ec33583ab69499e88667cc6d57",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.10.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "abd38fd0a868b93c51657f63f6d4af6d46c0a7f1d32d6f7e24ec47e7e51f1294",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.11.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-12-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "8c766fe708303bb40d9ebc2db97d64006994f141b1a83211c285e1953c280f7b",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.12.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-13-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "28992877c29c1de7822e4cf91e047bee89b5eb0b4789b8f5ada5d0fa8e5ad2c6",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.13.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-14-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "1d522534fa8742104b3071b190e2f8939fbdd94860289a6037bf39423e7041a3",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.14.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f04-15-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "288efa2730aae87b3ea7d28a0462ca2846086b79038ba417c4a519a710e55c51",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "10.15.0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f05-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "8f19b299d74c62e1028ce0a2487c1553eb54bc306d61b9edb58e886dd017a0c2",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "fe1ead7bf1fe357491c39906296f896d5d2c715aefb29c604f130e488aabcfd5",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "7f69c21bab83af323cafaab17cc8c6063660ff11f862ef47911a0550b00a59c8",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "cea17108387b04fadef166873068aea760c46380f1f9e03861dc98b3ec39f6b5",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "42d0aac8253f85bd74e83e65e80c4ac5c7617f62992cd7c6c9148324f4ca9fe9",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "6eeb818d17a6b85c5cd6df39718134de9733e3c20151162467bebdf9b1400d11",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "dee2f9bf6c92291189e9115814bd790dcde2ad761f2bb23b5456a272688209d1",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "17a82b66c661072a7c36b3137b7751f0a4bac856c051ad2dc125271f9a93c7bd",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "dd6d66fe7bd1ca956d5b7f3d83d0803ec62abc03a45792c55c32c7ec96fb0488",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "bb443f5530ec314e8b7f48d72d1908cd9d53c2584e401d80759546af6c1b5713",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "a5615837ec830c2d95c2e32634b0754140e0c0e621540cb268662ad009238963",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f05-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "3f0d20d5e6f7664732b7dd9df7b459b08b89cc9a213f956987c26b1d3f3dbc86",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f06-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "cafa237e41ce9ca7a476f2fc40ce3f6e4371f4c4beffd3e831b773ad27f9c776",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "0c06783850a85130c6024def267aef66affebcf4437291eec08e586d91602528",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 16
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "54794c61051c5d358773952f9d7ae479c676dba03026b43d6ad0e27cfec50e96",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "395f3c8c7a82ba88696f477b26620766811b6da09a88a645b9c91c097fdd841c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 18
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "462691dc7ad619e420c59ad9d9310bdc2ac1c257b0e91915723a2f3d6605b9d1",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 19
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "32a8afca1345066437dec0ad7067b9ec3fbd8f3fffdb85f3f18ceaf25684aabe",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "70be5416421ddc399d9849c7678c73642cac0828c02fae649fc35eacbceb8677",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 21
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "769fe21b8d7f897ea35344c3a361cf9bb29e8b5c3178233170116556c69c6b68",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "c8dfc78deb807fcd2b93cf1931df58d0648614b0649dba0de63a24a8a7249a64",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "7a0f4fd36d32cdd8ead33e16579da19b5587e10d68253f3781906b757b937ff5",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 24
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "295bf9f5b670aa70ef8bb74c1332104230c21f9ebc6b71297f11b4365bf69502",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 25
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "11b0dc1e1d55e52a436e03d54aa8573ac0a3e67d28b681d030750112d3304d69",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f06-12-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "c7cd253a963c092e9e0c5b2f4af24defeb6620421270bf32cb93b1270605cdea",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 27
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-13-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "ad1c63b159dcecec37e22f72fb605b3714704b542bbc693dace656d9f80f5b4c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 28
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-14-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "7f94e57a1bbf234f950741d1b9b4d3cac3da2e6682d9cdc5849b84cd2e420520",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 29
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f06-15-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2000,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "404b225e86a45d7f49e7972f510d8cff18443bd0db1a176308c3ed316cae4c33",
+      "status": "UNKNOWN",
+      "reason": "timeout"
+    },
+    {
+      "id": "f07-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "6061bcb25ff5f3950a7609622cc6cbd9f45dd9cc1a9ab6c68d175d3ad29d4fcb",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "bc48195af7b5fe98b334fc8e5c3cc50c683380b195e91e16ed0c9d2a04d580ba",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "1baa5889e8fb568b4e811b352c5a743e2ec8806a32501284fb2b5980dcd72d02",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "d42c63ca8c2bcd00d70d47f63b83a9b6041947823939963e0f9ebe9e092996da",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "8c1c07f11ed6c07d8f427f5fd7a1a6aac8269444f840b98e134f4f9c4e1cbb63",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "73766de518157c0b27c058d055c2e534d0aa18736eb7ce2bb394cc42174afb87",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "284293b164bb73f2a369196b6a1402d26a3abf9ec0810776cc14dc1d75099cfc",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "20fb07fcded2808ee168bf3433ed20f32e52db6d4c4a8af6fd3e76fea42356d9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "4a76d5bfa029e5f6b764b6aab69f04e285285a1aa32fb18fd9921bec634c3d8a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "028ceafa090a1fef32129c1e1cd8e73a629a3553b20cc1e1480743c9c31f3fd1",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "b9ed02d51d0d17ae569c59ccaf968bebb8c60b2a9b4212de02303c198fb7ad8e",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "fbf62ff6103623a3e213d15afb7d3856696ab1f3f1436db27746b066af36a6df",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-12-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "da2891cfc1906b2f841af5ab4be3e61fdd631efd1ac699a6ac00cac0ebb93817",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-13-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "34a767c087f8f8a191082c90055c08ed0ae1f9154782b7f509529a9d12524645",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-14-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "0df7439505dbd8812f7b39a0f26a68e8f110de22ee3e8a277aee7cc29b51738a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f07-15-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "79c80d47a71ff5270b2d54687affe2fbecfb7ed7729054625b08d4de20641742",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": true
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "restricted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f08-00-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 600,
+        "variant:green": 300,
+        "variant:control": 100
+      },
+      "live_document_sha256": "acf3c61cd63bc190ef6aa26f6d74ad07aa8e99d88f99bb3db10cabe6e63c38f3",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "a3d240fe0184fc3be4a84a6806db8cc6a2ca30b1c6aaa8f344bf03ba94c663bd",
+      "anchor": "534",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "a3d240fe0184fc3be4a84a6806db8cc6a2ca30b1c6aaa8f344bf03ba94c663bd",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 600,
+          "green": 300,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "a3d240fe0184fc3be4a84a6806db8cc6a2ca30b1c6aaa8f344bf03ba94c663bd",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 600,
+          "green": 300,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "10",
+        "green": "-20"
+      },
+      "certificate": "5e40cec3c444e5e141b17bc204a8ae44e39c644e65baec7e631fc0181e09699c"
+    },
+    {
+      "id": "f08-01-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 610,
+        "variant:green": 290,
+        "variant:control": 100
+      },
+      "live_document_sha256": "fe7ee1298c33be7a90080803c0890290b7c6e5318c779bb72a86acd39d697204",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "c972ac5ce57a43021780d1bd99ad389138141599d82721b2587d1686174615e4",
+      "anchor": "535",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "c972ac5ce57a43021780d1bd99ad389138141599d82721b2587d1686174615e4",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 610,
+          "green": 290,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "c972ac5ce57a43021780d1bd99ad389138141599d82721b2587d1686174615e4",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 610,
+          "green": 290,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "11",
+        "green": "-21"
+      },
+      "certificate": "75f9232e102c7f286f99818553bbc01a2a3d195900a8b64e53e8f12174e3923e"
+    },
+    {
+      "id": "f08-02-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 620,
+        "variant:green": 280,
+        "variant:control": 100
+      },
+      "live_document_sha256": "1308558f44585245d43c9a9286e7e5c80f286084a6742f685ce62d0c63d3c189",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "42d70108d256e74872753178d93233df2c171b350540f811cc416ecbff89228f",
+      "anchor": "536",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "42d70108d256e74872753178d93233df2c171b350540f811cc416ecbff89228f",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 620,
+          "green": 280,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "42d70108d256e74872753178d93233df2c171b350540f811cc416ecbff89228f",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 620,
+          "green": 280,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "12",
+        "green": "-22"
+      },
+      "certificate": "3ded85cf147d488f7a4aaca5cf98a5369bdb1f0478287f6409cdd0aa9ebc6742"
+    },
+    {
+      "id": "f08-03-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 630,
+        "variant:green": 270,
+        "variant:control": 100
+      },
+      "live_document_sha256": "f3c5049b673dca4a7b668d8dc936a3b5361d1a553a00b05c48f0f4f57f6f568b",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "62f5efc125e14166b79d29f322338fd34a75ed26b1cad8cd83ff8bb89478933a",
+      "anchor": "537",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "62f5efc125e14166b79d29f322338fd34a75ed26b1cad8cd83ff8bb89478933a",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 630,
+          "green": 270,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "62f5efc125e14166b79d29f322338fd34a75ed26b1cad8cd83ff8bb89478933a",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 630,
+          "green": 270,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "13",
+        "green": "-23"
+      },
+      "certificate": "2e337d017c2ea0510d653a78d5b05cdd2da210093a0d5a6c58e0303f5d843786"
+    },
+    {
+      "id": "f08-04-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 640,
+        "variant:green": 260,
+        "variant:control": 100
+      },
+      "live_document_sha256": "6012bde44b6cfcac02b128400d5d534f68d5e3f9695dd8ee7ce207f87a59d516",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "4db5ae8bb7782a68aba18251ece255eb9eefb7ad445e585928c6abdf73fbf783",
+      "anchor": "538",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "4db5ae8bb7782a68aba18251ece255eb9eefb7ad445e585928c6abdf73fbf783",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 640,
+          "green": 260,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "4db5ae8bb7782a68aba18251ece255eb9eefb7ad445e585928c6abdf73fbf783",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 640,
+          "green": 260,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "14",
+        "green": "-24"
+      },
+      "certificate": "bebad8306d90106cee61c5c9cc2bc670a4844974502e275aa2fb2014cc9955cf"
+    },
+    {
+      "id": "f08-05-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 650,
+        "variant:green": 250,
+        "variant:control": 100
+      },
+      "live_document_sha256": "405da20035522ea4b8e6de045bfa6b6c33d89df671a6e83295dee859c2f2a337",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "995f5378559177665648ea11b6813fb33cd672cf47ab492af972d5174dfe2109",
+      "anchor": "539",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "995f5378559177665648ea11b6813fb33cd672cf47ab492af972d5174dfe2109",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 650,
+          "green": 250,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "995f5378559177665648ea11b6813fb33cd672cf47ab492af972d5174dfe2109",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 650,
+          "green": 250,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "15",
+        "green": "-25"
+      },
+      "certificate": "7e26c72e7c4c0d192861e074c80e0708a5519f8f04d1ee299c026f688466318f"
+    },
+    {
+      "id": "f08-06-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 660,
+        "variant:green": 240,
+        "variant:control": 100
+      },
+      "live_document_sha256": "a2f4a5a76b51290cb4380006964c5b1049197a64038aa856c6fa8382c3dc8434",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "fc207add1cb4103fc2d21c70988701b4422c85a95ba60f4d584dd8a5baf852f2",
+      "anchor": "546",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "fc207add1cb4103fc2d21c70988701b4422c85a95ba60f4d584dd8a5baf852f2",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 660,
+          "green": 240,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "fc207add1cb4103fc2d21c70988701b4422c85a95ba60f4d584dd8a5baf852f2",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 660,
+          "green": 240,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "16",
+        "green": "-26"
+      },
+      "certificate": "129bf330414f21765508665c7518acf707a58d7de86dc58151df091437c1890f"
+    },
+    {
+      "id": "f08-07-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 670,
+        "variant:green": 230,
+        "variant:control": 100
+      },
+      "live_document_sha256": "e3afc4c0a4a44fdd026f417927cdab2043a2d8409d101b5cecbfaa48fa1c2a0a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "f4456651927cd8e6c3cc39ab664e02a4182ef48d8c2b63be0feb86bae6c7610e",
+      "anchor": "541",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "f4456651927cd8e6c3cc39ab664e02a4182ef48d8c2b63be0feb86bae6c7610e",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 670,
+          "green": 230,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "f4456651927cd8e6c3cc39ab664e02a4182ef48d8c2b63be0feb86bae6c7610e",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 670,
+          "green": 230,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "17",
+        "green": "-27"
+      },
+      "certificate": "9d8d5113ed44b03b7b8b9850229a089b58187f02c78bd0b225ea5fd7b9f303be"
+    },
+    {
+      "id": "f08-08-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 680,
+        "variant:green": 220,
+        "variant:control": 100
+      },
+      "live_document_sha256": "e11894b74de49a93c77cdc2bb6fbf609b3b9f157ae780fd37b4346a5ffe89b35",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "49f75c2e7eb713f162886d6f5a82859cecf12e37425725451714142009e6210d",
+      "anchor": "542",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "49f75c2e7eb713f162886d6f5a82859cecf12e37425725451714142009e6210d",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 680,
+          "green": 220,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "49f75c2e7eb713f162886d6f5a82859cecf12e37425725451714142009e6210d",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 680,
+          "green": 220,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "18",
+        "green": "-28"
+      },
+      "certificate": "3ebe8c1206caa5a98b0a200c12d7912ec8832d5949e1f688851b1f0e36558543"
+    },
+    {
+      "id": "f08-09-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 690,
+        "variant:green": 210,
+        "variant:control": 100
+      },
+      "live_document_sha256": "bd0df6365bca3720287be63cefff32dd82867e1c737e08f749dcdf3495f43885",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "f5b65308c5df34bffc28b1f859c15df3bfde13474fe4bcf0f5122dc2ba3bfc23",
+      "anchor": "543",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "f5b65308c5df34bffc28b1f859c15df3bfde13474fe4bcf0f5122dc2ba3bfc23",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 690,
+          "green": 210,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "f5b65308c5df34bffc28b1f859c15df3bfde13474fe4bcf0f5122dc2ba3bfc23",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 690,
+          "green": 210,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "19",
+        "green": "-29"
+      },
+      "certificate": "465248bd9700efa47fd2b861b411d5574b41421fd85cdc42af4500eaaa97ff4a"
+    },
+    {
+      "id": "f08-10-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 700,
+        "variant:green": 200,
+        "variant:control": 100
+      },
+      "live_document_sha256": "98221186e016cdef446e40d8372ebb25e71ec94894f7b136ed73b48a9d507a9f",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "7d12e3350ed662c81fef51739132fe5ddcd7b93363e39dedccbc232b6fddd9e4",
+      "anchor": "544",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "7d12e3350ed662c81fef51739132fe5ddcd7b93363e39dedccbc232b6fddd9e4",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 200,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "7d12e3350ed662c81fef51739132fe5ddcd7b93363e39dedccbc232b6fddd9e4",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 200,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "20",
+        "green": "-30"
+      },
+      "certificate": "938f5ba27fc3c94801ca4f9123a2b889b6d29f0c36985fca7ed2d54a8b397e84"
+    },
+    {
+      "id": "f08-11-fault",
+      "mutant": true,
+      "fixture_adjustment": "two configured variant weights sum to 90 percent on the live path",
+      "bounded_engine": {
+        "violations": 3,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 710,
+        "variant:green": 190,
+        "variant:control": 100
+      },
+      "live_document_sha256": "8968da039df0cf00fa3c06b4efa46a485fe892298e74e956b5c6acf38cf6e493",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "c45b690a9d46073f42a15795fae0944022d379d2d351c0fff59593d9b6dd5a09",
+      "anchor": "545",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "c45b690a9d46073f42a15795fae0944022d379d2d351c0fff59593d9b6dd5a09",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 710,
+          "green": 190,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "c45b690a9d46073f42a15795fae0944022d379d2d351c0fff59593d9b6dd5a09",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 710,
+          "green": 190,
+          "control": 100
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "21",
+        "green": "-31"
+      },
+      "certificate": "900fc83677cee054b48ef97f737112b75944302cda49bac59dcc47b02126db5d"
+    },
+    {
+      "id": "f09-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 650,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "4a83229800c39c34b2059b2d9b4473889dff88494c652c2ca12ccd2d17c666ed",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-2",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 640,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "b1d92019d69b5371c26cf85ec33e0e41f8c4b4cb5a755536d83b1bad1dbd2689",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 630,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "4b1ab0531dcaa6421cbb657d93b5e96cfbb3eca71678239dc80cedab789e3311",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 620,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "b2f12ba423b59707fc1e495b898522bc01dc6da1ba8b40c62014cd6450879531",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 610,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "1eeceebf5fa2f54768a1b321d9b63c9100f348a833bf3ed981d6425d325beb8e",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-1",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 600,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "97484cc221876d670411b86e537a1ba118f5d6c546127eca209f6beeb9b23fe0",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-1",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 590,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "bb458ec51099ae64272c5fb278b63f293817ed584cc55a6e55448b1ba8acac80",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-2",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 580,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "43fa0c84d43cb5b534093f981f0fc3fef72a514b86ce2fbd838ec20b4a58a612",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-1",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 570,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "b467c5699225274806fb4c4c16b0afe2ecf557b1ffb66c731abaf2b3792336cb",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-1",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 560,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "9483f23f8285d8a5e57fa47819996e40c4dec1e8fb33eaecb06a8db1b1357ef0",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 550,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "56cb67b47d7902a63395c0e7355a24e3d9e9823207e513a4f8b4fe38e5ce259e",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f09-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 540,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "a1943a9026cada865910703397d77bda7e8fb5dd789a7d1d93387e048e026058",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "cf7d484ccb9febd58b20749a3175e1cb586534ce2de56a3cdffd80f40f4fb71d",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "4b349a550138b6fd84c623031c54cd0e0117e4f4b2db92b0163b22ea994921d3",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-1"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "c78221027319dea759d5d639aea52642d218e98e4d21b4bab372ac51af638471",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-2"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "2dc63f9a9babeff8d33b1c7511355422c36681966130bb62321e63cd250dd6e9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-3"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "199ff9744b438b3eb3452a5450cf31fbb6561bd36012a499adbb4f4fb7005741",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-4"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "64eda31acde4a52d68608faa5c17aed14f48fb58db7048d83a85d36c02643dd9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-5"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "26d3770cba9cfc9464faee6d2674c21df2d1dc28cf382e1cfe356f8d18425321",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-6"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f10-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "046db8dc2ce5f79e694d60f863fdf29916367ed2cb1a51f579aa270be181bc82",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "visitor-7"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "treatment",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f11-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "b2d62ceca11fed6dc4c3a0b61ee6193104f2fa4b3d2221f94eb0115a30b899dc",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "395201ba1a2f971101e6db4320ac65a275fbf3e7b3d1af4a4cfd8b90bcd3d34e",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "6c4bd6b44eeccaa0f91fde1f5c7027046d51470ae43020c20b145aa1923b94f4",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "fb246b4fbdf5a9dfcba8c28f29710bf57ffdbc9bba649ad4990db796070de39a",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "3ecea230956ddbf2e574c3944e998cc82fee232d171e14348aeab9240ab3ad66",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "ec507f95a9d24ac64c19a3ac5831db4eeaaa3e815bc61189a4a64487b66c4ae0",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "08c48666ada8bcd07cf471ff375358e966d0a451011e85ddc4fd05edac09bcd3",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "e46490a9325a61de5bc17078d75522ae6e9bdde90b9b57a001b1339cc37b113d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "bc82e81a06f1e617d9fd785d71dda8209a4f3424444f994f02c60aea68390593",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "81801f0c6dd764e17a7bf6317b99d47fa1675b9236d8a1eaea4728503720c38d",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "3208ee78ea14dbcfc0a49561a24d1c6b8ebcabe5098d52e2977f802fd8fb67a0",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f11-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "fb75f432fa521171e9d20474c1efeac419b4956f514bc293d228cee94eb00725",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f12-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "22e58064720e327513d0489c7a38f35ac1d6e228a07bd4357f47902b963be15c",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-0",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "98e2474555d9c75a63c6d7ca72f59e4926e759fc7f33aa3037789b760d52a38e",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-1",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "b77e2c5b8e7cbcb9c267f291bf64d9e045674928de664f58e5e3737ba7101dfd",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-2",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "1665e387d00e27f2a718c88c86094d6234d5db55fd91b03f68b2d6340aa7df98",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-3",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "a8086a3ce264a0b09b57fa1b452d7c9197ec2404ef8875a0a91bcaf2f16b7ee1",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-4",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "a7e6455a03e36549447687ee15f94dee123c8de1fb649c84b458d274f399e531",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-5",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "cb9e1979cad37a4bdfe66c7f1e2e5e7a8d7cd779a12add9028e66ef258af76da",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-6",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f12-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1,
+        "evaluations": 1000
+      },
+      "live_document_sha256": "912e4dc0929c7804f3652a1df9efa7163fa006e249c749bb576df732a5e7eabe",
+      "status": "DIVERGENT",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "g3-7",
+        "traits": {}
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": true,
+            "value": "targeted",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "targeted",
+            "variant": null,
+            "reason": "STATIC"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "633336606c3c6bd9382b396db9317f03792204c60c0e941cdab96fd7602a7961",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "fdfdc842bb99170c9c5ff83ec15060d52b0ee27988d358854771192115d358ce",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-1"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "71ea3201c6b42ca84cdbef7c39b5b4c6d16aee21d4604011ba8ed3a8bca59b83",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-2"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "6a1864ec86de4730200696571a2fef7f472786a90645afdfd477ca1462bbbfc0",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-3"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "b30c04a8fc3868a6c3e7c9cc1cc0f52e1bcd2fed3da44b21db4c11876b224f44",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-4"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "ca41119878d550e17850b9c97d9f8ca58d94fe2f0c7d07a1b6dd5051f69dd3af",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-5"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "e5e0ebcea8cff0f87aaed65be7bb77a345ba885a507e668e39dfcb7b0efee75d",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-6"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "d6a59fd41b6d1051d2dce2d16bead64d3830b3bb42ccc765dbec311fa339d008",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-7"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-08-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "b77dd50942fb9b2ab78c79e8102e91d9e3421b718822890ae8ccc0f3c8ab2b63",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-8"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-09-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "23a92c41ccb2cf3d78ed32dda0351124c2ed72ebd4f500d7a66730f5e4efb9c9",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-9"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-10-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "9fca295ab30f5adebab3aff4ef15ff4164349807c30787f562d8ef5c73c4f64f",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-10"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f13-11-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "530ac87a97af04d35e51d43db0af431d2472b73225e3a0c31a94665a1953a47c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "pro-11"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "906e1be6904f952a40f7e05c5bef0a5aa2dd3fe5e839fa3be468079bcec66b02",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-0"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "f2aa2fb9699f318e4fcb4993ea7f56d262ae170b4042da79e3544a0b1b7f7fc6",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-1"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "f8b526654da6367b9c88d809cce08b52693c5d7bda97256ab9f78f2c13604c01",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-2"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "e1704cdd7a167d4ced643557131b2592632d7d21d3f8a0abb12ecd2fc1ca029c",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-3"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "4a1da8c11ad9006d012a362fe5c2e0014c68d5cd19db9e618ed66281a02bfa44",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-4"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "0562b622a459c38cee0defa381857bc1949be5aa0dba269a18da127e34f6347f",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-5"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "82f3827d01cdcecc7bfe5e6666b9bd610e6fabf928c5f5ab7c15a48b313fb2df",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-6"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f14-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "9bcf6bd4837391d3f27b22bca470b4dab4cf9ffee9fe414944ca0fd4498da5d3",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": "tenant-7"
+        }
+      },
+      "oracle_a": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      },
+      "oracle_b": {
+        "flags": {
+          "f": {
+            "enabled": false,
+            "value": "control",
+            "variant": null,
+            "reason": "DEFAULT"
+          }
+        }
+      }
+    },
+    {
+      "id": "f15-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "501e5c1f509580fa76a4b17bcbd40923276f125c05a3af0b8198096c5da5ea2d",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f15-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "1d8afcb33d6a58a7514c010de9e71f729c4be5a556a5d82ea3ec9a8930c732cf",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f15-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "f3a32b43fb01cc50525bec2fd8147f8c1911d7efde51e8f71e56ee3c1bd37137",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f15-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "7558e5ce39ab604c1c464e7e99613d4e4ef607be005691aa5627237e035c6bcf",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f15-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "00eb16eb492abc1b3cbce64dc78d98d94877e6933ed8cd640b5975bd9d3bbec8",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f15-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 1000,
+        "evaluations": 3000
+      },
+      "live_document_sha256": "e6668da6bd780323b5d6cce5581e0c2f64e5819a9fb030f0716efb87836a7fe5",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "id": "f16-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "a3abbef4f90097e10ae1c1dbbf774a423214dd475f69031cfca6deb223e84117",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "ae2d1c1558c227f1afcd293b8a9b3cbb457d0a93eeec811d943899bf03aa182b",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "ad467e3e029472271c5d3ec6ad3ff8a6a1a2b67bc5ca2e09b9b13e26be29a1f3",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "c445c60fd0307661e44bcfa0faf8355cfbef783b5fe874d3afc763c9c4efcadd",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "ce1c67b7183af4df8e6fb54f57cbf29debfc5303bef28b4b6a7ecfb4a51d4c25",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "40ff9e1514f9ddd2457bfa4e5c7ade6f5a2a036dcec2a2cdb5c2dd1448ecdf4a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-06-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "6c975c93821ae7b5ff85599eb0cab95a00ce55078156026684e7382746f0c372",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f16-07-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 5000,
+        "evaluations": 6000
+      },
+      "live_document_sha256": "26fd8f28ac15187dac112d202a53654eef253ed73172c10ec67b917cd70f2fb8",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "t": 0
+        }
+      },
+      "oracle_a": {
+        "raises": "ZeroDivisionError"
+      },
+      "oracle_b": {
+        "raises": "ZeroDivisionError"
+      }
+    },
+    {
+      "id": "f17-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "fad77f6a03f6a9546454d0201a1fe20d17c441f2810df7ae2fb8988a1d5a7641",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f17-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "97ccaee25a4b523167a5dc365f95c5476a20bb47d1cf78ba03c7e099c6dc67dd",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f17-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "2bd3d401ac11483789f986f06de7007140e193107c4a76787974c9bfc2481779",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f17-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 0,
+        "evaluations": 5000
+      },
+      "live_document_sha256": "068300305aa30f49d7d554d4c5dfddb3f022a3bd1ad86b1528f0e28d4d8090ff",
+      "status": "PROVED",
+      "reason": null
+    },
+    {
+      "id": "f18-00-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 700,
+        "variant:control": 300
+      },
+      "live_document_sha256": "4190df4e4630cde9d9b6684e67a17761435da6ce6a1e4fd599839c932510d54a",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "f3068d189ca880b28fc2fcad5cf6a7a9844391aa4b9eccbf0e618c7f7acfc36b",
+      "anchor": "516",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "f3068d189ca880b28fc2fcad5cf6a7a9844391aa4b9eccbf0e618c7f7acfc36b",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "control": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "f3068d189ca880b28fc2fcad5cf6a7a9844391aa4b9eccbf0e618c7f7acfc36b",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "control": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-30"
+      },
+      "certificate": "5294359aa31199899ea90d4a9875cecbd2542349fbc8ab85629b35749600c3f2"
+    },
+    {
+      "id": "f18-01-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 710,
+        "variant:control": 290
+      },
+      "live_document_sha256": "e2d2708d4e2094d9dc89539ce2f2a59981863c9089b8927c0e75983326b6b67d",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "5bd0365df26a7b8d372526c51d2112c60401b29f2e12b07fa6bd505bcd5eca9c",
+      "anchor": "517",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "5bd0365df26a7b8d372526c51d2112c60401b29f2e12b07fa6bd505bcd5eca9c",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 710,
+          "control": 290
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "5bd0365df26a7b8d372526c51d2112c60401b29f2e12b07fa6bd505bcd5eca9c",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 710,
+          "control": 290
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-29"
+      },
+      "certificate": "d80149b2f9e575342dd5b3a001e77fd26c8a340837e6775259329ad4113f933a"
+    },
+    {
+      "id": "f18-02-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 720,
+        "variant:control": 280
+      },
+      "live_document_sha256": "a8cbe92c3d27d411a734426b8a4e30e26f9adb8eab253a9dcc240c5e45eb0aeb",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "897a866d25bd38fb41330ace4eda74fa720b3f3a3839aaf6a7d524d777f2bd32",
+      "anchor": "518",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "897a866d25bd38fb41330ace4eda74fa720b3f3a3839aaf6a7d524d777f2bd32",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 720,
+          "control": 280
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "897a866d25bd38fb41330ace4eda74fa720b3f3a3839aaf6a7d524d777f2bd32",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 720,
+          "control": 280
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-28"
+      },
+      "certificate": "d6f4f44c3f4e759ee70c4e61be6cb9f5e04dc096b9fe5b0582c92be35ef058d2"
+    },
+    {
+      "id": "f18-03-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 730,
+        "variant:control": 270
+      },
+      "live_document_sha256": "d7e1c8fa5829f510a2761366f02e947440c369720e6e5e3eadd0803e78dcc241",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "ec2413b3ca2e96fa28be0fb32e708db4c1cfea90dc8c89cdb21789c9bb52fb5e",
+      "anchor": "519",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "ec2413b3ca2e96fa28be0fb32e708db4c1cfea90dc8c89cdb21789c9bb52fb5e",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 730,
+          "control": 270
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "ec2413b3ca2e96fa28be0fb32e708db4c1cfea90dc8c89cdb21789c9bb52fb5e",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 730,
+          "control": 270
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-27"
+      },
+      "certificate": "d3032b15c0ee33792e7b645c828f3f5e55b5dc33c61909d3f7dd71888605f7f0"
+    },
+    {
+      "id": "f18-04-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 740,
+        "variant:control": 260
+      },
+      "live_document_sha256": "b89ea69bbbd15c42df781642834331c4e00d79e2c1ce0f76858551399d7e22c2",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "22b0d7d8b515cf5e0a1aaf2febad83b5e5d12ed0a5303f2ee7cdaccbe2092ccf",
+      "anchor": "520",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "22b0d7d8b515cf5e0a1aaf2febad83b5e5d12ed0a5303f2ee7cdaccbe2092ccf",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 740,
+          "control": 260
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "22b0d7d8b515cf5e0a1aaf2febad83b5e5d12ed0a5303f2ee7cdaccbe2092ccf",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 740,
+          "control": 260
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-26"
+      },
+      "certificate": "bd8c67347c616b6d564582f3ee92b35210cc1e32dff0f5a3034483dbafd67308"
+    },
+    {
+      "id": "f18-05-fault",
+      "mutant": true,
+      "bounded_engine": {
+        "violations": 2,
+        "evaluations": 1000,
+        "denominator": 1000,
+        "variant:blue": 750,
+        "variant:control": 250
+      },
+      "live_document_sha256": "16f5cbdb43a12c1798305b3050eadc589fc72cfaf8df9be13c64efc5b1deae89",
+      "status": "VIOLATED",
+      "reason": null,
+      "oracle_b_attempted": true,
+      "pool_size": 1000,
+      "pool_sha256": "ea782bd6e5d5e0fb04dacb2228ffa0253362e43f608be1fa116203da6c57d796",
+      "anchor": "521",
+      "weights": {
+        "blue": "100"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "ea782bd6e5d5e0fb04dacb2228ffa0253362e43f608be1fa116203da6c57d796",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 750,
+          "control": 250
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "ea782bd6e5d5e0fb04dacb2228ffa0253362e43f608be1fa116203da6c57d796",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 750,
+          "control": 250
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "-25"
+      },
+      "certificate": "76d2577e62faecaccb717d6c3b2f2bcbbedad3fc7765a3dbb5c1a3329f9ff39d"
+    }
+  ]
+}

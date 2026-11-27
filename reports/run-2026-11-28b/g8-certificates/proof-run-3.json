@@ -1,0 +1,11 @@
+{
+  "certificate": "42eae9a98acc3b0bdb8ee05a9c627956372a297ee50b0a3c903a113fe0e89016",
+  "invariants": [
+    {
+      "confirmation_seconds": 0.013185382999836293,
+      "id": "m2-admin-panel-staff-only",
+      "path": "api",
+      "verification_seconds": 0.016008810999665002
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "compose_down": true,
+  "configurations": 50,
+  "detail": "fetch environment document: HTTP 500; validation fields []",
+  "disagreements": [],
+  "elapsed_seconds": 189.625,
+  "engine": "11.1.2",
+  "error": "RuntimeError",
+  "evaluations": 2500,
+  "flagsmith": "2.295.2",
+  "frames": [
+    {
+      "file": "run_g2_live.py",
+      "function": "run",
+      "line": 261
+    },
+    {
+      "file": "run_g2_live.py",
+      "function": "measure",
+      "line": 129
+    },
+    {
+      "file": "run_g2_live.py",
+      "function": "request_json",
+      "line": 82
+    }
+  ],
+  "outcomes": {
+    "agree": 2500
+  },
+  "port": 52394,
+  "project": "flagsmith-witness-g2-e23ecb754a",
+  "required_configurations": 200,
+  "required_evaluations": 10000,
+  "runtime": {
+    "CACHE_ENVIRONMENT_DOCUMENT_SECONDS": 0,
+    "CACHE_FLAGS_SECONDS": 0,
+    "CONN_MAX_AGE": 0,
+    "DJANGO_DB_CONN_MAX_AGE": 0,
+    "GET_IDENTITIES_ENDPOINT_CACHE_SECONDS": 0
+  },
+  "sdk": "6.7.0",
+  "status": "INCOMPLETE"
+}

@@ -572,6 +572,7 @@ The result goes through scalar normalization (§6.1). The empty property is neve
   Pr[P wins | τ] is computed exactly, as a rational, by enumerating the finite grid of site-interval cells induced by the precedence chain.
 - **Quantifying over τ.** Partition trait space by the truth values of the trait literals in the relevant guards. Enumerate the satisfiable cells with AllSAT over those literals, and compute m_v exactly in each cell. There is a violation if any cell has |m_v − w_v| > t for some variant v.
 - Track raising cells separately as L18. They furnish no variant values for the split comparison.
+- Confirm a split or EXP-3 candidate with the fixed two-oracle pool protocol in ORRERY_SPEC §7.3.1.
 - **Cost** grows exponentially with the number of relevant trait literals `[unmeasured]`; slicing (§8.7) keeps it small for typical experiments.
 - A `$.`-named trait is part of τ. Where τ sets `$.identity.key`, a split on that property reads τ's value and no longer varies with the identity key. §8.8 sets the order of the search.
 

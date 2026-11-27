@@ -1,0 +1,31 @@
+{
+  "projects": [
+    {
+      "running": 0,
+      "name": "flagsmith-witness-m2-b",
+      "retained_volumes": [
+        "flagsmith-witness-m2-b_pgdata"
+      ],
+      "existing": 0,
+      "port": 18129
+    },
+    {
+      "running": 0,
+      "name": "flagsmith-witness-wp12-b",
+      "retained_volumes": [
+        "flagsmith-witness-wp12-b_pgdata"
+      ],
+      "existing": 0,
+      "port": 18128
+    }
+  ],
+  "other_running_containers": [
+    "switchyard-quarantine-1",
+    "switchyard-broker-1",
+    "switchyard-notary-1",
+    "switchyard-verifier-1",
+    "switchyard-policy-1",
+    "switchyard-bank-1",
+    "switchyard-erp-1"
+  ]
+}

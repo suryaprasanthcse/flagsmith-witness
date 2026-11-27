@@ -1,0 +1,35 @@
+{
+  "generator": "wp06-conditions-1",
+  "seed": 20261127,
+  "cases": 10000,
+  "compared": 10000,
+  "agree": 10000,
+  "disagree": 0,
+  "refused": 0,
+  "refusals": {},
+  "engine_raises": {
+    "AttributeError": 19,
+    "KeyError": 162
+  },
+  "operator_counts": {
+    "EQUAL": 910,
+    "NOT_EQUAL": 909,
+    "GREATER_THAN": 909,
+    "GREATER_THAN_INCLUSIVE": 909,
+    "LESS_THAN": 909,
+    "LESS_THAN_INCLUSIVE": 909,
+    "CONTAINS": 909,
+    "NOT_CONTAINS": 909,
+    "IN": 909,
+    "IS_SET": 909,
+    "IS_NOT_SET": 909
+  },
+  "abstract_string_constant_cases": 150,
+  "L17_cases": 199,
+  "corpus_sha256": "92ac23de91d3d1cd26919751040a40e7b5ff304fb9c954d52d6f5460ab982639",
+  "engine_version": "11.1.2",
+  "sdk_version": "6.7.0",
+  "z3_version": "4.15.4",
+  "seconds": 5.759,
+  "regressions": []
+}

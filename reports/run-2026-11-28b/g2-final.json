@@ -1,0 +1,492 @@
+{
+  "compose_down": true,
+  "configurations": 200,
+  "connection_samples": [
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 7
+        }
+      ],
+      "configurations": 0,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 10
+        }
+      ],
+      "configurations": 10,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 8
+        }
+      ],
+      "configurations": 20,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 9
+        }
+      ],
+      "configurations": 30,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 9
+        }
+      ],
+      "configurations": 40,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 11
+        }
+      ],
+      "configurations": 50,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 9
+        }
+      ],
+      "configurations": 60,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 9
+        }
+      ],
+      "configurations": 70,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 11
+        }
+      ],
+      "configurations": 80,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 8
+        }
+      ],
+      "configurations": 90,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 8
+        }
+      ],
+      "configurations": 100,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 9
+        }
+      ],
+      "configurations": 110,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 7
+        }
+      ],
+      "configurations": 120,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 7
+        }
+      ],
+      "configurations": 130,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 12
+        }
+      ],
+      "configurations": 140,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 8,
+          "total": 10
+        }
+      ],
+      "configurations": 150,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 8
+        }
+      ],
+      "configurations": 160,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 7
+        }
+      ],
+      "configurations": 170,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 9
+        }
+      ],
+      "configurations": 180,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 11
+        }
+      ],
+      "configurations": 190,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 7,
+          "total": 7
+        }
+      ],
+      "configurations": 200,
+      "limit": 100
+    },
+    {
+      "clients": [
+        {
+          "application_name": "psql",
+          "idle": 0,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-api",
+          "idle": 1,
+          "total": 1
+        },
+        {
+          "application_name": "witness-g2-task-processor",
+          "idle": 9,
+          "total": 12
+        }
+      ],
+      "configurations": 200,
+      "limit": 100
+    }
+  ],
+  "disagreements": [],
+  "elapsed_seconds": 551.172,
+  "engine": "11.1.2",
+  "evaluations": 10000,
+  "flagsmith": "2.295.2",
+  "log_markers": {},
+  "outcomes": {
+    "agree": 10000
+  },
+  "port": 64475,
+  "project": "flagsmith-witness-g2-93e5e030f8",
+  "required_configurations": 200,
+  "required_evaluations": 10000,
+  "runtime": {
+    "CACHE_ENVIRONMENT_DOCUMENT_SECONDS": 0,
+    "CACHE_FLAGS_SECONDS": 0,
+    "CONN_MAX_AGE": 0,
+    "DJANGO_DB_CONN_MAX_AGE": 0,
+    "GET_IDENTITIES_ENDPOINT_CACHE_SECONDS": 0
+  },
+  "sdk": "6.7.0",
+  "status": "PASS",
+  "task_processor_conn_max_age": 0,
+  "task_thread_cleanup": true
+}

@@ -1,0 +1,115 @@
+{
+  "compose_down": true,
+  "configurations": 101,
+  "database_connections": {
+    "all_backends": 104,
+    "idle": 96,
+    "limit": 100
+  },
+  "detail": "delete environment: HTTP 500; validation fields []",
+  "disagreements": [
+    {
+      "configuration": 100,
+      "constant": "10",
+      "operator": "GREATER_THAN",
+      "oracle_a": {
+        "flag": null,
+        "http_status": 500
+      },
+      "oracle_e": {
+        "flag": {
+          "enabled": false,
+          "reason": "DEFAULT",
+          "value": "default",
+          "variant": null
+        },
+        "raises": null
+      },
+      "witness": {
+        "identifier": "g2-100-person-06",
+        "traits": {}
+      }
+    },
+    {
+      "configuration": 100,
+      "constant": "10",
+      "operator": "GREATER_THAN",
+      "oracle_a": {
+        "flag": null,
+        "http_status": 500
+      },
+      "oracle_e": {
+        "flag": {
+          "enabled": true,
+          "reason": "TARGETING_MATCH",
+          "value": "cohort-100",
+          "variant": null
+        },
+        "raises": null
+      },
+      "witness": {
+        "identifier": "g2-100-person-11",
+        "traits": {
+          "audience": 100
+        }
+      }
+    }
+  ],
+  "document_setup_errors": [],
+  "elapsed_seconds": 330.047,
+  "engine": "11.1.2",
+  "error": "ResponseError",
+  "evaluations": 5050,
+  "flagsmith": "2.295.2",
+  "frames": [
+    {
+      "file": "run_g2_live.py",
+      "function": "run",
+      "line": 329
+    },
+    {
+      "file": "run_g2_live.py",
+      "function": "measure",
+      "line": 193
+    },
+    {
+      "file": "run_g2_live.py",
+      "function": "admin",
+      "line": 123
+    },
+    {
+      "file": "run_g2_live.py",
+      "function": "request_json",
+      "line": 88
+    }
+  ],
+  "log_markers": {
+    "internal server error": 38,
+    "operationalerror": 151,
+    "too many clients": 296
+  },
+  "outcomes": {
+    "agree": 5033,
+    "unexplained": 17
+  },
+  "port": 49957,
+  "project": "flagsmith-witness-g2-e23ecb754a",
+  "required_configurations": 200,
+  "required_evaluations": 10000,
+  "resumed_from": {
+    "configurations": 50,
+    "evaluations": 2500,
+    "setup_error": "fetch environment document: HTTP 500; validation fields []",
+    "status": "INCOMPLETE"
+  },
+  "runtime": {
+    "CACHE_ENVIRONMENT_DOCUMENT_SECONDS": 0,
+    "CACHE_FLAGS_SECONDS": 0,
+    "CONN_MAX_AGE": 0,
+    "DJANGO_DB_CONN_MAX_AGE": 0,
+    "GET_IDENTITIES_ENDPOINT_CACHE_SECONDS": 0
+  },
+  "sdk": "6.7.0",
+  "status": "INCOMPLETE",
+  "task_processor_conn_max_age": 0
+}

@@ -26,3 +26,10 @@ provides typed trait inputs, identity hash sites, and selected flag outputs.
 python -m orrery.run_condition_smoke --extended --output reports/wp07/g1-extended.json
 python -m orrery.run_environment_smoke --output reports/wp08/g1-smoke.json
 ```
+
+WP09 parses the invariant expressions independently of Flagsmith conditions.
+`queries.check` accepts one invariant record and a path-specific theory.
+A satisfiable counterexample is a candidate for confirmation. The split
+queries use rational bucket counts and state the independence assumption
+in their findings. `queries.diff`, `queries.mine` and
+`queries.experiment_checks` reuse the same symbolic outputs.

@@ -63,7 +63,7 @@ def _decide(findings, environment, mode, warnings):
         policy = finding.get("invariant") or {}
         if status == "PROVED":
             continue
-        if status == "VIOLATED":
+        if status in ("CANDIDATE", "VIOLATED"):
             witness = finding.get("witness")
             if not isinstance(witness, dict) or not isinstance(witness.get("identifier"), str):
                 warnings.add("witness_unconfirmed")

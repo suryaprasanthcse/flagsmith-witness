@@ -77,6 +77,7 @@ class FlagFormula:
     choices: tuple
     selected: z3.ArithRef
     issue: z3.SeqRef
+    sources: tuple[str | None, ...]
 
     @cached_property
     def enabled(self):
@@ -266,11 +267,13 @@ class EnvironmentTheory:
     def _encode_flag(self, name):
         feature = self.compiled.features[name]
         choices = []
+        sources = []
 
-        def payload(program):
+        def payload(program, source=None):
             start = len(choices)
             choices.append(program.default)
             choices.extend(flag for _, _, flag in program.variants)
+            sources.extend([source] * (len(choices) - start))
             bucket = self.symbols.bucket(program.key) if program.variants else z3.IntVal(0)
             return program.encode(iter(range(start, len(choices))), bucket)
 
@@ -285,13 +288,13 @@ class EnvironmentTheory:
             has_target = z3.Or(*(self.symbols.identifier == string_term(identifier) for identifier, _ in identity_payloads))
             ordinary = z3.If(has_target, payload(replace(default, default=replace(default.default, reason="DEFAULT"))), ordinary)
         for key, candidate in reversed(feature.overrides):
-            ordinary = z3.If(self._segment(key).matched, payload(candidate), ordinary)
+            ordinary = z3.If(self._segment(key).matched, payload(candidate, key), ordinary)
         for identifier, candidate in identity_payloads:
             applies = z3.And(self.symbols.identifier == string_term(identifier), self.identity.matched)
-            ordinary = z3.If(applies, payload(candidate), ordinary)
+            ordinary = z3.If(applies, payload(candidate, IDENTITY_SEGMENT), ordinary)
         if identity_payloads:
             issues.append(self.identity.issue)
-        result = FlagFormula(tuple(choices), ordinary, _first_issue(issues))
+        result = FlagFormula(tuple(choices), ordinary, _first_issue(issues), tuple(sources))
         self.flags[name] = result
         return result
 

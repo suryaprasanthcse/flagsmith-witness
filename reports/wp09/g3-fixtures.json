@@ -1,0 +1,71 @@
+{
+  "evaluations": 49000,
+  "fixtures": [
+    {
+      "fixture": "staff-only",
+      "evaluations": 8000,
+      "enumerated_violations": 0,
+      "status": "PROVED",
+      "reason": null,
+      "candidate_replays": null,
+      "lint_count": 0
+    },
+    {
+      "fixture": "returns-disabled",
+      "evaluations": 8000,
+      "enumerated_violations": 1000,
+      "status": "CANDIDATE",
+      "reason": null,
+      "candidate_replays": true,
+      "lint_count": 0
+    },
+    {
+      "fixture": "guest-exclusion",
+      "evaluations": 8000,
+      "enumerated_violations": 0,
+      "status": "PROVED",
+      "reason": null,
+      "candidate_replays": null,
+      "lint_count": 0
+    },
+    {
+      "fixture": "staff-exclusion",
+      "evaluations": 8000,
+      "enumerated_violations": 1000,
+      "status": "CANDIDATE",
+      "reason": null,
+      "candidate_replays": true,
+      "lint_count": 0
+    },
+    {
+      "fixture": "raises-always",
+      "evaluations": 8000,
+      "enumerated_violations": 7000,
+      "status": "CANDIDATE",
+      "reason": null,
+      "candidate_replays": true,
+      "lint_count": 0
+    },
+    {
+      "fixture": "raises-lint",
+      "evaluations": 8000,
+      "enumerated_violations": 0,
+      "status": "PROVED",
+      "reason": null,
+      "candidate_replays": null,
+      "lint_count": 1
+    },
+    {
+      "fixture": "50-50-split",
+      "evaluations": 1000,
+      "bins": 1000,
+      "status": "PROVED",
+      "observed_variant_counts": {
+        "blue": 500,
+        "control": 500
+      }
+    }
+  ],
+  "contradictions": [],
+  "identifier_pool": 1000
+}

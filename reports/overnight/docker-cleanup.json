@@ -1,0 +1,17 @@
+{
+  "project": "flagsmith-witness-overnight-20261127",
+  "running_project_containers": 0,
+  "all_project_containers": 0,
+  "retained_project_volumes": [
+    "flagsmith-witness-overnight-20261127_pgdata"
+  ],
+  "remaining_running_containers": [
+    "switchyard-quarantine-1",
+    "switchyard-broker-1",
+    "switchyard-notary-1",
+    "switchyard-verifier-1",
+    "switchyard-policy-1",
+    "switchyard-bank-1",
+    "switchyard-erp-1"
+  ]
+}

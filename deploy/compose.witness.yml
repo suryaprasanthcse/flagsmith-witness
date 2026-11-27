@@ -1,0 +1,20 @@
+x-witness-image: &witness-image witness-gate-flagsmith:2.295.2
+
+services:
+  migrate-db:
+    image: *witness-image
+  flagsmith:
+    image: *witness-image
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.witness
+    environment:
+      WITNESS_GATE: ${WITNESS_GATE:-enabled}
+      WITNESS_VERIFY_URL: ${WITNESS_VERIFY_URL:-http://witness:8765/verify}
+      WITNESS_VERIFIER: ${WITNESS_VERIFIER:-}
+      WITNESS_GATE_TIMEOUT: ${WITNESS_GATE_TIMEOUT:-3}
+      WITNESS_POLICIES: ${WITNESS_POLICIES:-}
+      CACHE_ENVIRONMENT_SEGMENTS_SECONDS: '0'
+      CACHE_PROJECT_SEGMENTS_SECONDS: '0'
+  flagsmith-task-processor:
+    image: *witness-image

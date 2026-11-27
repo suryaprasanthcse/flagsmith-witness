@@ -15,6 +15,7 @@ IMAGE = "witness-s2-flagsmith:2.295.2"
 OUTPUT = ROOT / "reports" / "s2"
 FIXTURE = ROOT / "runs" / "s2-fixture.json"
 MIDDLEWARE = "witness_s2.middleware.DenyWrites"
+SETTINGS_MODULE = "witness_s2.settings"
 ADMIN_EMAIL = "s2-admin@example.invalid"
 COMPOSE = [
     "docker", "compose", "--project-name", PROJECT, "--env-file", ".env",
@@ -70,7 +71,7 @@ def request(method, path, body=None, *, admin=False, sdk=False):
             parsed = json.loads(raw)
         except ValueError:
             parsed = raw
-        return {"status": response.status, "body": parsed}
+        return {"status": response.status, "body": parsed, "witness_warning": response.getheader("X-Witness-Warnings")}
     finally:
         connection.close()
 
@@ -104,7 +105,7 @@ def prepare(selected_port):
     health = request("GET", "/api/v1/environment-document/", sdk=True)
     admin = request("GET", fixture["cases"][0]["path"], admin=True)
     passed = (
-        public["settings_module"] == "witness_s2.settings"
+        public["settings_module"] == SETTINGS_MODULE
         and public["versioning_v2"]
         and middleware.index(MIDDLEWARE) == middleware.index(
             "django.contrib.auth.middleware.AuthenticationMiddleware"

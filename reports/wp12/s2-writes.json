@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "case": "segment-edit",
+      "code": "witness_violation",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "deny",
+      "http": 409,
+      "oracle_a_and_b_agree": true,
+      "passed": true,
+      "seconds": 0.641,
+      "warning": null
+    },
+    {
+      "case": "override-add",
+      "code": "witness_violation",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "deny",
+      "http": 409,
+      "oracle_a_and_b_agree": true,
+      "passed": true,
+      "seconds": 0.75,
+      "warning": null
+    },
+    {
+      "case": "override-reorder",
+      "code": "witness_violation",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "deny",
+      "http": 409,
+      "oracle_a_and_b_agree": true,
+      "passed": true,
+      "seconds": 0.563,
+      "warning": null
+    },
+    {
+      "case": "weight-change",
+      "code": "witness_violation",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "deny",
+      "http": 409,
+      "oracle_a_and_b_agree": true,
+      "passed": true,
+      "seconds": 0.703,
+      "warning": null
+    },
+    {
+      "case": "publish",
+      "code": "witness_violation",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "deny",
+      "http": 409,
+      "oracle_a_and_b_agree": true,
+      "passed": true,
+      "seconds": 0.547,
+      "warning": null
+    },
+    {
+      "case": "segment-edit",
+      "code": "witness_unavailable",
+      "configuration_or_audit_changed": false,
+      "expected_http": 503,
+      "fixture_verdict": "timeout",
+      "http": 503,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 3.14,
+      "warning": null
+    },
+    {
+      "case": "segment-edit",
+      "code": "witness_unknown",
+      "configuration_or_audit_changed": false,
+      "expected_http": 409,
+      "fixture_verdict": "block-unknown",
+      "http": 409,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 0.125,
+      "warning": null
+    },
+    {
+      "case": "segment-edit",
+      "code": null,
+      "configuration_or_audit_changed": true,
+      "expected_http": 200,
+      "fixture_verdict": "diverge",
+      "http": 200,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 0.61,
+      "warning": "witness_divergent"
+    },
+    {
+      "case": "segment-edit",
+      "code": null,
+      "configuration_or_audit_changed": true,
+      "expected_http": 200,
+      "fixture_verdict": "deny",
+      "http": 200,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 0.578,
+      "warning": "witness_violation"
+    },
+    {
+      "case": "segment-edit",
+      "code": null,
+      "configuration_or_audit_changed": true,
+      "expected_http": 200,
+      "fixture_verdict": "deny",
+      "http": 200,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 0.078,
+      "warning": null
+    },
+    {
+      "case": "segment-edit",
+      "code": null,
+      "configuration_or_audit_changed": true,
+      "expected_http": 200,
+      "fixture_verdict": "allow",
+      "http": 200,
+      "oracle_a_and_b_agree": false,
+      "passed": true,
+      "seconds": 0.141,
+      "warning": null
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 WITNESS is a Toggle Wars project for self-hosted open-source Flagsmith. The pre-event planning notes are in [docs/MASTER_BLUEPRINT.md](docs/MASTER_BLUEPRINT.md), [docs/COMPILER_PIPELINE.md](docs/COMPILER_PIPELINE.md), and [docs/ORRERY_SPEC.md](docs/ORRERY_SPEC.md).
 
+Run the full test suite from the repository root with `.\.venv\Scripts\python.exe -m pytest` in the shared environment.
+
 ## Start the local demo
 
 With Docker Compose and Python 3.12 installed, run this PowerShell command from a clean checkout.

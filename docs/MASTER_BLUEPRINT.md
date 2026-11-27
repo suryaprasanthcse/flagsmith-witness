@@ -328,6 +328,8 @@ Every query records an evaluation that raises with the outcome `raises`, its exc
 | `observed` | Per relevant feature: enabled, value, variant and reason, from Oracle A and from Oracle B; for `raises`, the exception class or HTTP status from each |
 | `region` | A human-readable summary of the violating identities, e.g. "email matches `.*@acme\.com` and does not end with `@acme.com`" (COMPILER_PIPELINE.md §10.2) |
 | `certificate` | Certificate id |
+| `proof_certificate` | Canonical certificate contents for the confirmed denial (§6.5) |
+| `proof_run` | Companion measurements for the invariant and oracle confirmation |
 | `mode` | The environment's mode at decision time |
 
 The stock dashboard showed a generic error toast in S2. D1 uses the sidecar's notification channel to show the structured denial details after rollback. The demo shows the notification beside the dashboard. [S2 screenshot](../reports/s2/dashboard-409.png) · [S2 response body](../reports/s2/dashboard.json)
@@ -394,10 +396,16 @@ A version scheduled for the future (`live_from`) is verified as if it were live,
 | Versions | WITNESS, Flagsmith, flagsmith-flag-engine and Z3 versions; encoding version |
 | Inputs | SHA-256 of each canonical environment document; hash of the invariant set |
 | Solver settings | Random seed, timeouts, abstraction set in use |
-| Per invariant | Verdict, timing, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name), outcome `raises` with the exception class where it applies |
+| Per invariant | Verdict, abstractions involved, assumptions (`trusted_traits`), witness with its label and both confirmation records (VIOLATED), unsat-core summary (PROVED), reason (UNKNOWN; refusals by name), outcome `raises` with the exception class where it applies |
 | Replay | The command and inputs needed to recompute the certificate |
 
 Certificates use canonical ordering and fixed seeds, so the same inputs give byte-identical output (gate G8).
+Compute the ID from the canonical JSON contents with the ID field omitted.
+Record measured per-invariant wall-clock latency in a companion run report keyed
+by the certificate ID. The admission response exposes the confirmed denial's
+certificate and companion measurements as separate objects. To replay that
+certificate, rerun the protected write against the before snapshot identified
+by its hash, using the same invariant set and settings.
 
 ---
 

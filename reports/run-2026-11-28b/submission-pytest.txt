@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\myspace\hacckathons\flagsmith-witness\.worktrees\submission
+configfile: pytest.ini
+testpaths: compiler, orrery
+collected 310 items
+
+compiler\tests\test_canonical.py ...............                         [  4%]
+compiler\tests\test_conditions.py ..................                     [ 10%]
+compiler\tests\test_environment.py ........                              [ 13%]
+compiler\tests\test_extended_conditions.py ............................. [ 22%]
+.......                                                                  [ 24%]
+compiler\tests\test_extractor.py ..........                              [ 28%]
+compiler\tests\test_ir.py ..                                             [ 28%]
+compiler\tests\test_queries.py ......                                    [ 30%]
+orrery\reference\tests\test_evaluator.py ............................... [ 40%]
+.....................                                                    [ 47%]
+orrery\reference\tests\test_findings.py .......................          [ 54%]
+orrery\reference\tests\test_operators.py ............................... [ 64%]
+..................................................................       [ 86%]
+orrery\reference\tests\test_random_parity.py ..                          [ 86%]
+orrery\reference\tests\test_s1_parity.py ......                          [ 88%]
+orrery\test_aggregate.py ....                                            [ 90%]
+orrery\test_confirmation.py .....                                        [ 91%]
+orrery\test_grammar.py ...                                               [ 92%]
+orrery\test_harness.py ............                                      [ 96%]
+orrery\test_synthesis.py ...........                                     [100%]
+
+============================= 310 passed in 9.19s =============================

@@ -4,10 +4,59 @@ WITNESS is a Toggle Wars project for self-hosted open-source Flagsmith. The pre-
 
 Run the full test suite from the repository root with `.\.venv\Scripts\python.exe -m pytest` in the shared environment.
 
-For this submission, a cycle in the environment's flag dependency graph yields
-UNKNOWN with reason `circular-flag-dependency`. The admission gate follows the
-invariant's existing UNKNOWN policy. Full cycle evaluation is deferred until
-after the hackathon. [Compiler scope](docs/COMPILER_PIPELINE.md#713-flag-dependencies)
+## Hackathon submission
+
+WITNESS checks proposed changes to self-hosted Flagsmith targeting rules against
+feature flag invariants. It uses Z3 to find a concrete identity that violates a
+policy and replays that identity through the SDK engine and the live API
+evaluator in the pending write transaction. If both confirm a violation in
+enforcing mode, the gate rejects the write and rolls it back.
+
+### M2 demo
+
+With Python 3.12 or newer and Docker Compose available, run this command from
+the repository root.
+
+```powershell
+python examples/demo_m2.py
+```
+
+The demo proposes a segment edit that would enable `admin_panel` for an
+identity whose `role` is `"contractor"`. The request returns HTTP 409 with
+the witness, both oracle observations and a canonical proof certificate.
+The demo checks that the write rolled back and a new evaluation still returns
+the disabled flag. Under `runs/`, it writes the certificate, a companion
+timing report and the protected write payload. It shuts down its isolated
+Compose project and retains the database volume. Add `--replays 3` to repeat
+the denial and compare the three certificates byte for byte.
+
+### Measured gates
+
+| Gate | Result |
+|---|---|
+| G1 baseline | 1,000,000 generated, 998,942 compared, 1,058 refused, 0 disagreements. Sixteen reachable cells fell below the 1,000-observation coverage target. [Evidence](reports/run-2026-11-28b/g1-baseline.json) |
+| G1 directed coverage | Passed. 1,000,000 generated, 999,417 compared, 583 refused, 0 disagreements. Every reachable cell met the 1,000-observation coverage target. [Evidence](reports/run-2026-11-28b/g1-directed.json) |
+| G2 live API | Passed. All 10,000 SDK and transient HTTP results agreed across 200 configurations. [Evidence](reports/run-2026-11-28b/g2-final.json) |
+| G4 planted faults | Failed. Both oracles confirmed 151 of 172 violating faults (87.79% recall against a 98% target), with 0 false VIOLATED results. The verifier proved 42 of 50 clean controls. [Evidence](reports/run-2026-11-28b/g4-live.json) |
+| G7 isolated proof latency | Passed. Proof p95 was 0.379 seconds across 160 invariants against a 1.5-second limit. All 41 HTTP confirmations agreed. [Evidence](reports/run-2026-11-28b/g7-isolated.json) |
+| G8 certificate equality | Passed. Three live HTTP 409 denials emitted byte-identical 1,726-byte certificates and rolled back across all 51 compared tables. [Evidence](reports/run-2026-11-28b/g8-live.json) |
+
+### Scope
+
+- The M2 policy covers string-valued roles. Missing and non-string roles are
+  outside this demo's policy scope.
+- A cycle in the environment's flag dependency graph yields UNKNOWN with reason
+  `circular-flag-dependency`. The admission gate follows the invariant's
+  UNKNOWN policy. Full cycle evaluation is deferred until after the hackathon.
+  [Compiler scope](docs/COMPILER_PIPELINE.md#713-flag-dependencies)
+- Aggregate confirmation for `split` and EXP-3 checks a reproducible pool
+  of 1,000 identities using a fixed denominator rule and tolerance. The
+  observations cover that pool. [Aggregate gate](reports/aggregate-confirmation/gate.json)
+- G3 beyond the seven bounded fixtures, G5 beyond the tested confirmations,
+  and G6 beyond the S2 demo writes are [unmeasured].
+
+The run reports record the measured release gate results.
+[Continuation](reports/RUN_2026-11-28b.md) · [Previous run](reports/RUN_2026-11-28.md)
 
 ## Start the local demo
 

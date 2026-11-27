@@ -76,7 +76,7 @@ def request(method, path, body=None, *, admin=False, sdk=False):
         connection.close()
 
 
-def prepare(selected_port):
+def prepare(selected_port, *, wait_timeout=300):
     if FIXTURE.exists():
         raise SystemExit("S2 fixture already exists. Run the remaining checks against that fixture.")
     values = read_env() if ENV_FILE.exists() else {}
@@ -87,7 +87,7 @@ def prepare(selected_port):
     write_env(values)
 
     compose("build", "flagsmith", timeout=300)
-    compose("up", "-d", "--wait", "--wait-timeout", "300", timeout=330)
+    compose("up", "-d", "--wait", "--wait-timeout", str(wait_timeout), timeout=wait_timeout + 30)
     # Measure queued rows before a worker can claim, update, or delete them.
     compose("stop", "flagsmith-task-processor", timeout=30)
     seed = Path(__file__).with_name("s2_seed.py").read_text(encoding="utf-8")

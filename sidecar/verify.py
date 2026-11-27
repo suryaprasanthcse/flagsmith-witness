@@ -9,7 +9,8 @@ import z3
 from compiler.canonical import canonical_hash
 from compiler.environment import Flag, Result, compile_environment
 from compiler.operands import normalize, string_term
-from orrery.confirmation import confirm, local_oracle
+from orrery.aggregate import Pool, Replay, compare as compare_pools, make_pool, replay
+from orrery.confirmation import Observation, confirm, local_oracle
 
 
 def _atoms(expression):
@@ -43,11 +44,8 @@ def _verify_rule(compiled, document, invariant, before_hash, after_hash, path):
     from compiler.invariants import evaluate, parse
     from compiler.queries import check
 
-    if invariant["kind"] == "split":
-        finding = check(compiled.theory, invariant)
-        return {"invariant": invariant, "path": path,
-                "status": "UNKNOWN" if finding.status == "CANDIDATE" else finding.status,
-                "reason": "aggregate confirmation pending" if finding.status == "CANDIDATE" else finding.reason}
+    if invariant["kind"] in ("split", "EXP-3"):
+        return _aggregate_rule(compiled, document, invariant, path)
     within, expression = parse(invariant.get("within")), parse(invariant["expr"])
     atoms = tuple(_atoms(within)) + tuple(_atoms(expression))
     names = {atom.name for atom in atoms if atom.subject in ("enabled", "value", "variant")}
@@ -106,7 +104,62 @@ def _verify_rule(compiled, document, invariant, before_hash, after_hash, path):
     return verdict
 
 
+def _aggregate_rule(compiled, document, invariant, path):
+    from compiler.invariants import encode, parse
+    from compiler.queries import _experiment_terms, check, split
+
+    theory = compiled.theory
+    verdict = {"invariant": invariant, "path": path}
+    if invariant.get("environments") and not {compiled.environment.name, compiled.environment.key}.intersection(invariant["environments"]):
+        return {**verdict, "status": "OUT_OF_SCOPE"}
+    annotation = None
+    if invariant["kind"] == "EXP-3":
+        annotation = next((item for item in compiled.environment.experiments if item.id == invariant["experiment_id"]), None)
+        if annotation is None:
+            return {**verdict, "status": "UNKNOWN", "reason": "experiment annotation unavailable"}
+        feature = annotation.feature
+        weights = {variant.key: variant.weight for variant in annotation.override.payload.variants if variant.key is not None}
+        tolerance = invariant.get("tolerance", 0.5)
+        _, _, winning, _ = _experiment_terms(theory, annotation)
+        scope = encode(parse(invariant.get("within")), theory)
+        finding = split(theory, feature, weights, tolerance, scope, denominator=winning,
+                        trusted=invariant.get("trusted_traits", False))
+    else:
+        data = invariant["split"]
+        feature, weights, tolerance = data["feature"], data["weights"], data["tolerance"]
+        finding = check(theory, invariant)
+    if finding.status != "CANDIDATE":
+        return {**verdict, "status": finding.status, "reason": finding.reason}
+    try:
+        pool = make_pool(compiled.environment, feature, finding.details["traits"], weights, tolerance,
+                         path=path, within=invariant.get("within"), experiment=annotation)
+    except (StopIteration, ValueError):
+        return {**verdict, "status": "UNKNOWN", "reason": "aggregate pool unavailable"}
+    first = replay(pool, local_oracle(document))
+    if first.reason:
+        return {**verdict, "status": "UNKNOWN", "reason": first.reason}
+    return {
+        **verdict, "status": "AGGREGATE", "aggregate": {"pool": asdict(pool), "first": asdict(first)},
+        "witness": {"pool_sha256": pool.sha256, "size": len(pool.identifiers), "traits": pool.traits},
+        "region": invariant.get("within") or "Aggregate confirmation pool",
+    }
+
+
+def _finish_aggregate(wire):
+    pool = Pool(**wire["pool"])
+    first = Replay(wire["first"]["pool_sha256"], tuple(tuple(row) for row in wire["first"]["rows"]),
+                   wire["first"].get("reason"))
+    records = iter(wire["oracle_b"])
+    second = replay(pool, lambda _: Observation(**next(records, {})))
+    finding = compare_pools(pool, first, second)
+    if finding["status"] == "VIOLATED":
+        finding["certificate"] = hashlib.sha256(json.dumps(finding, sort_keys=True).encode()).hexdigest()
+    return {"aggregate": finding}
+
+
 def verify(payload, invariants):
+    if "aggregate_replay" in payload:
+        return _finish_aggregate(payload["aggregate_replay"])
     after = payload["after"]
     before_hash, after_hash = canonical_hash(payload["before"]), canonical_hash(after)
     verdicts = []

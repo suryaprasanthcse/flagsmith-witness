@@ -12,7 +12,7 @@ from django.utils.module_loading import import_string
 
 from compiler.extractor import extract_in_transaction
 
-from .oracles import confirm, mode_for
+from .oracles import aggregate_observations, confirm, mode_for
 from .scope import affected_environments, authenticated_write
 
 _LOCK_NAMESPACE = 0x5749544E
@@ -57,11 +57,36 @@ def _failure(code, environment, mode, warnings):
     return _deny(code, 503, environment, mode)
 
 
-def _decide(findings, environment, mode, warnings):
+def _finish_aggregate(finding, environment, deadline):
+    wire = finding["aggregate"]
+    pool = wire["pool"]
+    try:
+        batch = aggregate_observations(environment, pool["identifiers"], pool["traits"], deadline)
+        remaining = deadline - monotonic()
+        if batch["reason"] or remaining <= 0:
+            return {**finding, "status": "UNKNOWN", "reason": batch["reason"] or "aggregate deadline"}
+        answer = _verify({"aggregate_replay": {**wire, "oracle_b": batch["observations"]}}, remaining)["aggregate"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {**finding, "status": "UNKNOWN", "reason": "aggregate oracle unavailable"}
+    if monotonic() >= deadline or answer.get("pool_sha256") != wire["first"]["pool_sha256"]:
+        return {**finding, "status": "UNKNOWN", "reason": "aggregate replay invalid or timed out"}
+    return {**finding, "status": answer["status"], "oracle_a": answer["oracle_a"],
+            "oracle_b": answer["oracle_b"], "certificate": answer.get("certificate")}
+
+
+def _decide(findings, environment, mode, warnings, deadline):
     for finding in findings:
+        aggregate = finding["status"] == "AGGREGATE"
+        if aggregate:
+            finding = _finish_aggregate(finding, environment, deadline)
         status = finding["status"]
         policy = finding.get("invariant") or {}
-        if status == "PROVED":
+        if status in ("PROVED", "NOT_CONFIRMED"):
+            continue
+        if aggregate and status == "VIOLATED":
+            if mode == "enforcing" and policy.get("on_violation", "block") == "block":
+                return _deny("witness_violation", 409, environment, mode, finding=finding, actual=finding["oracle_b"])
+            warnings.add("witness_violation")
             continue
         if status in ("CANDIDATE", "VIOLATED"):
             witness = finding.get("witness")
@@ -157,4 +182,4 @@ class AdmissionGate:
             return _failure("witness_unavailable", environment, mode, warnings)
         if monotonic() > deadline:
             return _failure("witness_unavailable", environment, mode, warnings)
-        return _decide(findings, environment, mode, warnings)
+        return _decide(findings, environment, mode, warnings, deadline)

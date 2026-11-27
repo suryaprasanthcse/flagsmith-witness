@@ -27,7 +27,8 @@ pre-probe behavior.
 
 ## Q2 · Confirmation for aggregate split findings
 
-**Status** · Open. The M2 denial used a single-identity invariant.
+**Status** · Resolved on 2026-11-28 IST. The human lead approved option 1.
+The fixed pool protocol is in ORRERY_SPEC §7.3.1.
 
 **Question** · What evidence should let `split` and EXP-3 produce a confirmed
 violation? Their witness is an assignment of traits and a bucket distribution.
@@ -41,10 +42,9 @@ G5 requires two oracles, and one identity reveals only one bucket outcome.
 2. Publish the symbolic split mismatch as an advisory finding and reserve
    confirmed violations for checks that can be replayed with one identity.
 
-**Recommendation** · Keep aggregate candidates at `UNKNOWN` until an aggregate
-confirmation rule is approved. Use the bounded, bin-complete split fixture as
-a starting point for option 1.
+**Decision** · Use the fixed 1,000-identity, two-oracle protocol with the
+predeclared denominator and tolerance. Incomplete replays remain UNKNOWN.
 
 **Evidence** · [Split measure](../docs/COMPILER_PIPELINE.md#83-the-measure-for-split),
 [Dual confirmation](../docs/ORRERY_SPEC.md#73-outcomes),
-[Bounded G3 split fixture](wp09/g3-fixtures.json), [Sidecar behavior](../sidecar/verify.py).
+[Aggregate gate](aggregate-confirmation/gate.json), [Sidecar behavior](../sidecar/verify.py).

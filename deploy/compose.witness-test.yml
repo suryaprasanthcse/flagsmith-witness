@@ -1,0 +1,8 @@
+services:
+  flagsmith:
+    environment:
+      WITNESS_VERIFIER: witness_fixture.verify
+    volumes:
+      - ../runs:/app/witness-gate-fixtures:ro
+      - ../examples/wp12_fixture.py:/app/witness_fixture.py:ro
+      - ../admission/s2:/app/witness_s2:ro

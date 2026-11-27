@@ -1,0 +1,94 @@
+{
+  "compose_down": true,
+  "configurations": 1,
+  "disagreements": [],
+  "elapsed_seconds": 80.562,
+  "engine": "11.1.2",
+  "evaluations": 50,
+  "flagsmith": "2.295.2",
+  "outcomes": {
+    "agree": 50
+  },
+  "port": 53811,
+  "project": "flagsmith-witness-g2-e23ecb754a",
+  "reproductions": [
+    {
+      "constant": "staff,partner",
+      "features": 1,
+      "fixture": 90,
+      "operator": "IN",
+      "oracle_a": [
+        {
+          "flag": {
+            "enabled": true,
+            "reason": "TARGETING_MATCH",
+            "value": "cohort-090",
+            "variant": null
+          },
+          "http_status": 200
+        },
+        {
+          "flag": {
+            "enabled": true,
+            "reason": "TARGETING_MATCH",
+            "value": "cohort-090",
+            "variant": null
+          },
+          "http_status": 200
+        },
+        {
+          "flag": {
+            "enabled": true,
+            "reason": "TARGETING_MATCH",
+            "value": "cohort-090",
+            "variant": null
+          },
+          "http_status": 200
+        },
+        {
+          "flag": {
+            "enabled": true,
+            "reason": "TARGETING_MATCH",
+            "value": "cohort-090",
+            "variant": null
+          },
+          "http_status": 200
+        },
+        {
+          "flag": {
+            "enabled": true,
+            "reason": "TARGETING_MATCH",
+            "value": "cohort-090",
+            "variant": null
+          },
+          "http_status": 200
+        }
+      ],
+      "oracle_e": {
+        "enabled": true,
+        "reason": "TARGETING_MATCH",
+        "value": "cohort-090",
+        "variant": null
+      },
+      "segments": 1,
+      "witness": {
+        "identifier": "g2-090-person-01",
+        "traits": {
+          "audience": "partner"
+        }
+      }
+    }
+  ],
+  "reproductions_agree": true,
+  "required_configurations": 200,
+  "required_evaluations": 10000,
+  "runtime": {
+    "CACHE_ENVIRONMENT_DOCUMENT_SECONDS": 0,
+    "CACHE_FLAGS_SECONDS": 0,
+    "CONN_MAX_AGE": 0,
+    "DJANGO_DB_CONN_MAX_AGE": 0,
+    "GET_IDENTITIES_ENDPOINT_CACHE_SECONDS": 0
+  },
+  "sdk": "6.7.0",
+  "status": "PILOT"
+}

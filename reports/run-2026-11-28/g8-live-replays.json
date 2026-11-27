@@ -1,0 +1,162 @@
+{
+  "compose_down": true,
+  "error": null,
+  "port": 62247,
+  "project": "flagsmith-witness-demo-808871af80",
+  "requested_replays": 3,
+  "runs": [
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "cc81bff510355d13b724dfb8d11848a67fd91b2007578dacb8a4fcae07ca4c14",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 1.141,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    },
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "cc81bff510355d13b724dfb8d11848a67fd91b2007578dacb8a4fcae07ca4c14",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 1.484,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    },
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "cc81bff510355d13b724dfb8d11848a67fd91b2007578dacb8a4fcae07ca4c14",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 1.0,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    }
+  ]
+}

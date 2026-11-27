@@ -35,9 +35,9 @@ def outcome(result):
     }
 
 
-def observe(case, compiled=None):
+def observe(case, compiled=None, *, observer=None):
     document, identifier, traits = (case[key] for key in ("document", "identifier", "traits"))
-    comparison, reference, engine = compare(document, identifier, traits)
+    comparison, reference, engine = compare(document, identifier, traits, observer=observer)
     observations = {"reference": reference, "engine": engine}
     try:
         compiled = compiled or compile_environment(document)
@@ -51,6 +51,7 @@ def observe(case, compiled=None):
             observations[name] = {"compiler_exception": type(error).__name__}
     both = observations["interpreter"] == observations["z3"] == reference
     if comparison == "unsupported" and both:
+        observations["refusal"] = reference["unsupported"]
         return "refused", observations
     if comparison == "agree" and both:
         return "agree", observations
@@ -89,7 +90,7 @@ def run(seed, documents):
         status, observations = observe(case, compiled)
         stats[status] += 1
         if status == "refused":
-            refusals[observations["reference"]["unsupported"]] += 1
+            refusals[observations["refusal"]] += 1
         if status == "agree" and (error := observations["engine"].get("error")):
             raised[error] += 1
         if status == "disagree":

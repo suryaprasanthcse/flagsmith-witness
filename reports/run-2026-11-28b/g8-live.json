@@ -1,0 +1,166 @@
+{
+  "project": "flagsmith-witness-demo-48184a6883",
+  "port": 61358,
+  "compose_down": true,
+  "requested_replays": 3,
+  "runs": [
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "42eae9a98acc3b0bdb8ee05a9c627956372a297ee50b0a3c903a113fe0e89016",
+      "certificate_bytes_sha256": "c6f13ff3055bf9780cdf056bdb6ccf56e0ae01b77d00a41334526786edb65042",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 0.219,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    },
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "42eae9a98acc3b0bdb8ee05a9c627956372a297ee50b0a3c903a113fe0e89016",
+      "certificate_bytes_sha256": "c6f13ff3055bf9780cdf056bdb6ccf56e0ae01b77d00a41334526786edb65042",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 0.172,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    },
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "42eae9a98acc3b0bdb8ee05a9c627956372a297ee50b0a3c903a113fe0e89016",
+      "certificate_bytes_sha256": "c6f13ff3055bf9780cdf056bdb6ccf56e0ae01b77d00a41334526786edb65042",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 0.172,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    }
+  ],
+  "error": null,
+  "certificate_byte_equality": true
+}

@@ -1,0 +1,11 @@
+**
+!compiler/
+!compiler/*.py
+!compiler/requirements.txt
+!orrery/
+!orrery/*.py
+!orrery/reference/
+!orrery/reference/*.py
+!orrery/reference/requirements.txt
+!sidecar/
+!sidecar/*.py

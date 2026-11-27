@@ -1,0 +1,10 @@
+FROM python:3.12.14-slim
+
+WORKDIR /work
+COPY compiler/requirements.txt /work/compiler/requirements.txt
+COPY orrery/reference/requirements.txt /work/orrery/reference/requirements.txt
+RUN python -m pip install --no-cache-dir -r compiler/requirements.txt -r orrery/reference/requirements.txt
+COPY compiler /work/compiler
+COPY orrery /work/orrery
+COPY sidecar /work/sidecar
+CMD ["python", "-m", "sidecar.service"]

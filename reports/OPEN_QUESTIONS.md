@@ -51,8 +51,7 @@ predeclared denominator and tolerance. Incomplete replays remain UNKNOWN.
 
 ## Q3 · Deterministic proof certificate timing
 
-**Status** · Open. Three live M2 denials returned the same certificate ID.
-The verifier has no complete §6.5 certificate artifact to compare byte for byte.
+**Status** · Resolved by the human lead. Option 1 was approved.
 
 **Question** · Where should measured per-invariant wall-clock latency appear
 when repeated runs must emit identical certificate bytes?
@@ -64,8 +63,9 @@ when repeated runs must emit identical certificate bytes?
 2. Include deterministic work counts and solver budgets in the certificate
    timing field. Report measured wall-clock latency alongside the artifact.
 
-**Recommendation** · Option 1. Specify the timing location before implementing
-the artifact and replaying G8. Keep the byte-equality criterion.
+**Decision** · Write the canonical proof certificate with both oracle records.
+Record measured wall-clock latency in a companion run report. G8 compares the
+certificate bytes across three live replays.
 
 **Evidence** · [Certificate fields](../docs/MASTER_BLUEPRINT.md#65-proof-certificates),
 [G8 criterion](../docs/MASTER_BLUEPRINT.md#8-verification-gates-g0g8),

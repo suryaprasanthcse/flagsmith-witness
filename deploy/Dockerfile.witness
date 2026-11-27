@@ -1,5 +1,5 @@
 FROM docker.io/flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
 
 COPY --chmod=0755 admission/gate/*.py /app/witness_admission/
-COPY --chmod=0755 compiler/__init__.py compiler/extractor.py /app/compiler/
+COPY --chmod=0755 compiler/__init__.py compiler/canonical.py compiler/extractor.py /app/compiler/
 ENV DJANGO_SETTINGS_MODULE=witness_admission.settings

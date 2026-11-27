@@ -2,6 +2,8 @@
 
 from bisect import bisect_left
 from dataclasses import dataclass, replace
+from functools import cached_property
+from graphlib import CycleError, TopologicalSorter
 import json
 import re
 
@@ -17,6 +19,7 @@ _NAME_FIRST = "A-Za-z_\u0080-\ud7ff\ue000-\U0010ffff"
 _DOTTED_PATH = re.compile(rf"\$(?:\.[{_NAME_FIRST}][{_NAME_FIRST}0-9\-]*)+")
 IDENTITY_SEGMENT = "identity_overrides"
 _FLAG_FIELDS = frozenset(("name", "enabled", "value", "reason", "variant"))
+CIRCULAR_DEPENDENCY = "circular-flag-dependency"
 
 
 @dataclass(frozen=True)
@@ -170,6 +173,28 @@ class CompiledEnvironment:
         }
         self._theory = None
 
+    @cached_property
+    def refusal(self):
+        references = {}
+        for segment, _, prop, _ in self.leaves:
+            if not prop.startswith("$.flags."):
+                continue
+            try:
+                fields = split_path(prop)
+            except Refusal:
+                continue
+            if len(fields) >= 2 and fields[1] in self.features:
+                references.setdefault(segment, set()).add(fields[1])
+        if not references:
+            return None
+        graph = {name: set().union(*(references.get(key, ()) for key, _ in feature.overrides))
+                 for name, feature in self.features.items()}
+        try:
+            TopologicalSorter(graph).prepare()
+        except CycleError:
+            return CIRCULAR_DEPENDENCY
+        return None
+
     def leaf(self, segment, condition):
         # Some SDK IN constants can be lists. Store their JSON encoding in the cache key.
         key = (segment, condition.operator, condition.property, json.dumps(condition.value, sort_keys=True))
@@ -186,6 +211,8 @@ class CompiledEnvironment:
         return self._theory
 
     def evaluate(self, identifier, traits=None):
+        if self.refusal:
+            return Result(unsupported=self.refusal)
         try:
             return _Evaluation(self, identifier, traits or {}).run()
         except Refusal as error:
@@ -196,6 +223,8 @@ class CompiledEnvironment:
             return Result(raises=str(error))
 
     def evaluate_z3(self, identifier, traits=None):
+        if self.refusal:
+            return Result(unsupported=self.refusal)
         if not self.environment.use_identity_composite_key_for_hashing:
             return Result(unsupported="composite-hashing-disabled")
         return self.theory.evaluate(identifier, traits or {})
@@ -292,7 +321,7 @@ class _Evaluation:
         if name in self.flags:
             return self.flags[name]
         if name in self.resolving:
-            raise Refusal("circular-flag-dependency")
+            raise Refusal(CIRCULAR_DEPENDENCY)
         feature = self.compiled.features.get(name)
         if feature is None:
             return None

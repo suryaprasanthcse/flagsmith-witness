@@ -59,7 +59,7 @@ def batch(job):
                 (op, kind, str(outcome).lower())
             ))
             stats[status] += 1
-            if status == "agree" or mode == BASELINE:
+            if status == "agree" or mode == BASELINE and not (compiled and compiled.refusal):
                 coverage.update(seen)
                 reached.update(seen)
             if status == "refused":

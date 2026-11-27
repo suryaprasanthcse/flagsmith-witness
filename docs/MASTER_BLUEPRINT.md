@@ -330,6 +330,7 @@ Every query records an evaluation that raises with the outcome `raises`, its exc
 | `certificate` | Certificate id |
 | `proof_certificate` | Canonical certificate contents for the confirmed denial (§6.5) |
 | `proof_run` | Companion measurements for the invariant and oracle confirmation |
+| `reason` | Reason for a blocked UNKNOWN, including a named compiler refusal when one applies |
 | `mode` | The environment's mode at decision time |
 
 The stock dashboard showed a generic error toast in S2. D1 uses the sidecar's notification channel to show the structured denial details after rollback. The demo shows the notification beside the dashboard. [S2 screenshot](../reports/s2/dashboard-409.png) · [S2 response body](../reports/s2/dashboard.json)

@@ -48,6 +48,11 @@ def _verify_rule(compiled, document, invariant, path):
     from compiler.invariants import evaluate, parse
     from compiler.queries import check
 
+    environment = compiled.environment
+    if invariant.get("environments") and not {environment.name, environment.key}.intersection(invariant["environments"]):
+        return {"status": "OUT_OF_SCOPE"}
+    if compiled.refusal:
+        return {"status": "UNKNOWN", "reason": compiled.refusal, "invariant": invariant, "path": path}
     if invariant["kind"] in ("split", "EXP-3"):
         return _aggregate_rule(compiled, document, invariant, path)
     within, expression = parse(invariant.get("within")), parse(invariant["expr"])
@@ -110,8 +115,6 @@ def _aggregate_rule(compiled, document, invariant, path):
 
     theory = compiled.theory
     verdict = {"invariant": invariant, "path": path}
-    if invariant.get("environments") and not {compiled.environment.name, compiled.environment.key}.intersection(invariant["environments"]):
-        return {**verdict, "status": "OUT_OF_SCOPE"}
     annotation = None
     if invariant["kind"] == "EXP-3":
         annotation = next((item for item in compiled.environment.experiments if item.id == invariant["experiment_id"]), None)

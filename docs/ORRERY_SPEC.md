@@ -372,13 +372,16 @@ Each base project has an invariant set written in the DSL (MASTER_BLUEPRINT.md Â
 | F12 | Identity override that contradicts an invariant | 8 | â€” |
 | F13 | Experiment enrolment carved out by a higher-priority override | 12 | B12, EXP-1 |
 | F14 | Unsatisfiable segment that makes an override dead | 8 | Lint L9 |
-| F15 | Flag-dependency cycle (only if S1 confirms support) | 6 | ERROR reason |
+| F15 | Flag-dependency cycle | 6 | ERROR reason |
 | F16 | MODULO misuse: string trait, float edge case, zero divisor | 8 | P-13 |
 | F17 | CONTAINS on a number-like trait | 4 | B7 |
 | F18 | Fall-through to control when variant weights sum below 100 | 6 | B11 |
 | | **Total** | **200** | |
 
-If F15 turns out to be unsupported, its 6 slots go to F01 and F07, 3 each.
+For the submission, report F15's compiler verdict as UNKNOWN with reason
+`circular-flag-dependency`. Keep the six cases in the planted-fault evidence and
+report their oracle truth and refusal counts. Engine-aligned cycle semantics
+are deferred until after the hackathon.
 
 ### 9.3 Ground-truth labels
 

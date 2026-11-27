@@ -4,11 +4,16 @@ import argparse
 import json
 import os
 import subprocess
+import sys
+from hashlib import sha256
 from time import monotonic
 
 import bootstrap
 import run_s2 as s2
 from bootstrap import ROOT, read_env
+
+sys.path.insert(0, str(ROOT))
+from compiler.canonical import canonical_hash, canonicalize
 
 PROJECT = "flagsmith-witness-m2-b"
 COMPOSE_FILES = [
@@ -75,11 +80,33 @@ def replay():
     before_document = s2.request("GET", "/api/v1/environment-document/", sdk=True)
     target = a["flags"]["admin_panel"] if a and "flags" in a else None
     certificate = body.get("certificate")
+    proof = body.get("proof_certificate")
+    proof_run = body.get("proof_run")
     dual = a is not None and a == b
+    artifact_sha256 = None
+    if isinstance(proof, dict) and proof.get("id") == certificate:
+        unsigned = {key: value for key, value in proof.items() if key != "id"}
+        records = proof.get("verdicts") or []
+        if (canonical_hash(unsigned) == certificate and len(records) == 1
+                and records[0]["verdict"] == "VIOLATED" and records[0]["witness"] == witness
+                and records[0]["oracle_a"] == a and records[0]["oracle_b"] == b
+                and isinstance(proof_run, dict) and proof_run.get("certificate") == certificate
+                and len(proof_run.get("invariants", [])) == 1):
+            certificate_bytes = canonicalize(proof)
+            s2.OUTPUT.mkdir(parents=True, exist_ok=True)
+            draft = s2.OUTPUT / "certificate.next.json"
+            with draft.open("wb") as stream:
+                stream.write(certificate_bytes)
+                stream.flush()
+                os.fsync(stream.fileno())
+            draft.replace(s2.OUTPUT / "certificate.json")
+            s2.write_json(s2.OUTPUT / "proof-run.json", proof_run)
+            artifact_sha256 = sha256(certificate_bytes).hexdigest()
     verdict = {
         "http_status": response["status"], "code": body.get("code"), "mode": body.get("mode"),
         "invariant_id": (body.get("invariant") or {}).get("id"),
         "witness": witness, "observed": observed, "certificate": certificate,
+        "certificate_bytes_sha256": artifact_sha256,
         "rolled_back": before == after, "database_tables_compared": sum(len(items) for items in before["tables"].values()),
         "baseline_http": baseline_status, "baseline_observed": baseline,
         "after_http": after_status, "after_observed": committed, "document_http": before_document["status"],
@@ -89,7 +116,7 @@ def replay():
         response["status"] == 409 and verdict["code"] == "witness_violation" and verdict["mode"] == "enforcing"
         and verdict["invariant_id"] == POLICY["id"] and dual and target and target["enabled"]
         and witness and witness["traits"] == {"role": "contractor"}
-        and bool(certificate and len(certificate) == 64)
+        and bool(artifact_sha256)
         and verdict["rolled_back"] and baseline_status == after_status == before_document["status"] == 200
         and baseline == committed and baseline is not None and not baseline["enabled"]
     )

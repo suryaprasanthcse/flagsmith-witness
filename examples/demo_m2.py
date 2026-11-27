@@ -29,15 +29,41 @@ def run(replays, output=None, run_id=None):
         port = listener.getsockname()[1]
     m2.configure(output=state, fixture=state / "fixture.json")
     statuses = []
+    certificates = []
     cleaned = False
     error = None
+
+    def byte_equality():
+        if replays != 3 or len(certificates) != replays:
+            return "[unmeasured]"
+        return len(set(certificates)) == 1
+
+    def save():
+        if output is None:
+            return
+        report = {"project": m2.PROJECT, "port": port, "compose_down": cleaned,
+                  "requested_replays": replays, "runs": statuses, "error": error,
+                  "certificate_byte_equality": byte_equality()}
+        output.parent.mkdir(parents=True, exist_ok=True)
+        draft = output.with_suffix(".next.json")
+        with draft.open("w", encoding="utf-8") as stream:
+            stream.write(json.dumps(report, indent=2) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        draft.replace(output)
+
+    save()
     try:
         m2.setup(port, config)
         for index in range(replays):
             s2.OUTPUT = state / f"replay-{index + 1}"
+            (s2.OUTPUT / "certificate.json").unlink(missing_ok=True)
             m2.replay()
             verdict = json.loads((s2.OUTPUT / "denial.json").read_text(encoding="utf-8"))
             statuses.append(verdict)
+            if verdict["passed"]:
+                certificates.append((s2.OUTPUT / "certificate.json").read_bytes())
+            save()
             print(f"Demo evidence: {s2.OUTPUT.relative_to(bootstrap.ROOT) / 'denial.json'}", flush=True)
     except (Exception, SystemExit) as failure:
         error = type(failure).__name__
@@ -55,12 +81,9 @@ def run(replays, output=None, run_id=None):
                     if attempt == 1:
                         error = f"Compose cleanup failed ({type(failure).__name__})"
                         print(error, flush=True)
-        if output:
-            report = {"project": m2.PROJECT, "port": port, "compose_down": cleaned,
-                      "requested_replays": replays, "runs": statuses, "error": error}
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    return cleaned and len(statuses) == replays and all(status["passed"] for status in statuses)
+        save()
+    return (cleaned and len(statuses) == replays and all(status["passed"] for status in statuses)
+            and (replays != 3 or byte_equality() is True))
 
 
 if __name__ == "__main__":

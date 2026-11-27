@@ -2,7 +2,8 @@
 
 ## Q1 · Remove the two superseded abstraction rows
 
-**Status** · Documentation follow-up. No overnight exit gate is blocked.
+**Status** · Resolved on 2026-11-27 IST. The human lead approved option 1,
+and the two superseded rows were removed from §11.
 
 **Question** · Should the next spec edit remove the §11 rows about uncertain error
 ordering and unconfirmed flag dependencies?

@@ -715,8 +715,6 @@ The reference specification refuses an input when evaluation reaches the constru
 | PERCENTAGE_SPLIT on an unbounded trait source | An uninterpreted function of `str(value)` | Any function, including the real MD5-based one | Lemmas from concrete hashing |
 | Code points above the Z3 maximum | Substitution by the maximum | Argument in §5.4 | G1 cases with such code points |
 | Unknown context paths | Missing if P-16 confirms; otherwise a fresh value | Exact, or a superset | — |
-| Uncertain error-evaluation order | err is possible whenever a raising condition is reachable | A superset of the raising behaviours | Lemma from engine evaluation |
-| Unconfirmed flag dependencies | Not encoded; the affected invariants get UNKNOWN | No claim is made | After S1 |
 
 **Soundness statement.** Suppose (i) every rule that is not abstracted is exact — fidelity F, which is empirical and measured by G1 and G2 — and (ii) every abstraction admits all concrete behaviours, which holds by construction for the rows above. Then an unsatisfiable abstract violation formula implies that no concrete identity violates the invariant.
 

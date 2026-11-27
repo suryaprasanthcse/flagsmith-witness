@@ -17,6 +17,7 @@ class Observation:
     segments: tuple[str, ...] | None = None
     raises: str | None = None
     http_status: int | None = None
+    enrollments: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,18 @@ def _flag(flag, *, api=False):
     }
 
 
+def from_engine(result):
+    enrollments = {}
+    for name, flag in result["flags"].items():
+        experiment = (flag.get("metadata") or {}).get("experiment") or {}
+        if experiment.get("in_experiment") and experiment.get("id") is not None:
+            enrollments[name] = experiment["id"]
+    return Observation(
+        {name: _flag(value) for name, value in result["flags"].items()},
+        tuple(segment["name"] for segment in result["segments"]), enrollments=enrollments,
+    )
+
+
 def local_oracle(document):
     sdk = LocalEvaluation.from_environment_document(document)
 
@@ -49,10 +62,7 @@ def local_oracle(document):
             result = get_evaluation_result(context)
         except Exception as error:
             return Observation(raises=type(error).__name__)
-        return Observation(
-            {name: _flag(value) for name, value in result["flags"].items()},
-            tuple(segment["name"] for segment in result["segments"]),
-        )
+        return from_engine(result)
 
     return observe
 
@@ -79,10 +89,18 @@ def remote_oracle(base_url, server_key, *, timeout=3.0):
                               headers={"Content-Type": "application/json", "X-Environment-Key": server_key})
             with build_opener(_NoRedirect()).open(request, timeout=timeout) as reply:
                 data = json.load(reply)
-            return Observation(
-                {flag["feature"]["name"]: _flag(flag, api=True) for flag in data["flags"]},
-                http_status=200,
-            )
+            flags, enrollments = {}, {}
+            carries_experiment_metadata = False
+            for flag in data["flags"]:
+                name = flag["feature"]["name"]
+                flags[name] = _flag(flag, api=True)
+                metadata = flag.get("metadata") or {}
+                if "experiment" in flag or "experiment" in metadata:
+                    carries_experiment_metadata = True
+                    experiment = flag.get("experiment") or metadata.get("experiment") or {}
+                    if experiment.get("in_experiment") and experiment.get("id") is not None:
+                        enrollments[name] = experiment["id"]
+            return Observation(flags, http_status=200, enrollments=enrollments if carries_experiment_metadata else None)
         except HTTPError as error:
             error.close()
             if error.code == 500:

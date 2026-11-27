@@ -1,0 +1,185 @@
+{
+  "fixtures": [
+    {
+      "feature": "aggregate_split_clean",
+      "kind": "split",
+      "drift": false,
+      "experiment": null,
+      "status": "NOT_CONFIRMED",
+      "reason": "no out-of-tolerance pool assignment",
+      "pool_size": 1000,
+      "pool_sha256": "a55064ec091ce527969b9693bf4d2fed457887255d645fd90d7b6d4d8a1e7233",
+      "anchor": "1",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "a55064ec091ce527969b9693bf4d2fed457887255d645fd90d7b6d4d8a1e7233",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 500,
+          "green": 500
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "a55064ec091ce527969b9693bf4d2fed457887255d645fd90d7b6d4d8a1e7233",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 500,
+          "green": 500
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {},
+      "expected_status": "NOT_CONFIRMED",
+      "passed": true
+    },
+    {
+      "feature": "aggregate_split_drift",
+      "kind": "split",
+      "drift": true,
+      "experiment": null,
+      "status": "VIOLATED",
+      "reason": null,
+      "pool_size": 1000,
+      "pool_sha256": "0c336b332006ad8ef839eb699a7efedd62c5eed55719580a80204e18cc3aaae1",
+      "anchor": "2",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "0c336b332006ad8ef839eb699a7efedd62c5eed55719580a80204e18cc3aaae1",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "0c336b332006ad8ef839eb699a7efedd62c5eed55719580a80204e18cc3aaae1",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "20",
+        "green": "-20"
+      },
+      "certificate": "e666cdceb5d9eb1eb1a1d4ff2a614fcbc3d9fec5ca39efd6f08dc1730b9b44e4",
+      "expected_status": "VIOLATED",
+      "passed": true
+    },
+    {
+      "feature": "aggregate_experiment_clean",
+      "kind": "EXP-3",
+      "drift": false,
+      "experiment": 1,
+      "status": "NOT_CONFIRMED",
+      "reason": "no out-of-tolerance pool assignment",
+      "pool_size": 1000,
+      "pool_sha256": "d466b5bcdf4d98c2101e9945dc5c67d7e3eb493dbf4b1c98a79e0e44aaed5627",
+      "anchor": "6",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "d466b5bcdf4d98c2101e9945dc5c67d7e3eb493dbf4b1c98a79e0e44aaed5627",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 500,
+          "green": 500
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "d466b5bcdf4d98c2101e9945dc5c67d7e3eb493dbf4b1c98a79e0e44aaed5627",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 500,
+          "green": 500
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {},
+      "expected_status": "NOT_CONFIRMED",
+      "passed": true
+    },
+    {
+      "feature": "aggregate_experiment_drift",
+      "kind": "EXP-3",
+      "drift": true,
+      "experiment": 2,
+      "status": "VIOLATED",
+      "reason": null,
+      "pool_size": 1000,
+      "pool_sha256": "122b3a2fd70ab60fa08fdfd872fe401d2c8c0709820b1e0c1ebae75122398598",
+      "anchor": "10",
+      "weights": {
+        "blue": "50",
+        "green": "50"
+      },
+      "tolerance_pp": "1/2",
+      "oracle_a": {
+        "pool_sha256": "122b3a2fd70ab60fa08fdfd872fe401d2c8c0709820b1e0c1ebae75122398598",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "oracle_b": {
+        "pool_sha256": "122b3a2fd70ab60fa08fdfd872fe401d2c8c0709820b1e0c1ebae75122398598",
+        "evaluated": 1000,
+        "denominator": 1000,
+        "variant_counts": {
+          "blue": 700,
+          "green": 300
+        },
+        "no_variant": 0,
+        "raises": [],
+        "reason": null
+      },
+      "mismatches": {
+        "blue": "20",
+        "green": "-20"
+      },
+      "certificate": "bcf383057f32ae30c285a7094f846fb3a462282bf794fb55a3f68257d1aa9201",
+      "expected_status": "VIOLATED",
+      "passed": true
+    }
+  ],
+  "seconds": 14.883
+}

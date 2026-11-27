@@ -20,4 +20,9 @@ counts. A missing adapter produces an `[unmeasured]` report and exit code 2.
 python -m orrery.harness G1 --mode smoke --adapter module:function --output runs/g1.json
 ```
 
+`synthesis.from_model` concretizes a compiled query's typed model and
+identity bucket intervals. `synthesis.synthesize` also accepts explicit
+trait-hash requirements and successive typed assignments. A budget failure
+returns the named `concretization` result for the query layer.
+
 `reference/` holds oracle O-R, the reference evaluator (WP04). How to run it and what it has been measured against: [reports/wp04/WP04_REPORT.md](../reports/wp04/WP04_REPORT.md).

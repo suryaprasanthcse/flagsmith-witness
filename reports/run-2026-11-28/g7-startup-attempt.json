@@ -1,0 +1,8 @@
+{
+  "status": "INCOMPLETE",
+  "project": "flagsmith-witness-g7-73693f3da5",
+  "port": 59538,
+  "exit_status": 1,
+  "error_class": "CalledProcessError",
+  "compose_down": true
+}

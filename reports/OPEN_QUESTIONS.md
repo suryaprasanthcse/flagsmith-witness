@@ -48,3 +48,51 @@ predeclared denominator and tolerance. Incomplete replays remain UNKNOWN.
 **Evidence** · [Split measure](../docs/COMPILER_PIPELINE.md#83-the-measure-for-split),
 [Dual confirmation](../docs/ORRERY_SPEC.md#73-outcomes),
 [Aggregate gate](aggregate-confirmation/gate.json), [Sidecar behavior](../sidecar/verify.py).
+
+## Q3 · Deterministic proof certificate timing
+
+**Status** · Resolved by the human lead. Option 1 was approved.
+
+**Question** · Where should measured per-invariant wall-clock latency appear
+when repeated runs must emit identical certificate bytes?
+
+**Options**
+
+1. Write the canonical proof certificate and its two oracle records as a stable
+   artifact. Keep measured wall-clock latency in a companion run report.
+2. Include deterministic work counts and solver budgets in the certificate
+   timing field. Report measured wall-clock latency alongside the artifact.
+
+**Decision** · Write the canonical proof certificate with both oracle records.
+Record measured wall-clock latency in a companion run report. G8 compares the
+certificate bytes across three live replays.
+
+**Evidence** · [Certificate fields](../docs/MASTER_BLUEPRINT.md#65-proof-certificates),
+[G8 criterion](../docs/MASTER_BLUEPRINT.md#8-verification-gates-g0g8),
+[Three live denials](run-2026-11-28/g8-live-replays.json).
+
+## Q4 · Z3 disagreement on a flag dependency cycle
+
+**Status** · Resolved by the human lead. Option 2 was approved for the
+submission. All six prior bounded F15 fixtures produced an unconfirmed
+compiler-disagreement finding. A minimal SDK case has two feature flags,
+two rules, and one synthetic trait. The engine, reference and interpreter
+agree on the affected flag. Z3 selects the default state for it.
+
+**Question** · Should the next compiler change implement and verify the
+dependency-cycle path before the release candidate?
+
+**Options**
+
+1. Align Z3's dependency-cycle handling with the pinned evaluator and add
+   the minimized case to the release differential.
+2. Explicitly refuse the affected cyclic topology and define how that refusal
+   is surfaced before revisiting support.
+
+**Decision** · Refuse cyclic flag dependency graphs with the named reason
+`circular-flag-dependency` and document the scope in the spec and README.
+Implement engine-aligned cycle semantics after the hackathon.
+
+**Evidence** · [Bounded results](run-2026-11-28/g4-bounded.json),
+[Minimized differential](run-2026-11-28/g4-minimal-dependency.json),
+[Flag dependencies](../docs/COMPILER_PIPELINE.md#713-flag-dependencies).

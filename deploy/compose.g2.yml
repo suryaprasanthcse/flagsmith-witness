@@ -1,0 +1,4 @@
+services:
+  flagsmith:
+    environment:
+      DJANGO_DB_CONN_MAX_AGE: '0'

@@ -1,0 +1,1239 @@
+{
+  "status": "PASS",
+  "project": "flagsmith-witness-g7-47c592191d",
+  "port": 53622,
+  "samples": 160,
+  "required_samples": 160,
+  "samples_detail": [
+    {
+      "invariant": "BP1-00",
+      "seconds": 0.0202371,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-01",
+      "seconds": 0.0061212,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-02",
+      "seconds": 0.0051662,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-03",
+      "seconds": 0.0050249,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-04",
+      "seconds": 0.0085824,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-05",
+      "seconds": 0.0067599,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-06",
+      "seconds": 0.0051302,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-07",
+      "seconds": 0.0047869,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-08",
+      "seconds": 0.0049227,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-09",
+      "seconds": 0.0046745,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-10",
+      "seconds": 0.0095938,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.13649839999925462,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP1-11",
+      "seconds": 0.0055388,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-12",
+      "seconds": 0.0091645,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.13187010000001465,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP1-13",
+      "seconds": 0.0055826,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-14",
+      "seconds": 0.009596,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.0762737000004563,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP1-15",
+      "seconds": 0.0058275,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-16",
+      "seconds": 0.0088525,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08800129999872297,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP1-17",
+      "seconds": 0.0054316,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-18",
+      "seconds": 0.0087558,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07391629999983707,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP1-19",
+      "seconds": 0.0055891,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-00",
+      "seconds": 0.0071991,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-01",
+      "seconds": 0.0052855,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-02",
+      "seconds": 0.0053017,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-03",
+      "seconds": 0.005029,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-04",
+      "seconds": 0.0053539,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-05",
+      "seconds": 0.005082,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-06",
+      "seconds": 0.0054407,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-07",
+      "seconds": 0.0061618,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-08",
+      "seconds": 0.0052661,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-09",
+      "seconds": 0.0050466,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-10",
+      "seconds": 0.0944925,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08500619999904302,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP2-11",
+      "seconds": 0.0059576,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-12",
+      "seconds": 0.0512694,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.0768207999990409,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP2-13",
+      "seconds": 0.006063,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-14",
+      "seconds": 1.0597343,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-15",
+      "seconds": 0.0057746,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-16",
+      "seconds": 0.0602883,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06800169999951322,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP2-17",
+      "seconds": 0.0061836,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-18",
+      "seconds": 0.0822088,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07826769999883254,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP2-19",
+      "seconds": 0.015534,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-00",
+      "seconds": 0.0055057,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-01",
+      "seconds": 0.0058846,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-02",
+      "seconds": 0.0059416,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-03",
+      "seconds": 0.0056062,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-04",
+      "seconds": 0.0055089,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-05",
+      "seconds": 0.0054119,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-06",
+      "seconds": 0.0060929,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-07",
+      "seconds": 0.0052833,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-08",
+      "seconds": 0.0054851,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-09",
+      "seconds": 0.0051753,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-10",
+      "seconds": 0.7704891,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08490060000076483,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP3-11",
+      "seconds": 0.0064319,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-12",
+      "seconds": 1.0090395,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-13",
+      "seconds": 0.0058147,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-14",
+      "seconds": 1.0275697,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-15",
+      "seconds": 0.0059887,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-16",
+      "seconds": 0.993198,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07779430000118737,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP3-17",
+      "seconds": 0.0062483,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-18",
+      "seconds": 1.0299939,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-19",
+      "seconds": 0.0063765,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-00",
+      "seconds": 0.0073627,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-01",
+      "seconds": 0.0065854,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-02",
+      "seconds": 0.007175,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-03",
+      "seconds": 0.0067609,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-04",
+      "seconds": 0.0071141,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-05",
+      "seconds": 0.0066959,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-06",
+      "seconds": 0.0069433,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-07",
+      "seconds": 0.0068801,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-08",
+      "seconds": 0.0080264,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-09",
+      "seconds": 0.0065063,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-10",
+      "seconds": 0.0630772,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.11630220000006375,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP4-11",
+      "seconds": 0.0087522,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-12",
+      "seconds": 0.0593552,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08021630000075675,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP4-13",
+      "seconds": 0.008398,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-14",
+      "seconds": 0.0646963,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07511669999985315,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP4-15",
+      "seconds": 0.0072799,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-16",
+      "seconds": 0.0561733,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06964800000059768,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP4-17",
+      "seconds": 0.0074112,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-18",
+      "seconds": 0.0535487,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06821789999958128,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP4-19",
+      "seconds": 0.0072569,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-00",
+      "seconds": 0.006704,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-01",
+      "seconds": 0.0064765,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-02",
+      "seconds": 0.0147054,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.09363920000032522,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-03",
+      "seconds": 0.0072326,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-04",
+      "seconds": 0.006512,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-05",
+      "seconds": 0.0064173,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-06",
+      "seconds": 0.0066915,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-07",
+      "seconds": 0.0060273,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-08",
+      "seconds": 0.013492,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.09120100000109232,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-09",
+      "seconds": 0.0069186,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-10",
+      "seconds": 0.0128074,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.0655192000012903,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-11",
+      "seconds": 0.0069436,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-12",
+      "seconds": 0.0138167,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06517519999943033,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-13",
+      "seconds": 0.0071139,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-14",
+      "seconds": 0.0127916,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.0854090000011638,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-15",
+      "seconds": 0.0072709,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-16",
+      "seconds": 0.0134222,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08206320000135747,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-17",
+      "seconds": 0.0074431,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-18",
+      "seconds": 0.0134472,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06929999999920256,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP5-19",
+      "seconds": 0.0070453,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-00",
+      "seconds": 0.023669,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-01",
+      "seconds": 0.0238684,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-02",
+      "seconds": 0.2676621,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.10168530000009923,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-03",
+      "seconds": 0.0249137,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-04",
+      "seconds": 0.0245214,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-05",
+      "seconds": 0.0240402,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-06",
+      "seconds": 0.0237777,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-07",
+      "seconds": 0.0236652,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-08",
+      "seconds": 0.2786141,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06936940000014147,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-09",
+      "seconds": 0.0255121,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-10",
+      "seconds": 0.256989,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.0957299999990937,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-11",
+      "seconds": 0.0246668,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-12",
+      "seconds": 0.2657444,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07256950000009965,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-13",
+      "seconds": 0.0250242,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-14",
+      "seconds": 0.2550348,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07186449999971956,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-15",
+      "seconds": 0.0248195,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-16",
+      "seconds": 0.2559619,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.24927059999936318,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-17",
+      "seconds": 0.0251008,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-18",
+      "seconds": 0.2726124,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08338840000033088,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP6-19",
+      "seconds": 0.026887,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-00",
+      "seconds": 0.0122095,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-01",
+      "seconds": 0.0117293,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-02",
+      "seconds": 0.1082836,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.09580180000011751,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-03",
+      "seconds": 0.0127267,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-04",
+      "seconds": 0.0136465,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-05",
+      "seconds": 0.0118992,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-06",
+      "seconds": 0.0117777,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-07",
+      "seconds": 0.0118608,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-08",
+      "seconds": 0.1075074,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06840769999871554,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-09",
+      "seconds": 0.0125933,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-10",
+      "seconds": 0.1054458,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07777880000139703,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-11",
+      "seconds": 0.013295,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-12",
+      "seconds": 0.105771,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.11023519999980635,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-13",
+      "seconds": 0.0300102,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-14",
+      "seconds": 0.1050191,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.06739759999982198,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-15",
+      "seconds": 0.0123683,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-16",
+      "seconds": 0.1059366,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.08806449999974575,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-17",
+      "seconds": 0.0127241,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-18",
+      "seconds": 0.1073248,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.09206119999907969,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP7-19",
+      "seconds": 0.0126986,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-00",
+      "seconds": 0.1715322,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-01",
+      "seconds": 0.0088316,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-02",
+      "seconds": 1.0094264,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-03",
+      "seconds": 0.0091792,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-04",
+      "seconds": 0.3821066,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-05",
+      "seconds": 0.0087637,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-06",
+      "seconds": 0.0900835,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-07",
+      "seconds": 0.0091158,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-08",
+      "seconds": 0.3793705,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-09",
+      "seconds": 0.00849,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-10",
+      "seconds": 0.2070105,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-11",
+      "seconds": 0.0085274,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-12",
+      "seconds": 0.0494153,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.12183840000034252,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP8-13",
+      "seconds": 0.0104493,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-14",
+      "seconds": 0.0218911,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.12022989999968559,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP8-15",
+      "seconds": 0.010158,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-16",
+      "seconds": 0.0284734,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.07359429999996792,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP8-17",
+      "seconds": 0.010019,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-18",
+      "seconds": 0.0361946,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0,
+      "oracle_b_seconds": 0.11073519999990822,
+      "oracle_b_agrees": true
+    },
+    {
+      "invariant": "BP8-19",
+      "seconds": 0.0091907,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    }
+  ],
+  "p95_seconds": 0.3793705,
+  "limit_seconds": 1.5,
+  "features": 100,
+  "segments": 50,
+  "invariants_per_profile": 20,
+  "profiles": [
+    "BP1",
+    "BP2",
+    "BP3",
+    "BP4",
+    "BP5",
+    "BP6",
+    "BP7",
+    "BP8"
+  ],
+  "evaluation_path": "api",
+  "statuses": {
+    "PROVED": 99,
+    "CANDIDATE": 41,
+    "UNKNOWN": 20
+  },
+  "oracle_b_samples": 41,
+  "oracle_b_p95_seconds": 0.13187010000001465,
+  "oracle_b_disagreements": [],
+  "sdk": "6.7.0",
+  "engine": "11.1.2",
+  "z3": "4.15.4.0",
+  "compose_down": true
+}

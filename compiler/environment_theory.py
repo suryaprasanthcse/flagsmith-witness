@@ -123,6 +123,9 @@ class EnvironmentTheory:
         self.segments = {}
         self.flags = {}
         self._stack = set()
+        if compiled.refusal:
+            self.issue = _issue(compiled.refusal, refusal=True)
+            return
         self.identity_key = z3.Concat(string_term(compiled.environment.key + "_"), self.symbols.identifier)
         self.id_float = z3.FreshConst(z3.Float64(), "normalized-identifier")
         self.identity = self._identify()
@@ -328,6 +331,8 @@ class EnvironmentTheory:
         return tuple(bindings)
 
     def evaluate(self, identifier, traits):
+        if self.compiled.refusal:
+            return Result(unsupported=self.compiled.refusal)
         try:
             runtime = _Evaluation(self.compiled, identifier, traits)
         except EvaluationRaises as error:

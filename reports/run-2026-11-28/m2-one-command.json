@@ -1,0 +1,60 @@
+{
+  "project": "flagsmith-witness-demo-2e459f1c4a",
+  "port": 52852,
+  "compose_down": true,
+  "requested_replays": 1,
+  "runs": [
+    {
+      "after_http": 200,
+      "after_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "baseline_http": 200,
+      "baseline_observed": {
+        "enabled": false,
+        "value": "control"
+      },
+      "both_oracles_confirmed": true,
+      "certificate": "31ad9fd49ff446bf7b506f758c97304ab0c23d19c856095fd1e89fb43a4a3a16",
+      "code": "witness_violation",
+      "database_tables_compared": 51,
+      "document_http": 200,
+      "http_status": 409,
+      "invariant_id": "m2-admin-panel-staff-only",
+      "mode": "enforcing",
+      "observed": {
+        "oracle_a": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        },
+        "oracle_b": {
+          "flags": {
+            "admin_panel": {
+              "enabled": true,
+              "reason": "TARGETING_MATCH",
+              "value": "staff-access",
+              "variant": null
+            }
+          }
+        }
+      },
+      "passed": true,
+      "rolled_back": true,
+      "seconds": 1.171,
+      "witness": {
+        "identifier": "w-0",
+        "traits": {
+          "role": "contractor"
+        }
+      }
+    }
+  ],
+  "error": null
+}

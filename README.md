@@ -32,6 +32,10 @@ Compose project, keeping the database volume.
 
 - The M2 policy covers string-valued roles. Missing and non-string roles are
   outside this demo's policy scope.
+- A cycle in the environment's flag dependency graph yields UNKNOWN with reason
+  `circular-flag-dependency`. The admission gate follows the invariant's
+  UNKNOWN policy. Full cycle evaluation is deferred until after the hackathon.
+  [Compiler scope](docs/COMPILER_PIPELINE.md#713-flag-dependencies)
 - Aggregate confirmation for `split` and EXP-3 checks a reproducible pool
   of 1,000 identities using a fixed denominator rule and tolerance. The
   observations cover that pool. [Aggregate gate](reports/aggregate-confirmation/gate.json)
@@ -42,8 +46,8 @@ Compose project, keeping the database volume.
 - G8 certificate byte equality is [unmeasured]. Three live denials returned
   the same certificate ID. The complete proof certificate artifact is pending.
 
-The run report records the measured release gate results.
-[28 November run](reports/RUN_2026-11-28.md)
+The run reports record the measured release gate results.
+[Continuation](reports/RUN_2026-11-28b.md) · [Previous run](reports/RUN_2026-11-28.md)
 
 ## Start the local demo
 

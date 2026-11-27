@@ -2,7 +2,9 @@
 
 from dataclasses import asdict
 import hashlib
+from importlib.metadata import version
 import json
+from time import monotonic
 
 import z3
 
@@ -10,7 +12,9 @@ from compiler.canonical import canonical_hash
 from compiler.environment import Flag, Result, compile_environment
 from compiler.operands import normalize, string_term
 from orrery.aggregate import Pool, Replay, compare as compare_pools, make_pool, replay
-from orrery.confirmation import Observation, confirm, local_oracle
+from orrery.confirmation import MAX_REFINEMENTS, Observation, confirm, local_oracle
+
+SOLVER_TIMEOUT_SECONDS = 1.0
 
 
 def _atoms(expression):
@@ -40,10 +44,15 @@ def _projection(observed, names):
     return {"flags": {name: observed.flags[name] for name in sorted(names)}}
 
 
-def _verify_rule(compiled, document, invariant, before_hash, after_hash, path):
+def _verify_rule(compiled, document, invariant, path):
     from compiler.invariants import evaluate, parse
     from compiler.queries import check
 
+    environment = compiled.environment
+    if invariant.get("environments") and not {environment.name, environment.key}.intersection(invariant["environments"]):
+        return {"status": "OUT_OF_SCOPE"}
+    if compiled.refusal:
+        return {"status": "UNKNOWN", "reason": compiled.refusal, "invariant": invariant, "path": path}
     if invariant["kind"] in ("split", "EXP-3"):
         return _aggregate_rule(compiled, document, invariant, path)
     within, expression = parse(invariant.get("within")), parse(invariant["expr"])
@@ -84,7 +93,7 @@ def _verify_rule(compiled, document, invariant, before_hash, after_hash, path):
     result = confirm(
         lambda rejected: check(compiled.theory, invariant, refinements=tuple(
             _exclude(compiled.theory, witness, uses_identifier) for witness in rejected
-        )),
+        ), timeout=SOLVER_TIMEOUT_SECONDS),
         sdk, violated, gate=True, can_refine=can_refine,
     )
     verdict = {"status": result.status, "reason": result.reason, "invariant": invariant, "path": path,
@@ -96,11 +105,7 @@ def _verify_rule(compiled, document, invariant, before_hash, after_hash, path):
         witness = {"identifier": result.witness.identifier, "traits": result.witness.traits}
         if result.witness.label:
             witness["label"] = result.witness.label
-        details = {"before_sha256": before_hash, "after_sha256": after_hash, "path": path,
-                   "invariant": invariant, "witness": witness, "oracle_a": observed}
-        certificate = hashlib.sha256(json.dumps(details, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        verdict.update(witness=witness, oracle_a=observed, region=invariant.get("within") or "All identities",
-                       certificate=certificate, trusted_traits=invariant.get("trusted_traits", False))
+        verdict.update(witness=witness, oracle_a=observed, region=invariant.get("within") or "All identities")
     return verdict
 
 
@@ -110,8 +115,6 @@ def _aggregate_rule(compiled, document, invariant, path):
 
     theory = compiled.theory
     verdict = {"invariant": invariant, "path": path}
-    if invariant.get("environments") and not {compiled.environment.name, compiled.environment.key}.intersection(invariant["environments"]):
-        return {**verdict, "status": "OUT_OF_SCOPE"}
     annotation = None
     if invariant["kind"] == "EXP-3":
         annotation = next((item for item in compiled.environment.experiments if item.id == invariant["experiment_id"]), None)
@@ -123,11 +126,11 @@ def _aggregate_rule(compiled, document, invariant, path):
         _, _, winning, _ = _experiment_terms(theory, annotation)
         scope = encode(parse(invariant.get("within")), theory)
         finding = split(theory, feature, weights, tolerance, scope, denominator=winning,
-                        trusted=invariant.get("trusted_traits", False))
+                        trusted=invariant.get("trusted_traits", False), timeout=SOLVER_TIMEOUT_SECONDS)
     else:
         data = invariant["split"]
         feature, weights, tolerance = data["feature"], data["weights"], data["tolerance"]
-        finding = check(theory, invariant)
+        finding = check(theory, invariant, timeout=SOLVER_TIMEOUT_SECONDS)
     if finding.status != "CANDIDATE":
         return {**verdict, "status": finding.status, "reason": finding.reason}
     try:
@@ -158,19 +161,46 @@ def _finish_aggregate(wire):
 
 
 def verify(payload, invariants):
+    from compiler.invariants import parse
+
     if "aggregate_replay" in payload:
         return _finish_aggregate(payload["aggregate_replay"])
     after = payload["after"]
     before_hash, after_hash = canonical_hash(payload["before"]), canonical_hash(after)
+    invariant_hash = canonical_hash({"invariants": invariants})
     verdicts = []
     compiled_by_path = {}
     for invariant in invariants:
         field = invariant.get("paths", "api")
         paths = ("api", "sdk") if field == "both" else (field,) if isinstance(field, str) else field
         for path in paths:
+            started = monotonic()
             if path not in compiled_by_path:
                 compiled_by_path[path] = compile_environment(after, path=path)
-            result = _verify_rule(compiled_by_path[path], after, invariant, before_hash, after_hash, path)
+            compiled = compiled_by_path[path]
+            result = _verify_rule(compiled, after, invariant, path)
             if result["status"] != "OUT_OF_SCOPE":
+                result["verification_seconds"] = monotonic() - started
+                if result["status"] in ("CANDIDATE", "AGGREGATE"):
+                    abstractions = {leaf.condition.operator for leaf in compiled.leaves.values()
+                                    if leaf.extension or leaf.text_abstraction is not None}
+                    if compiled.theory.symbols.hash_sites:
+                        abstractions.add("hash-buckets")
+                    for atom in (*_atoms(parse(invariant.get("within"))), *_atoms(parse(invariant.get("expr")))):
+                        if atom.operation == "matches" or atom.operation.startswith("semver "):
+                            abstractions.add(atom.operation)
+                    result["proof"] = {
+                        "schema": "witness-proof-v1",
+                        "versions": {"witness": "0.1.0", "encoding": "1", "flagsmith": "2.295.2",
+                                     "flagsmith_flag_engine": version("flagsmith-flag-engine"),
+                                     "z3": z3.get_version_string(), "flagsmith_sdk": version("flagsmith")},
+                        "inputs": {"before_sha256": before_hash, "after_sha256": after_hash,
+                                   "invariants_sha256": invariant_hash,
+                                   "invariant_set_version": payload.get("invariant_set_version")},
+                        "solver": {"random_seed": 0, "query_timeout_seconds": SOLVER_TIMEOUT_SECONDS,
+                                   "max_refinements": MAX_REFINEMENTS, "abstractions": sorted(abstractions)},
+                        "replay": {"endpoint": payload.get("request", {}).get("endpoint"),
+                                   "procedure": "Repeat the protected write against the before snapshot with the same invariant set."},
+                    }
                 verdicts.append(result)
     return {"verdicts": verdicts}

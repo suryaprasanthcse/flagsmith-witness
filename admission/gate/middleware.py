@@ -10,6 +10,7 @@ from django.db import connection, transaction
 from django.http import JsonResponse
 from django.utils.module_loading import import_string
 
+from compiler.canonical import canonical_hash
 from compiler.extractor import extract_in_transaction
 
 from .oracles import aggregate_observations, confirm, mode_for
@@ -36,7 +37,7 @@ def _verify(payload, timeout):
 
 def _deny(code, status, environment, mode, *, finding=None, actual=None):
     finding = finding or {}
-    return JsonResponse({
+    response = {
         "code": code,
         "invariant": finding.get("invariant"),
         "environment": {"name": environment.name, "key": environment.api_key},
@@ -45,7 +46,37 @@ def _deny(code, status, environment, mode, *, finding=None, actual=None):
         "region": finding.get("region"),
         "certificate": finding.get("certificate"),
         "mode": mode,
-    }, status=status)
+    }
+    if "proof_certificate" in finding:
+        response.update(proof_certificate=finding["proof_certificate"], proof_run=finding["proof_run"])
+    if finding.get("reason"):
+        response["reason"] = finding["reason"]
+    return JsonResponse(response, status=status)
+
+
+def _certify(finding, actual, confirmation_seconds):
+    if "proof" not in finding:
+        return finding
+    proof = finding["proof"]
+    report = {
+        **proof, "solver": {**proof["solver"], "gate_timeout_seconds": settings.WITNESS_GATE_TIMEOUT},
+        "verdicts": [{
+            "verdict": "VIOLATED", "invariant": finding["invariant"], "path": finding["path"],
+            "abstractions": proof["solver"]["abstractions"],
+            "trusted_traits": finding["invariant"].get("trusted_traits", False),
+            "witness": finding["witness"], "oracle_a": finding["oracle_a"], "oracle_b": actual,
+            "raises": finding["oracle_a"].get("raises"),
+        }],
+    }
+    certificate_id = canonical_hash(report)
+    return {
+        **finding, "certificate": certificate_id,
+        "proof_certificate": {"id": certificate_id, **report},
+        "proof_run": {"certificate": certificate_id, "invariants": [{
+            "id": finding["invariant"].get("id"), "path": finding["path"],
+            "verification_seconds": finding["verification_seconds"], "confirmation_seconds": confirmation_seconds,
+        }]},
+    }
 
 
 def _failure(code, environment, mode, warnings):
@@ -76,6 +107,7 @@ def _finish_aggregate(finding, environment, deadline):
 
 def _decide(findings, environment, mode, warnings, deadline):
     for finding in findings:
+        started = monotonic()
         aggregate = finding["status"] == "AGGREGATE"
         if aggregate:
             finding = _finish_aggregate(finding, environment, deadline)
@@ -85,7 +117,9 @@ def _decide(findings, environment, mode, warnings, deadline):
             continue
         if aggregate and status == "VIOLATED":
             if mode == "enforcing" and policy.get("on_violation", "block") == "block":
-                return _deny("witness_violation", 409, environment, mode, finding=finding, actual=finding["oracle_b"])
+                actual = finding["oracle_b"]
+                certified = _certify(finding, actual, monotonic() - started)
+                return _deny("witness_violation", 409, environment, mode, finding=certified, actual=actual)
             warnings.add("witness_violation")
             continue
         if status in ("CANDIDATE", "VIOLATED"):
@@ -97,13 +131,16 @@ def _decide(findings, environment, mode, warnings, deadline):
             if not matches:
                 warnings.add("witness_divergent")
             elif mode == "enforcing" and policy.get("on_violation", "block") == "block":
-                return _deny("witness_violation", 409, environment, mode, finding=finding, actual=actual)
+                certified = _certify(finding, actual, monotonic() - started)
+                return _deny("witness_violation", 409, environment, mode, finding=certified, actual=actual)
             else:
                 warnings.add("witness_violation")
         elif status == "UNKNOWN" and mode == "enforcing" and policy.get("on_unknown") == "block":
             return _deny("witness_unknown", 409, environment, mode, finding=finding)
         else:
             warnings.add("witness_" + status.lower())
+            if finding.get("reason") == "circular-flag-dependency":
+                warnings.add("witness_circular-flag-dependency")
     return None
 
 

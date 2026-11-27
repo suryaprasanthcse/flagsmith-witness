@@ -1,0 +1,23 @@
+{
+  "python_pids_with_cpu_activity_over_two_seconds": [],
+  "after_projects": [
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard"
+  ],
+  "before_other_python_processes": 6,
+  "before_witness_python_pids": [],
+  "before_projects": [
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard",
+    "switchyard"
+  ]
+}

@@ -4,4 +4,5 @@
 !admission/gate/*.py
 !compiler/
 !compiler/__init__.py
+!compiler/canonical.py
 !compiler/extractor.py

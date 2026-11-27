@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "oracle_agreement_on_minimized_case": true,
+  "cases": [
+    {
+      "path": "api",
+      "fixture": "minimal-cycle",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "path": "api",
+      "fixture": "self-cycle-nested",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "path": "api",
+      "fixture": "acyclic-control",
+      "status": "PROVED"
+    },
+    {
+      "path": "sdk",
+      "fixture": "minimal-cycle",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "path": "sdk",
+      "fixture": "self-cycle-nested",
+      "status": "UNKNOWN",
+      "reason": "circular-flag-dependency"
+    },
+    {
+      "path": "sdk",
+      "fixture": "acyclic-control",
+      "status": "PROVED"
+    }
+  ]
+}

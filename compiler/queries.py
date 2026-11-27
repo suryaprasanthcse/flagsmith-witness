@@ -80,6 +80,8 @@ def _refusal(theory):
 
 
 def check_formula(theory, violation, scope, *, trusted=False, timeout=1.0, raising_lint=True):
+    if theory.compiled.refusal:
+        return Finding("UNKNOWN", theory.compiled.refusal, trusted_traits=trusted)
     lints = ()
     if raising_lint:
         raised = _solve(theory, z3.And(scope, _raising(theory)), trusted, timeout)
@@ -103,6 +105,8 @@ def check(theory, invariant, *, timeout=1.0, refinements=()):
         return Finding("UNKNOWN", "composite-hashing-disabled", trusted_traits=trusted)
     if invariant.get("environments") and not {environment.key, environment.name}.intersection(invariant["environments"]):
         return Finding("OUT_OF_SCOPE")
+    if theory.compiled.refusal:
+        return Finding("UNKNOWN", theory.compiled.refusal, trusted_traits=trusted)
     scope = z3.And(encode(parse(invariant.get("within")), theory), *refinements)
     kind = invariant["kind"]
     if kind == "split":
@@ -164,6 +168,8 @@ def _weights(feature, scope, trial, buckets, model, deadline):
 
 
 def split(theory, name, weights, tolerance, scope, *, trusted=False, timeout=1.0, denominator=None):
+    if theory.compiled.refusal:
+        return Finding("UNKNOWN", theory.compiled.refusal, trusted_traits=trusted)
     feature = theory.flags[name]
     eligible = z3.And(scope, theory.issue == "", z3.BoolVal(True) if denominator is None else denominator)
     lint = check_formula(theory, z3.BoolVal(False), scope, trusted=trusted, timeout=timeout)
@@ -233,9 +239,12 @@ def _equal_flags(left, right):
 
 
 def diff(before, after, *, path="sdk", timeout=1.0):
+    first, second = (compile_environment(document, path=path) for document in (before, after))
+    if refusal := first.refusal or second.refusal:
+        return Finding("UNKNOWN", refusal)
     symbols = Symbols()
-    a = EnvironmentTheory(compile_environment(before, path=path), symbols)
-    b = EnvironmentTheory(compile_environment(after, path=path), symbols)
+    a = EnvironmentTheory(first, symbols)
+    b = EnvironmentTheory(second, symbols)
     if (a.compiled.environment.key != b.compiled.environment.key
         or not all(item.compiled.environment.use_identity_composite_key_for_hashing for item in (a, b))):
         return Finding("UNKNOWN", "incompatible environments")
@@ -271,6 +280,8 @@ def diff(before, after, *, path="sdk", timeout=1.0):
 
 
 def mine(theory, *, timeout=1.0):
+    if theory.compiled.refusal:
+        return []
     templates = []
     # Compare only features sharing a segment, as specified by the mining scope.
     for left, right in combinations(theory.compiled.features.values(), 2):
@@ -308,6 +319,10 @@ def _experiment_terms(theory, annotation):
 
 
 def experiment_checks(theory, annotation, *, tolerance=0.5, previous=None, trusted=False, timeout=1.0):
+    if theory.compiled.refusal:
+        unknown = Finding("UNKNOWN", theory.compiled.refusal, trusted_traits=trusted)
+        return {"EXP-1": unknown, "EXP-2": unknown, "EXP-3": unknown,
+                "EXP-4": [], "EXP-5": unknown if previous else None, "EXP-6": None}
     if not theory.compiled.environment.use_identity_composite_key_for_hashing:
         return {"EXP-6": {"id": "L10", "reason": "composite-hashing-disabled"}}
     _, qualified, winning, control = _experiment_terms(theory, annotation)
@@ -324,14 +339,17 @@ def experiment_checks(theory, annotation, *, tolerance=0.5, previous=None, trust
     edits = None
     if previous is not None:
         before, old_annotation = previous
-        other = EnvironmentTheory(before.compiled, theory.symbols)
-        old_flag, old_q, old_win, old_control = _experiment_terms(other, old_annotation)
-        changed = z3.Or(
-            z3.And(qualified, z3.Not(winning)) != z3.And(old_q, z3.Not(old_win)),
-            z3.And(z3.Not(qualified), z3.Not(control)) != z3.And(z3.Not(old_q), z3.Not(old_control)),
-            old_win != winning,
-            z3.And(old_win, winning, z3.Not(_equal_flags(theory.flags[annotation.feature], old_flag))),
-        )
-        edits = check_formula(theory, z3.And(returned, other.issue == "", changed),
-                              z3.And(*other.constraints), trusted=trusted, timeout=timeout)
+        if before.compiled.refusal:
+            edits = Finding("UNKNOWN", before.compiled.refusal, trusted_traits=trusted)
+        else:
+            other = EnvironmentTheory(before.compiled, theory.symbols)
+            old_flag, old_q, old_win, old_control = _experiment_terms(other, old_annotation)
+            changed = z3.Or(
+                z3.And(qualified, z3.Not(winning)) != z3.And(old_q, z3.Not(old_win)),
+                z3.And(z3.Not(qualified), z3.Not(control)) != z3.And(z3.Not(old_q), z3.Not(old_control)),
+                old_win != winning,
+                z3.And(old_win, winning, z3.Not(_equal_flags(theory.flags[annotation.feature], old_flag))),
+            )
+            edits = check_formula(theory, z3.And(returned, other.issue == "", changed),
+                                  z3.And(*other.constraints), trusted=trusted, timeout=timeout)
     return {"EXP-1": first, "EXP-2": second, "EXP-3": distribution, "EXP-4": exceptions, "EXP-5": edits, "EXP-6": None}

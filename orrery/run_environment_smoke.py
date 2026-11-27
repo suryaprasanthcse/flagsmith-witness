@@ -49,6 +49,11 @@ def observe(case, compiled=None, *, observer=None):
             observations[name] = outcome(evaluate(identifier, traits))
         except Exception as error:
             observations[name] = {"compiler_exception": type(error).__name__}
+    if compiled.refusal and comparison != "disagree" and (
+        observations["interpreter"] == observations["z3"] == {"unsupported": compiled.refusal}
+    ):
+        observations["refusal"] = compiled.refusal
+        return "refused", observations
     both = observations["interpreter"] == observations["z3"] == reference
     if comparison == "unsupported" and both:
         observations["refusal"] = reference["unsupported"]

@@ -73,7 +73,8 @@ certificate bytes across three live replays.
 
 ## Q4 · Z3 disagreement on a flag dependency cycle
 
-**Status** · Open. All six bounded F15 fixtures produced an unconfirmed
+**Status** · Resolved by the human lead. Option 2 was approved for the
+submission. All six prior bounded F15 fixtures produced an unconfirmed
 compiler-disagreement finding. A minimal SDK case has two feature flags,
 two rules, and one synthetic trait. The engine, reference and interpreter
 agree on the affected flag. Z3 selects the default state for it.
@@ -88,9 +89,9 @@ dependency-cycle path before the release candidate?
 2. Explicitly refuse the affected cyclic topology and define how that refusal
    is surfaced before revisiting support.
 
-**Recommendation** · Option 1. The pinned evaluators already give a concrete
-outcome for this case. Replay the minimized case, the full differential, and
-the planted controls after correcting the compiler.
+**Decision** · Refuse cyclic flag dependency graphs with the named reason
+`circular-flag-dependency` and document the scope in the spec and README.
+Implement engine-aligned cycle semantics after the hackathon.
 
 **Evidence** · [Bounded results](run-2026-11-28/g4-bounded.json),
 [Minimized differential](run-2026-11-28/g4-minimal-dependency.json),

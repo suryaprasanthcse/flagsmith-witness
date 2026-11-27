@@ -49,6 +49,8 @@ def _deny(code, status, environment, mode, *, finding=None, actual=None):
     }
     if "proof_certificate" in finding:
         response.update(proof_certificate=finding["proof_certificate"], proof_run=finding["proof_run"])
+    if finding.get("reason"):
+        response["reason"] = finding["reason"]
     return JsonResponse(response, status=status)
 
 
@@ -137,6 +139,8 @@ def _decide(findings, environment, mode, warnings, deadline):
             return _deny("witness_unknown", 409, environment, mode, finding=finding)
         else:
             warnings.add("witness_" + status.lower())
+            if finding.get("reason") == "circular-flag-dependency":
+                warnings.add("witness_circular-flag-dependency")
     return None
 
 

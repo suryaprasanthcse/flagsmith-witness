@@ -4,6 +4,11 @@ WITNESS is a Toggle Wars project for self-hosted open-source Flagsmith. The pre-
 
 Run the full test suite from the repository root with `.\.venv\Scripts\python.exe -m pytest` in the shared environment.
 
+For this submission, a cycle in the environment's flag dependency graph yields
+UNKNOWN with reason `circular-flag-dependency`. The admission gate follows the
+invariant's existing UNKNOWN policy. Full cycle evaluation is deferred until
+after the hackathon. [Compiler scope](docs/COMPILER_PIPELINE.md#713-flag-dependencies)
+
 ## Start the local demo
 
 With Docker Compose and Python 3.12 installed, run this PowerShell command from a clean checkout.

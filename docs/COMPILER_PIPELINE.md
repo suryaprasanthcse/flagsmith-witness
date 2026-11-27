@@ -516,7 +516,7 @@ A segment with no rules never matches `[code]`.
 - Engine 11.1 added flag-dependency resolution and reports cycles as the reason `ERROR; code=CIRCULAR_DEPENDENCY` `[code]`.
 - On segment update, the API validates segment flag dependencies and indexes segment flag references `[code]`.
 - A condition reads another flag's effective enabled state through `$.flags.<name>.enabled`. An absent flag resolves to Missing. P-16 observed the dependent flag following the referenced flag's targeting result. [P-16](../reports/s1/P-16.json)
-- **Planned encoding:** build the dependency graph; order features topologically; substitute the referenced flags' output terms symbolically. Features on a cycle are not modelled: invariants that depend on them are UNKNOWN, reason `circular-flag-dependency` (§10.4).
+- **Submission scope.** An edge connects a flag to each existing flag referenced by a rule in one of its override segments, including nested rules. A cycle anywhere in this graph, including a self-reference, makes the environment UNKNOWN with reason `circular-flag-dependency` (§10.4). The topology check applies even when a particular identity would skip a rule or shadow a reference with a trait. The same refusal applies to both compiler evaluators, invariant queries and environment diffs. Engine-aligned cycle semantics are deferred until after the hackathon.
 - A trait named like the dependency path, such as `$.flags.<name>.enabled`, replaces the read (§7.15). [F3 segments](../reports/wp04/probes/F3-segments.json)
 
 ### 7.14 Experiments

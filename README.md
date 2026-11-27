@@ -23,12 +23,25 @@ python examples/demo_m2.py
 
 The demo proposes a segment edit that would enable `admin_panel` for an
 identity whose `role` is `"contractor"`. The request returns HTTP 409 with
-the witness and both oracle observations. The demo checks that the write
-rolled back and a new evaluation still returns the disabled flag. It prints
-the location of redacted evidence under `runs/` and shuts down its isolated
-Compose project, keeping the database volume.
+the witness, both oracle observations and a canonical proof certificate.
+The demo checks that the write rolled back and a new evaluation still returns
+the disabled flag. Under `runs/`, it writes the certificate, a companion
+timing report and the protected write payload. It shuts down its isolated
+Compose project and retains the database volume. Add `--replays 3` to repeat
+the denial and compare the three certificates byte for byte.
 
-### Limits and gate coverage
+### Measured gates
+
+| Gate | Result |
+|---|---|
+| G1 baseline | 1,000,000 generated, 998,942 compared, 1,058 refused, 0 disagreements. Sixteen reachable cells fell below the 1,000-observation coverage target. [Evidence](reports/run-2026-11-28b/g1-baseline.json) |
+| G1 directed coverage | Passed. 1,000,000 generated, 999,417 compared, 583 refused, 0 disagreements. Every reachable cell met the 1,000-observation coverage target. [Evidence](reports/run-2026-11-28b/g1-directed.json) |
+| G2 live API | Passed. All 10,000 SDK and transient HTTP results agreed across 200 configurations. [Evidence](reports/run-2026-11-28b/g2-final.json) |
+| G4 planted faults | Failed. Both oracles confirmed 151 of 172 violating faults (87.79% recall against a 98% target), with 0 false VIOLATED results. The verifier proved 42 of 50 clean controls. [Evidence](reports/run-2026-11-28b/g4-live.json) |
+| G7 isolated proof latency | Passed. Proof p95 was 0.379 seconds across 160 invariants against a 1.5-second limit. All 41 HTTP confirmations agreed. [Evidence](reports/run-2026-11-28b/g7-isolated.json) |
+| G8 certificate equality | Passed. Three live HTTP 409 denials emitted byte-identical 1,726-byte certificates and rolled back across all 51 compared tables. [Evidence](reports/run-2026-11-28b/g8-live.json) |
+
+### Scope
 
 - The M2 policy covers string-valued roles. Missing and non-string roles are
   outside this demo's policy scope.
@@ -41,10 +54,6 @@ Compose project, keeping the database volume.
   observations cover that pool. [Aggregate gate](reports/aggregate-confirmation/gate.json)
 - G3 beyond the seven bounded fixtures, G5 beyond the tested confirmations,
   and G6 beyond the S2 demo writes are [unmeasured].
-- G4 failed the clean-control requirement in the bounded benchmark. The
-  full dual-oracle recall and false-violation rate are [unmeasured].
-- G8 certificate byte equality is [unmeasured]. Three live denials returned
-  the same certificate ID. The complete proof certificate artifact is pending.
 
 The run reports record the measured release gate results.
 [Continuation](reports/RUN_2026-11-28b.md) · [Previous run](reports/RUN_2026-11-28.md)

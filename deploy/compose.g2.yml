@@ -2,3 +2,11 @@ services:
   flagsmith:
     environment:
       DJANGO_DB_CONN_MAX_AGE: '0'
+      PGAPPNAME: witness-g2-api
+  flagsmith-task-processor:
+    entrypoint: ["python", "/app/witness_g2_task_processor.py"]
+    environment:
+      DJANGO_DB_CONN_MAX_AGE: '0'
+      PGAPPNAME: witness-g2-task-processor
+    volumes:
+      - ./g2_task_processor.py:/app/witness_g2_task_processor.py:ro

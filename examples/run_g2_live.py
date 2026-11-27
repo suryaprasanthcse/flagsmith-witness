@@ -12,7 +12,7 @@ import secrets
 import socket
 import subprocess
 import sys
-from time import monotonic
+from time import monotonic, sleep
 from traceback import extract_tb
 from types import SimpleNamespace
 from uuid import uuid4
@@ -59,6 +59,12 @@ print(json.dumps({"organisation": org.id, "token": token.key,
 """
 
 
+class ResponseError(RuntimeError):
+    def __init__(self, operation, status, fields):
+        self.status = status
+        super().__init__(f"{operation}: HTTP {status}; validation fields {fields}")
+
+
 def request_json(port, operation, method, path, expected, *, body=None, token=None, key=None):
     headers = {"Content-Type": "application/json"}
     if token:
@@ -79,7 +85,7 @@ def request_json(port, operation, method, path, expected, *, body=None, token=No
                         fields = sorted(payload)
                 except (ValueError, TypeError):
                     pass
-            raise RuntimeError(f"{operation}: HTTP {response.status}; validation fields {fields}")
+            raise ResponseError(operation, response.status, fields)
         return json.loads(raw) if raw else None
     finally:
         connection.close()
@@ -112,27 +118,46 @@ def fixture(admin, project, serial, rules, progress):
     return key["key"], feature["name"]
 
 
-def measure(port, credentials, report, save, configurations):
+def measure(port, credentials, report, save, configurations, sample_connections):
     def admin(operation, method, path, expected, body=None):
         return request_json(port, operation, method, path, expected, body=body, token=credentials["token"])
 
-    examples = {}
-    outcomes = Counter()
-    for first in range(0, configurations, PROJECT_SIZE):
+    def document_for(serial, key):
+        for attempt in range(3):
+            try:
+                return request_json(port, "fetch environment document", "GET", "/environment-document/", 200, key=key)
+            except ResponseError as error:
+                if error.status != 500:
+                    raise
+                report.setdefault("document_setup_errors", []).append(
+                    {"configuration": serial, "http_status": error.status, "attempt": attempt + 1}
+                )
+                save()
+                if attempt == 2:
+                    raise
+                sleep(0.5 * (attempt + 1))
+
+    examples = {
+        json.dumps([row["operator"], row["oracle_e"]["raises"], row["oracle_a"]["http_status"],
+                    row["oracle_e"]["flag"], row["oracle_a"]["flag"]], sort_keys=True): row
+        for row in report["disagreements"]
+    }
+    outcomes = Counter(report["outcomes"])
+    next_serial = report["configurations"]
+    for first in range(next_serial // PROJECT_SIZE * PROJECT_SIZE, configurations, PROJECT_SIZE):
         project = admin("create project", "POST", "/projects/", 201,
                         {"name": f"Live parity {first // PROJECT_SIZE:02}", "organisation": credentials["organisation"]})["id"]
         environments = []
         try:
-            for serial in range(first, min(first + PROJECT_SIZE, configurations)):
+            for serial in range(max(first, next_serial), min(first + PROJECT_SIZE, configurations)):
                 rules = RULES[serial % len(RULES)]
                 key, name = fixture(admin, project, serial, rules, environments)
-                document = request_json(port, "fetch environment document", "GET", "/environment-document/", 200, key=key)
+                document = document_for(serial, key)
                 if not any(override["feature"]["name"] == name
                            for segment in document["project"]["segments"] for override in segment["feature_states"]):
                     raise RuntimeError("published override missing from SDK document")
                 local = local_oracle(document)
                 remote = remote_oracle(f"http://127.0.0.1:{port}", key, timeout=20.0)
-                report["configurations"] += 1
                 operator, constant, values = rules
 
                 def person(index):
@@ -146,7 +171,6 @@ def measure(port, credentials, report, save, configurations):
                     observations = list(pool.map(remote, people))
                 for witness, b in zip(people, observations, strict=True):
                     a = local(witness)
-                    report["evaluations"] += 1
                     if a.flags is not None and b.http_status == 200 and canonicalize(a.flags) == canonicalize(b.flags):
                         outcomes["agree"] += 1
                         continue
@@ -161,12 +185,14 @@ def measure(port, credentials, report, save, configurations):
                             "oracle_e": {"flag": local_flag, "raises": a.raises},
                             "oracle_a": {"flag": api_flag, "http_status": b.http_status},
                         }
-                report.update(outcomes=dict(outcomes), disagreements=list(examples.values()))
+                report.update(configurations=serial + 1, evaluations=(serial + 1) * IDENTITIES,
+                              outcomes=dict(outcomes), disagreements=list(examples.values()))
                 save()
         finally:
             for slug in environments:
                 admin("delete environment", "DELETE", slug + "/", 204)
             admin("delete project", "DELETE", f"/projects/{project}/", 204)
+        sample_connections()
         print(json.dumps({k: report[k] for k in ("configurations", "evaluations", "outcomes")}), flush=True)
 
 
@@ -199,7 +225,22 @@ def reproduce(port, credentials, cases):
     return replays
 
 
-def run(output, configurations, run_id=None, diagnose=None):
+def run(output, configurations, run_id=None, diagnose=None, resume=None):
+    if resume is None and output.exists():
+        resume = output
+    saved = json.loads(resume.read_bytes()) if resume else None
+    if saved:
+        old_project = saved["project"]
+        old_id = old_project.removeprefix("flagsmith-witness-g2-")
+        if (len(old_id) != 10 or any(c not in "0123456789abcdef" for c in old_id)
+                or run_id not in (None, old_id) or configurations != CONFIGURATIONS
+                or saved["status"] not in ("RUNNING", "INCOMPLETE")
+                or saved["evaluations"] != saved["configurations"] * IDENTITIES
+                or not 0 <= saved["configurations"] <= configurations
+                or saved["evaluations"] != sum(saved.get("outcomes", {}).values())
+                or saved["sdk"] != version("flagsmith") or saved["engine"] != version("flagsmith-flag-engine")):
+            raise ValueError("The G2 checkpoint does not match this run")
+        run_id = old_id
     project = f"flagsmith-witness-g2-{run_id or uuid4().hex[:10]}"
     state = bootstrap.ROOT / "runs" / project
     state.mkdir(parents=True, exist_ok=run_id is not None)
@@ -224,12 +265,21 @@ def run(output, configurations, run_id=None, diagnose=None):
     report = {"status": "RUNNING", "project": project, "port": port,
               "configurations": 0, "evaluations": 0, "required_configurations": CONFIGURATIONS,
               "required_evaluations": CONFIGURATIONS * IDENTITIES, "sdk": version("flagsmith"),
-              "engine": version("flagsmith-flag-engine"), "flagsmith": "2.295.2"}
+              "engine": version("flagsmith-flag-engine"), "flagsmith": "2.295.2",
+              "outcomes": {}, "disagreements": []}
+    if saved:
+        report.update(configurations=saved["configurations"], evaluations=saved["evaluations"],
+                      outcomes=saved.get("outcomes", {}), disagreements=saved.get("disagreements", []),
+                      document_setup_errors=saved.get("document_setup_errors", []),
+                      resumed_from={"configurations": saved["configurations"], "evaluations": saved["evaluations"],
+                                    "status": saved["status"], "setup_error": saved.get("detail")})
+    previous_seconds = saved["elapsed_seconds"] if saved else 0
+    report["connection_samples"] = saved.get("connection_samples", []) if saved else []
     safe_values = list(values.values())
 
     def save():
         draft = output.with_suffix(".next.json")
-        capture = json.dumps({**report, "elapsed_seconds": round(monotonic() - start, 3)},
+        capture = json.dumps({**report, "elapsed_seconds": round(previous_seconds + monotonic() - start, 3)},
                              sort_keys=True, indent=2)
         for value in safe_values:
             if len(value) > 12:
@@ -239,6 +289,27 @@ def run(output, configurations, run_id=None, diagnose=None):
             stream.flush()
             os.fsync(stream.fileno())
         draft.replace(output)
+
+    def connection_sample():
+        sql = (
+            "select json_build_object('limit', current_setting('max_connections')::int, 'clients', "
+            "(select json_agg(backends) from (select application_name, count(*) as total, "
+            "count(*) filter (where state = 'idle') as idle from pg_stat_activity "
+            "where backend_type = 'client backend' group by application_name) backends))"
+        )
+        reading = compose("exec", "-T", "postgres", "psql", "-U", "postgres", "-At", "-c", sql,
+                          capture_output=True, encoding="utf-8", timeout=20).stdout.strip()
+        report["connection_samples"].append({"configurations": report["configurations"], **json.loads(reading)})
+        save()
+
+    def diagnostics():
+        logs = compose("logs", "--no-color", "--tail", "5000", "flagsmith", "flagsmith-task-processor", "postgres",
+                       capture_output=True, encoding="utf-8", errors="replace", timeout=30).stdout.lower()
+        markers = ("too many clients", "remaining connection slots", "operationalerror", "internal server error",
+                   "connection refused", "database connection isn't set to utc",
+                   "integrityerror", "keyerror", "typeerror", "assertionerror", "doesnotexist")
+        report["log_markers"] = {marker: logs.count(marker) for marker in markers if marker in logs}
+        connection_sample()
 
     save()
     try:
@@ -250,6 +321,19 @@ def run(output, configurations, run_id=None, diagnose=None):
         report["runtime"] = credentials["runtime"]
         if not report["runtime"] or any(report["runtime"].values()):
             raise RuntimeError("The G2 caches and retained database connections must be disabled")
+        settings_command = ("import django; django.setup(); from django.conf import settings; "
+                            "print(settings.DATABASES['default']['CONN_MAX_AGE'])")
+        worker = compose("exec", "-T", "flagsmith-task-processor", "python", "-c", settings_command,
+                         capture_output=True, encoding="utf-8", timeout=45)
+        report["task_processor_conn_max_age"] = int(worker.stdout.splitlines()[-1])
+        if report["task_processor_conn_max_age"] != 0:
+            raise RuntimeError("The G2 task processor retained database connections")
+        worker_log = compose("logs", "--no-color", "flagsmith-task-processor",
+                             capture_output=True, encoding="utf-8", errors="replace", timeout=30).stdout
+        report["task_thread_cleanup"] = "WITNESS G2 task connection cleanup enabled" in worker_log
+        if not report["task_thread_cleanup"]:
+            raise RuntimeError("The G2 task thread cleanup was not enabled")
+        connection_sample()
         if diagnose:
             cases = json.loads(diagnose.read_text(encoding="utf-8"))["disagreements"]
             report["reproductions"] = reproduce(port, credentials, cases)
@@ -258,7 +342,7 @@ def run(output, configurations, run_id=None, diagnose=None):
                 for row in report["reproductions"] for reading in row["oracle_a"]
             )
             save()
-        measure(port, credentials, report, save, configurations)
+        measure(port, credentials, report, save, configurations, connection_sample)
         if (report["outcomes"].get("agree") != configurations * IDENTITIES
                 or diagnose and not report["reproductions_agree"]):
             report["status"] = "FAIL"
@@ -274,6 +358,10 @@ def run(output, configurations, run_id=None, diagnose=None):
             report["exit_status"] = error.returncode
     finally:
         try:
+            try:
+                diagnostics()
+            except (subprocess.SubprocessError, OSError, ValueError) as failure:
+                report["diagnostics_error"] = type(failure).__name__
             compose("down", timeout=120)
             report["compose_down"] = True
         finally:
@@ -288,7 +376,10 @@ if __name__ == "__main__":
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--run-id")
     parser.add_argument("--diagnose", type=Path)
+    parser.add_argument("--resume", type=Path)
     args = parser.parse_args()
     if args.run_id and (len(args.run_id) != 10 or any(c not in "0123456789abcdef" for c in args.run_id)):
         parser.error("run ID must be ten lowercase hexadecimal characters")
-    raise SystemExit(int(not run(args.output, 1 if args.pilot else CONFIGURATIONS, args.run_id, args.diagnose)))
+    if args.resume and args.output.exists() and args.resume.resolve() != args.output.resolve():
+        parser.error("resume from the existing output or choose a new output path")
+    raise SystemExit(int(not run(args.output, 1 if args.pilot else CONFIGURATIONS, args.run_id, args.diagnose, args.resume)))

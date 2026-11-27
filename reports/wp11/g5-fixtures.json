@@ -1,0 +1,29 @@
+{
+  "fixture_cases": 9,
+  "status": {
+    "two_confirmations": "VIOLATED",
+    "offline": "UNKNOWN",
+    "pending_admission": "CANDIDATE",
+    "divergent": "DIVERGENT",
+    "exact_model_refuted": "UNKNOWN",
+    "refined_then_confirmed": "VIOLATED",
+    "refinement_exhausted": "UNKNOWN",
+    "raises_confirmed": "VIOLATED",
+    "raises_disagreed": "DIVERGENT"
+  },
+  "oracle_b": "fixture adapter",
+  "refinement_rounds": {
+    "two_confirmations": 0,
+    "offline": 0,
+    "pending_admission": 0,
+    "divergent": 0,
+    "exact_model_refuted": 0,
+    "refined_then_confirmed": 1,
+    "refinement_exhausted": 8,
+    "raises_confirmed": 0,
+    "raises_disagreed": 0
+  },
+  "definite_violations": 3,
+  "with_both_oracles": 3,
+  "missing_confirmation": 0
+}

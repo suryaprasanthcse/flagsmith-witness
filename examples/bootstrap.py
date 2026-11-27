@@ -28,7 +28,7 @@ def read_env():
 
 
 def write_env(values):
-    temporary = ROOT / ".env.tmp"
+    temporary = ENV_FILE.with_suffix(".env.tmp")
     fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as file:
         file.writelines(f"{key}={value}\n" for key, value in values.items())

@@ -6,12 +6,12 @@ import os
 import subprocess
 from time import monotonic
 
+import bootstrap
 import run_s2 as s2
 from bootstrap import ROOT, read_env
 
 PROJECT = "flagsmith-witness-m2-b"
-COMPOSE = [
-    "docker", "compose", "--project-name", PROJECT, "--env-file", ".env",
+COMPOSE_FILES = [
     "-f", "deploy/compose.yml", "-f", "deploy/compose.witness.yml", "-f", "deploy/compose.m2.yml",
 ]
 POLICY = {
@@ -24,18 +24,22 @@ POLICY = {
 
 
 def compose(*args, gate="enabled", **kwargs):
-    env = {name: value for name, value in os.environ.items() if name not in read_env()}
+    settings = read_env()
+    env = {name: value for name, value in os.environ.items() if name not in settings}
     env["WITNESS_GATE"] = gate
     if args == ("build", "flagsmith"):
         args = (*args, "witness")
-    return subprocess.run([*COMPOSE, *args], cwd=ROOT, env=env, check=True, **kwargs)
+    command = [
+        "docker", "compose", "--project-name", PROJECT, "--env-file", str(bootstrap.ENV_FILE), *COMPOSE_FILES,
+    ]
+    return subprocess.run([*command, *args], cwd=ROOT, env=env, check=True, **kwargs)
 
 
-def setup(port):
-    config = ROOT / "runs" / "m2-invariants.json"
+def setup(port, config=None):
+    config = config or ROOT / "runs" / "m2-invariants.json"
     config.parent.mkdir(parents=True, exist_ok=True)
     config.write_text(json.dumps([POLICY], indent=2), encoding="utf-8")
-    s2.prepare(port)
+    s2.prepare(port, wait_timeout=600)
     from run_wp12_gate import mode
 
     mode("enforcing", create=True)
@@ -95,18 +99,23 @@ def replay():
     return 0 if verdict["passed"] else 1
 
 
+def configure(*, output, fixture):
+    s2.PROJECT = PROJECT
+    s2.IMAGE = "witness-gate-flagsmith:2.295.2"
+    s2.MIDDLEWARE = "witness_admission.middleware.AdmissionGate"
+    s2.SETTINGS_MODULE = "witness_admission.settings"
+    s2.OUTPUT = output
+    s2.FIXTURE = fixture
+    s2.compose = compose
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("prepare", "replay"))
     parser.add_argument("--port", type=int, default=18129)
     args = parser.parse_args()
-    s2.PROJECT = PROJECT
-    s2.IMAGE = "witness-gate-flagsmith:2.295.2"
-    s2.MIDDLEWARE = "witness_admission.middleware.AdmissionGate"
-    s2.SETTINGS_MODULE = "witness_admission.settings"
-    s2.OUTPUT = ROOT / "reports" / "run-2026-11-27b" / "m2"
-    s2.FIXTURE = ROOT / "runs" / "m2-fixture.json"
-    s2.compose = compose
+    configure(output=ROOT / "reports" / "run-2026-11-27b" / "m2",
+              fixture=ROOT / "runs" / "m2-fixture.json")
     if args.stage == "prepare":
         setup(args.port)
         return 0

@@ -11,7 +11,7 @@ services:
       WITNESS_INVARIANTS_FILE: /work/invariants.json
       WITNESS_HOST: 0.0.0.0
     volumes:
-      - ../runs/m2-invariants.json:/work/invariants.json:ro
+      - ${WITNESS_M2_INVARIANTS_FILE:-../runs/m2-invariants.json}:/work/invariants.json:ro
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8765/health', timeout=2).status == 200"]
       interval: 3s

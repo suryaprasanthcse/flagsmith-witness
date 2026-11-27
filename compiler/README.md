@@ -17,9 +17,12 @@ share the caller's symbolic identity residue. Unsupported regex constructs,
 float MODULO and comparisons between distinct prereleases use abstract atoms
 with concrete bindings for differential runs.
 
-The Orrery smoke runner uses a one-feature environment. Rule and override
-compilation belongs to WP08.
+WP08 exposes `environment.compile_environment` for a full SDK document.
+Its interpreter and Z3 substitution entry points return typed flag results,
+matched segments, a raising outcome or a named refusal. The symbolic theory
+provides typed trait inputs, identity hash sites, and selected flag outputs.
 
 ```text
 python -m orrery.run_condition_smoke --extended --output reports/wp07/g1-extended.json
+python -m orrery.run_environment_smoke --output reports/wp08/g1-smoke.json
 ```

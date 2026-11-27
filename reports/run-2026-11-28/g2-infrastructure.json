@@ -1,0 +1,10 @@
+{
+  "project": "flagsmith-witness-g2-f59132ba0e",
+  "limit": 100,
+  "reserved_superuser": 3,
+  "observed_idle": 63,
+  "operational_error_lines": 43,
+  "too_many_clients_lines": 86,
+  "transient_identity_server_error_lines": 1,
+  "capture": "marker counts from last up to 10000 Flagsmith container log lines; PostgreSQL connection settings and state from psql"
+}

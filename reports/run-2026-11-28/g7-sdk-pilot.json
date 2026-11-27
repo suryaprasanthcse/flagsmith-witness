@@ -1,0 +1,1153 @@
+{
+  "status": "PASS",
+  "p95_seconds": 1.0099618,
+  "limit_seconds": 1.5,
+  "samples": 160,
+  "features": 100,
+  "segments": 50,
+  "invariants_per_profile": 20,
+  "profiles": [
+    "BP1",
+    "BP2",
+    "BP3",
+    "BP4",
+    "BP5",
+    "BP6",
+    "BP7",
+    "BP8"
+  ],
+  "evaluation_path": "sdk",
+  "statuses": {
+    "PROVED": 99,
+    "CANDIDATE": 38,
+    "UNKNOWN": 23
+  },
+  "oracle_b_samples": 0,
+  "oracle_b_p95_seconds": "[unmeasured]",
+  "oracle_b_disagreements": [],
+  "sdk": "6.7.0",
+  "engine": "11.1.2",
+  "z3": "4.15.4.0",
+  "samples_detail": [
+    {
+      "invariant": "BP1-00",
+      "seconds": 0.0412911,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-01",
+      "seconds": 0.0147024,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-02",
+      "seconds": 0.0140283,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-03",
+      "seconds": 0.0132827,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-04",
+      "seconds": 0.0165943,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-05",
+      "seconds": 0.0085651,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-06",
+      "seconds": 0.0111457,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-07",
+      "seconds": 0.0118422,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-08",
+      "seconds": 0.012603,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-09",
+      "seconds": 0.0142368,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-10",
+      "seconds": 0.0192735,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-11",
+      "seconds": 0.0149393,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-12",
+      "seconds": 0.0189426,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-13",
+      "seconds": 0.016916,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-14",
+      "seconds": 0.0239619,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-15",
+      "seconds": 0.0121019,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-16",
+      "seconds": 0.0215172,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-17",
+      "seconds": 0.0123341,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-18",
+      "seconds": 0.0196117,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP1-19",
+      "seconds": 0.0139373,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-00",
+      "seconds": 0.0127665,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-01",
+      "seconds": 0.0107655,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-02",
+      "seconds": 0.0147464,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-03",
+      "seconds": 0.0144855,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-04",
+      "seconds": 0.0105427,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-05",
+      "seconds": 0.0152085,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-06",
+      "seconds": 0.0140435,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-07",
+      "seconds": 0.0118025,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-08",
+      "seconds": 0.0108574,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-09",
+      "seconds": 0.0134461,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-10",
+      "seconds": 0.2031034,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-11",
+      "seconds": 0.0181735,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-12",
+      "seconds": 0.1258296,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-13",
+      "seconds": 0.0317204,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-14",
+      "seconds": 1.0225733,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-15",
+      "seconds": 0.0199029,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-16",
+      "seconds": 0.1878312,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-17",
+      "seconds": 0.0161783,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-18",
+      "seconds": 0.2126556,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP2-19",
+      "seconds": 0.0221385,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-00",
+      "seconds": 0.0660815,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-01",
+      "seconds": 0.0338004,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-02",
+      "seconds": 0.0213944,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-03",
+      "seconds": 0.0225409,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-04",
+      "seconds": 0.0178255,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-05",
+      "seconds": 0.0181441,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-06",
+      "seconds": 0.0213301,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-07",
+      "seconds": 0.0216385,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-08",
+      "seconds": 0.0174493,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-09",
+      "seconds": 0.0179519,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-10",
+      "seconds": 1.0396514,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-11",
+      "seconds": 0.0238275,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-12",
+      "seconds": 1.0250037,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-13",
+      "seconds": 0.0141721,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-14",
+      "seconds": 1.0306714,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-15",
+      "seconds": 0.0141407,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-16",
+      "seconds": 1.0209198,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-17",
+      "seconds": 0.0124032,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-18",
+      "seconds": 1.0330573,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP3-19",
+      "seconds": 0.0284246,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-00",
+      "seconds": 0.0236903,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-01",
+      "seconds": 0.0218375,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-02",
+      "seconds": 0.0194674,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-03",
+      "seconds": 0.027139,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-04",
+      "seconds": 0.0233682,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-05",
+      "seconds": 0.0276361,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-06",
+      "seconds": 0.0218901,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-07",
+      "seconds": 0.0332266,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-08",
+      "seconds": 0.0450386,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-09",
+      "seconds": 0.0317716,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-10",
+      "seconds": 0.2418436,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-11",
+      "seconds": 0.0310187,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-12",
+      "seconds": 0.1979305,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-13",
+      "seconds": 0.0280356,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-14",
+      "seconds": 0.2085307,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-15",
+      "seconds": 0.0288499,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-16",
+      "seconds": 0.2408642,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-17",
+      "seconds": 0.0309245,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-18",
+      "seconds": 0.2201162,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP4-19",
+      "seconds": 0.0260455,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-00",
+      "seconds": 0.0257928,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-01",
+      "seconds": 0.0305403,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-02",
+      "seconds": 0.0420102,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-03",
+      "seconds": 0.0261778,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-04",
+      "seconds": 0.0188615,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-05",
+      "seconds": 0.033982,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-06",
+      "seconds": 0.0250838,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-07",
+      "seconds": 0.020322,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-08",
+      "seconds": 0.0382462,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-09",
+      "seconds": 0.0216745,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-10",
+      "seconds": 0.0420495,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-11",
+      "seconds": 0.0194521,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-12",
+      "seconds": 0.0488656,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-13",
+      "seconds": 0.021385,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-14",
+      "seconds": 0.0590868,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-15",
+      "seconds": 0.0257191,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-16",
+      "seconds": 0.0367384,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-17",
+      "seconds": 0.0213274,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-18",
+      "seconds": 0.0382223,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP5-19",
+      "seconds": 0.0206315,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-00",
+      "seconds": 0.079492,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-01",
+      "seconds": 0.0836696,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-02",
+      "seconds": 0.8733441,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-03",
+      "seconds": 0.0772207,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-04",
+      "seconds": 0.0725445,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-05",
+      "seconds": 0.0701571,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-06",
+      "seconds": 0.07104,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-07",
+      "seconds": 0.0599768,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-08",
+      "seconds": 0.9729433,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-09",
+      "seconds": 0.0990986,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-10",
+      "seconds": 1.0666426,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-11",
+      "seconds": 0.0959213,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-12",
+      "seconds": 1.0099618,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-13",
+      "seconds": 0.0916847,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-14",
+      "seconds": 0.9213961,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-15",
+      "seconds": 0.0808481,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-16",
+      "seconds": 0.8737207,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-17",
+      "seconds": 0.1131609,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-18",
+      "seconds": 0.9711511,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP6-19",
+      "seconds": 0.0918317,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-00",
+      "seconds": 0.0443798,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-01",
+      "seconds": 0.0377893,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-02",
+      "seconds": 0.3959527,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-03",
+      "seconds": 0.0433158,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-04",
+      "seconds": 0.0467089,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-05",
+      "seconds": 0.0375588,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-06",
+      "seconds": 0.0440492,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-07",
+      "seconds": 0.0481018,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-08",
+      "seconds": 0.332805,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-09",
+      "seconds": 0.0523084,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-10",
+      "seconds": 0.3454499,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-11",
+      "seconds": 0.0354231,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-12",
+      "seconds": 0.3234641,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-13",
+      "seconds": 0.0292266,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-14",
+      "seconds": 0.2633189,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-15",
+      "seconds": 0.0276188,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-16",
+      "seconds": 0.2597624,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-17",
+      "seconds": 0.0275295,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-18",
+      "seconds": 0.2694661,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP7-19",
+      "seconds": 0.0269959,
+      "status": "PROVED",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-00",
+      "seconds": 0.6314905,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-01",
+      "seconds": 0.0264061,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-02",
+      "seconds": 0.3383756,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-03",
+      "seconds": 0.0208942,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-04",
+      "seconds": 1.024526,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-05",
+      "seconds": 0.0217642,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-06",
+      "seconds": 0.6028814,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-07",
+      "seconds": 0.0355895,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-08",
+      "seconds": 0.5680914,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-09",
+      "seconds": 0.0211876,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-10",
+      "seconds": 0.6573611,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-11",
+      "seconds": 0.0293036,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-12",
+      "seconds": 0.2237015,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-13",
+      "seconds": 0.0240514,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-14",
+      "seconds": 0.3303933,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-15",
+      "seconds": 0.0299233,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-16",
+      "seconds": 0.4193662,
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-17",
+      "seconds": 0.024308,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-18",
+      "seconds": 0.069631,
+      "status": "CANDIDATE",
+      "reason": null,
+      "refinement_rounds": 0
+    },
+    {
+      "invariant": "BP8-19",
+      "seconds": 0.0259291,
+      "status": "UNKNOWN",
+      "reason": "integer-out-of-range",
+      "refinement_rounds": 0
+    }
+  ]
+}

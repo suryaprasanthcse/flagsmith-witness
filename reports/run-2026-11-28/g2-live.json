@@ -1,0 +1,44 @@
+{
+  "compose_down": true,
+  "configurations": 200,
+  "disagreements": [
+    {
+      "configuration": 90,
+      "constant": "staff,partner",
+      "operator": "IN",
+      "oracle_a": {
+        "flag": null,
+        "http_status": 500
+      },
+      "oracle_e": {
+        "flag": {
+          "enabled": true,
+          "reason": "TARGETING_MATCH",
+          "value": "cohort-090",
+          "variant": null
+        },
+        "raises": null
+      },
+      "witness": {
+        "identifier": "g2-090-person-01",
+        "traits": {
+          "audience": "partner"
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 1595.266,
+  "engine": "11.1.2",
+  "evaluations": 10000,
+  "flagsmith": "2.295.2",
+  "outcomes": {
+    "agree": 9999,
+    "unexplained": 1
+  },
+  "port": 52748,
+  "project": "flagsmith-witness-g2-f59132ba0e",
+  "required_configurations": 200,
+  "required_evaluations": 10000,
+  "sdk": "6.7.0",
+  "status": "FAIL"
+}

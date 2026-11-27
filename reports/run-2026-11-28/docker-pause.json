@@ -1,0 +1,32 @@
+[
+  {
+    "project": "flagsmith-witness-aggregate-20261128",
+    "running_containers": 0,
+    "remaining_containers": 0,
+    "retained_volumes": 1
+  },
+  {
+    "project": "flagsmith-witness-g2-f59132ba0e",
+    "running_containers": 0,
+    "remaining_containers": 0,
+    "retained_volumes": 1
+  },
+  {
+    "project": "flagsmith-witness-g7-73693f3da5",
+    "running_containers": 0,
+    "remaining_containers": 0,
+    "retained_volumes": 1
+  },
+  {
+    "project": "flagsmith-witness-demo-808871af80",
+    "running_containers": 0,
+    "remaining_containers": 0,
+    "retained_volumes": 1
+  },
+  {
+    "project": "flagsmith-witness-demo-2e459f1c4a",
+    "running_containers": 0,
+    "remaining_containers": 0,
+    "retained_volumes": 1
+  }
+]

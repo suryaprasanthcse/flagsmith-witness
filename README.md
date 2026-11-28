@@ -92,3 +92,7 @@ docker compose --project-name flagsmith-witness --env-file .env -f deploy/compos
 ```
 
 For a second checkout on the same machine, set `WITNESS_COMPOSE_PROJECT` to a unique Compose project name and `WITNESS_PORT` to an unused loopback port before running the setup command. Use that project name in the stop command.
+
+## License
+
+Copyright 2026 Surya Prasanth R. Licensed under either of the [Apache License 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option.

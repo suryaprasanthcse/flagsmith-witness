@@ -428,7 +428,7 @@ by its hash, using the same invariant set and settings.
 | EXP-5 | While an experiment runs, segment edits that would change the results of EXP-1 to EXP-3 are denied (enforcing) or reported (advisory). | Compare both effective precedence chains before and after the edit, with the materialized audience copy. [S4 segment edits](../reports/s4/S4_REPORT.md#segment-edits) |
 | EXP-6 | The environment uses the composite identity key for hashing. | L10 finding when composite hashing is disabled. [P-11](../reports/s1/P-11.json) |
 
-EXP-1, EXP-2, EXP-3 and EXP-5 follow COMPILER_PIPELINE.md §8.8: a finding that needs a `$.`-named trait is labelled **via context-path trait (F3)**, and a pre-check may opt out with an explicit `trusted_traits` assumption, recorded in its certificate. [F3 experiment](../reports/wp04/probes/F3-experiment.json)
+EXP-1, EXP-2, EXP-3 and EXP-5 follow COMPILER_PIPELINE.md §8.8: a finding that needs a `$.`-named trait is labelled **via context-path trait (F3)**, and a pre-check may opt out with an explicit `trusted_traits` assumption, recorded in its certificate.
 
 In S4, the system override had priority 2, and ordinary overrides at priorities 0 and 1 took precedence when their rules matched. Read the effective override chain for each path. Other priority arrangements are `[unmeasured]` by S4. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 

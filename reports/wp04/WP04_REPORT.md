@@ -72,7 +72,7 @@ One author read the engine source, then wrote both the reference and the generat
 
 ## Where the spec and the engine disagree
 
-Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. The specs were later updated for F1 to F4 (`e128501`, `2bb0555`); F5 to F9 are not applied. **F2 and F3 were then probed on the live API** ([below](#live-api-probes-f2-and-f3)). F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
+Each row was measured on the in-process engine by [test_findings.py](../../orrery/reference/tests/test_findings.py) (test names start with the id). F2 and the F3 trait replacement were also checked on the offline Python SDK. These rows are about the in-process engine. The specs were later updated for F1 to F4 (`e128501`, `2bb0555`); F5 to F9 are not applied. **F2 was then probed on the live API** ([below](#live-api-probe-f2)); a live probe of F3 was reported privately to Flagsmith. F6 on the API side is read from source only. Live API behaviour for F1, F4, F5, F7, F8 and F9 is [unmeasured]. Section numbers are from [COMPILER_PIPELINE.md](../../docs/COMPILER_PIPELINE.md).
 
 | Id | Spec said | Engine 11.1.2 does |
 | --- | --- | --- |
@@ -88,9 +88,9 @@ Each row was measured on the in-process engine by [test_findings.py](../../orrer
 
 §7.13 also still says the dependency representation has not been read. S1 P-16 measured `$.flags.<name>.enabled`.
 
-## Live API probes (F2 and F3)
+## Live API probe (F2)
 
-Run on 2026-11-26 IST against Flagsmith `2.295.2` in its own Compose project (`flagsmith-witness-wp04`, loopback port 18040), then taken down with the volume kept. Client-key requests are signed with the environment's public client-side key. Captures hold each request body, status and response, with keys redacted. [Probe script](../../examples/run_wp04_probes.py) · [versions](probes/versions.json) · [fixture](probes/fixture.json)
+Run on 2026-11-26 IST against Flagsmith `2.295.2` in its own Compose project (`flagsmith-witness-wp04`, loopback port 18040), then taken down with the volume kept. Client-key requests are signed with the environment's public client-side key. Captures hold each request body, status and response, with keys redacted. [versions](probes/versions.json) · [fixture](probes/fixture.json)
 
 ### F2: identity overrides for number-like identifiers
 
@@ -103,32 +103,9 @@ Run on 2026-11-26 IST against Flagsmith `2.295.2` in its own Compose project (`f
 
 Why, read from the pinned API source: `evaluation/mappers.py` takes the overrides from the stored identity and guards them with `$.identity.key IS_SET`, not with an identifier match. So no normalization applies.
 
-### F3: path-named traits sent with a client-side key
+### F3
 
-**Reproduced.** A client-side key holder changed segment membership and experiment assignment.
-
-| Check | Before | With the trait | Capture |
-| --- | --- | --- | --- |
-| Rollout 50%, identity outside it, trait `$.identity.key` | `control` (DEFAULT) | `blue` (SPLIT) | [F3-experiment.json](probes/F3-experiment.json) |
-| Rollout 50%, identity inside it, trait `$.identity.key` | `green` (SPLIT) | `control` (DEFAULT) | same |
-| Segment on `$.identity.identifier` | not matched | matched | [F3-segments.json](probes/F3-segments.json) |
-| Segment on `$.identity.key` | not matched | matched | same |
-| Segment on `$.environment.name` | not matched | matched | same |
-| Segment on `$.flags.f3_paid.enabled`, with that flag off | not matched | matched | same |
-
-- The probe chose split trait values using the rollout segment's id, read from the server-side document. A client finding a value by trial and error is [unmeasured].
-- A transient trait affected only its own request. A persisting identify request, or `POST /traits/`, stored it, and later requests without traits kept the new assignment. After the identify write this included a **server-key request**. `"trait_value": null` removed it.
-- The variant did not move: six trait values that each kept one identity enrolled all gave `blue`.
-- Server-side local evaluation without the trait was unaffected.
-- On the API, a `$.identity.identifier` or `$.identity.key` trait did **not** remove an identity override. On the SDK path the `$.identity.identifier` trait does.
-- A split with an empty property ignored the trait.
-- With `allow_client_traits` off, client identify traits were ignored and `POST /traits/` returned 400. A trait stored before the switch still applied, and a server key could still send one. [F3-client-traits-off.json](probes/F3-client-traits-off.json)
-
-The first run of the switched-off check was invalid and was replaced. The probe changed the setting from another process, and the API caches environments in memory for 60 seconds, so the old setting still applied. The probe now waits 65 seconds.
-
-[unmeasured]: Flagsmith SaaS, the Edge API and DynamoDB identity storage, client-side SDKs (requests were plain HTTP), exposure events, the dashboard.
-
-> **Before this repository is pushed or made public:** F3 is described in this report, in the specs (`e128501`, `2bb0555`), in the probe captures and script, and in `test_findings.py`. Decide on the private report to Flagsmith first. A draft is at `reports/wp04/PRIVATE_F3_DRAFT.md`, which git ignores. Nothing was sent.
+A live API probe of F3 was reported privately to Flagsmith on 28 Nov 2026. Its script, captures and details are withheld from this public copy until Flagsmith responds. The in-process behaviour in the table above, and how WITNESS handles it (COMPILER_PIPELINE.md §7.15, §8.8, lint L16), are unchanged.
 
 ## Decisions from the human lead (2026-11-26)
 
@@ -203,20 +180,4 @@ uv pip sync --python .venv\Scripts\python.exe orrery/reference/requirements.txt
 
 The saved parity files record code commit `8f39d7d`. Parity needs no Docker.
 
-The live probes need the stack. Set a separate project and port first.
-
-```powershell
-$env:WITNESS_COMPOSE_PROJECT = "flagsmith-witness-wp04"; $env:WITNESS_PORT = "18040"
-```
-
-```powershell
-.\.venv\Scripts\python.exe examples/bootstrap.py
-```
-
-```powershell
-.\.venv\Scripts\python.exe examples/run_wp04_probes.py
-```
-
-```powershell
-docker compose --project-name flagsmith-witness-wp04 --env-file .env -f deploy/compose.yml down
-```
+The live probe script is withheld from this public copy (see F3 above).

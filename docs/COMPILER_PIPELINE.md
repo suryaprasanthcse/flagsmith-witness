@@ -430,7 +430,7 @@ Identity-key hash sites use the composite key from §5.1. [P-11](../reports/s1/P
 |---|---|---|
 | PERCENTAGE_SPLIT, empty property | [segment key, κ] (legacy behaviour) `[code]` | h_σ, one per segment key |
 | PERCENTAGE_SPLIT on `$.identity.key`, no trait of that name | [segment key, κ] `[code]` | The same h_σ as the empty property |
-| PERCENTAGE_SPLIT on `$.identity.key`, with a trait of that name | [segment key, `str(operand)`] of the normalized trait; the empty property still hashes κ. [F3 experiment](../reports/wp04/probes/F3-experiment.json) · [F3 segments](../reports/wp04/probes/F3-segments.json) | As for a trait source |
+| PERCENTAGE_SPLIT on `$.identity.key`, with a trait of that name | [segment key, `str(operand)`] of the normalized trait; the empty property still hashes κ. [live capture withheld; reported privately to Flagsmith] | As for a trait source |
 | PERCENTAGE_SPLIT on a trait | [segment key, `str(operand)`] of the normalized trait, so `"007"` hashes as `"7"`. [F8](../orrery/reference/tests/test_findings.py) | An uninterpreted function H_seg(`str(operand)`); when the trait ranges over a finite set fixed by other conditions, the compiler enumerates the exact residues instead |
 | Multivariate | [payload hashing key, κ] `[code]` | h_σ, one per payload hashing key |
 
@@ -508,7 +508,7 @@ A segment with no rules never matches `[code]`.
 - **Symbolic queries** add id ∉ dom_π(T) as string disequalities. An identifier dropped on a path is an ordinary identity there.
 - **Each identifier t in dom_π(T)** is checked by a separate query with id = t fixed and its payloads substituted; its traits stay symbolic, because other features may still depend on them.
 - Identity overrides take precedence over segment overrides. [P-17](../reports/s1/P-17.json)
-- **SDK path:** a trait named `$.identity.identifier` replaces the value the override's match reads, so it can remove the identity's own override. **API path:** it cannot, and neither can a `$.identity.key` trait. [in-process tests](../orrery/reference/tests/test_findings.py) · [F3 segments](../reports/wp04/probes/F3-segments.json)
+- **SDK path:** a trait named `$.identity.identifier` replaces the value the override's match reads, so it can remove the identity's own override. **API path:** it cannot, and neither can a `$.identity.key` trait. [in-process tests](../orrery/reference/tests/test_findings.py)
 - **API path:** overrides are loaded from stored identities, also for transient requests `[code]`. **SDK path:** they appear in the document when `use_identity_overrides_in_local_eval` is on `[code]`.
 
 ### 7.13 Flag dependencies
@@ -517,13 +517,13 @@ A segment with no rules never matches `[code]`.
 - On segment update, the API validates segment flag dependencies and indexes segment flag references `[code]`.
 - A condition reads another flag's effective enabled state through `$.flags.<name>.enabled`. An absent flag resolves to Missing. P-16 observed the dependent flag following the referenced flag's targeting result. [P-16](../reports/s1/P-16.json)
 - **Submission scope.** An edge connects a flag to each existing flag referenced by a rule in one of its override segments, including nested rules. A cycle anywhere in this graph, including a self-reference, makes the environment UNKNOWN with reason `circular-flag-dependency` (§10.4). The topology check applies even when a particular identity would skip a rule or shadow a reference with a trait. The same refusal applies to both compiler evaluators, invariant queries and environment diffs. Engine-aligned cycle semantics are deferred until after the hackathon.
-- A trait named like the dependency path, such as `$.flags.<name>.enabled`, replaces the read (§7.15). [F3 segments](../reports/wp04/probes/F3-segments.json)
+- A trait named like the dependency path, such as `$.flags.<name>.enabled`, replaces the read (§7.15). [live capture withheld; reported privately to Flagsmith]
 
 ### 7.14 Experiments
 
 - An experiment's rollout is a system segment named `experiment-<id>-rollout`, with `is_system_segment` set and `managed_by=experiment`. It has an ALL rule with PERCENTAGE_SPLIT on `$.identity.key`. When an audience is configured, use the frozen subtree in the system segment. The tested rollout used a separate ALL wrapper for that subtree. [P-12](../reports/s1/P-12.json)
 - Its segment override carries the enabled state, value and variant weights. The fixture's environment-default weights were zero in the draft document. An edit to the source audience left the running rollout's copied rules and observed assignments intact. [P-12](../reports/s1/P-12.json)
-- Rollout eligibility hashes the value that `$.identity.key` resolves to, which a trait of that name replaces (§7.15). Variant selection hashes κ and is not affected. [F3 experiment](../reports/wp04/probes/F3-experiment.json)
+- Rollout eligibility hashes the value that `$.identity.key` resolves to, which a trait of that name replaces (§7.15). Variant selection hashes κ and is not affected. [live capture withheld; reported privately to Flagsmith]
 - Encode the materialized rollout as an ordinary segment and override for API and Python SDK local assignment. Use the copied subtree for the EXP templates (§8.6). In S4, the system override at priority 2 followed ordinary overrides at priorities 0 and 1. All three evaluators measured the same ordinary override pre-emption. Exposure event delivery remains `[unmeasured]`. [S4 rollout](../reports/s4/running-document.json) · [S4 assignments](../reports/s4/assignments.json)
 
 ### 7.15 Context-path properties
@@ -540,7 +540,7 @@ A segment with no rules never matches `[code]`.
 
 value(p) = the trait p if tag_p ≠ MISS, otherwise the context value.
 
-The result goes through scalar normalization (§6.1). The empty property is never replaced. The engine looks the trait up first `[code]`. A client-side key can set such traits on the live API, where a persisted one also applies to later requests that send no traits. [F3 segments](../reports/wp04/probes/F3-segments.json) · [F3 experiment](../reports/wp04/probes/F3-experiment.json) · [F3 client traits off](../reports/wp04/probes/F3-client-traits-off.json)
+The result goes through scalar normalization (§6.1). The empty property is never replaced. The engine looks the trait up first `[code]`. [live capture withheld; reported privately to Flagsmith]
 
 **Supported forms.** Dotted names under `$.identity`, `$.environment` and `$.flags`; the pinned JSONPath library accepts `-` after a name's first character `[code]`. A property starting with `$.` that is not valid JSONPath is only a trait name. The rest is refused by name (§10.4): other JSONPath syntax (`unsupported-jsonpath`), `$.features` and `$.segments` (`unmodelled-context-root`), and flag `metadata` (`flag-metadata`).
 
@@ -629,7 +629,7 @@ Applies to `never`, `always`, `split` and the experiment checks that search for 
 
 - A reported witness that sets a `$.`-named trait is labelled **via context-path trait (F3)**. If step 1 was UNKNOWN, the label does not claim that no other witness exists.
 - An invariant or an experiment pre-check may opt out with an explicit **trusted-traits assumption** (MASTER_BLUEPRINT.md §5.2, §7): no `$.`-named trait is ever set. Only step 1 runs, a PROVED verdict holds only under the assumption, and the certificate records it (§13).
-- The assumption is the invariant author's statement. Turning `allow_client_traits` off does not establish it: stored traits still apply, and server-side keys can still send them. [F3 client traits off](../reports/wp04/probes/F3-client-traits-off.json)
+- The assumption is the invariant author's statement. Configuration switches alone do not establish it.
 
 ### 8.9 Out-of-range integers
 
@@ -742,7 +742,7 @@ Lints need no invariants. Their findings are warnings, unless an invariant or th
 | L13 | PERCENTAGE_SPLIT value outside [0, 100], or unparsable | Parse | P-15 |
 | L14 | Condition constant that fails to cast for every kind the trait takes in observed data | Needs observed traits | B6 |
 | L15 | Identity override on an identifier that SDK local evaluation drops, while the API applies it | Check the identifier against §7.12 | [F2](../reports/wp04/probes/F2.json) |
-| L16 | A segment reads a `$.` property, so whoever sends traits can steer it | Syntactic | [F3 segments](../reports/wp04/probes/F3-segments.json) · [F3 experiment](../reports/wp04/probes/F3-experiment.json) |
+| L16 | A segment reads a `$.` property, so whoever sends traits can steer it | Syntactic | [live capture withheld; reported privately to Flagsmith] |
 | L17 | Condition constant contains more than 4,300 consecutive digits | Scan the configured constant during compilation and keep modeling its behavior | [WP04 report](../reports/wp04/WP04_REPORT.md#open-questions-for-the-human-lead). The default pinned admin serializer rejected a 4,301-digit value at its 1,000-character limit. [F6 document](../reports/wp04/probes/F6.json) |
 | L18 | evaluation can raise | Search in scope during a `never`, `split` or EXP check. Record the witness and exception class. | §8.1 |
 

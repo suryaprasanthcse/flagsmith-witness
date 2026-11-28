@@ -1,6 +1,10 @@
 # WITNESS
 
-WITNESS is a Toggle Wars project for self-hosted open-source Flagsmith. The pre-event planning notes are in [docs/MASTER_BLUEPRINT.md](docs/MASTER_BLUEPRINT.md), [docs/COMPILER_PIPELINE.md](docs/COMPILER_PIPELINE.md), and [docs/ORRERY_SPEC.md](docs/ORRERY_SPEC.md).
+WITNESS is a Toggle Wars project for self-hosted open-source Flagsmith.
+
+The pre-event notes were written on 23 Nov 2026 and committed unchanged in
+`e7e0e1c`. The files in `docs/` are the later versions edited during the event.
+[Original master blueprint](../../blob/e7e0e1cc89442038805d4613ca865f997e3f0c47/docs/MASTER_BLUEPRINT.md) · [Original compiler pipeline](../../blob/e7e0e1cc89442038805d4613ca865f997e3f0c47/docs/COMPILER_PIPELINE.md) · [Original Orrery spec](../../blob/e7e0e1cc89442038805d4613ca865f997e3f0c47/docs/ORRERY_SPEC.md)
 
 Run the full test suite from the repository root with `.\.venv\Scripts\python.exe -m pytest` in the shared environment.
 
@@ -11,6 +15,13 @@ feature flag invariants. It uses Z3 to find a concrete identity that violates a
 policy and replays that identity through the SDK engine and the live API
 evaluator in the pending write transaction. If both confirm a violation in
 enforcing mode, the gate rejects the write and rolls it back.
+
+### How this was built
+
+OpenAI Codex wrote the code in separate Git worktrees. A Claude session verified
+each run report and reran the test suite. As the human lead, I made every design
+and scope decision. Those decisions are recorded in the project reports.
+[Open questions](reports/OPEN_QUESTIONS.md) · [WP04 decisions list](reports/wp04/WP04_REPORT.md#decisions-from-the-human-lead-2026-11-26)
 
 ### M2 demo
 
@@ -40,6 +51,10 @@ the denial and compare the three certificates byte for byte.
 | G4 planted faults | Failed. Both oracles confirmed 151 of 172 violating faults (87.79% recall against a 98% target), with 0 false VIOLATED results. The verifier proved 42 of 50 clean controls. Flagsmith rejected 12 F08 over-allocation fixtures at materialization. The live run used under-allocation splits totalling 90% for those fixtures, and those splits still violated the 50/50 invariant. All 8 DIVERGENT verdicts came from F12 stored-identity overrides. The SDK applied the override, and the API evaluator returned the default. [Evidence](reports/run-2026-11-28b/g4-live.json) · [Run report](reports/RUN_2026-11-28b.md) |
 | G7 proof latency | The first run, alongside other gates, measured 2.034 s p95 and failed the 1.5 s limit. The isolated repeat passed at 0.379 s p95 across 160 invariants. All 41 HTTP confirmations in the isolated repeat agreed. [Evidence](reports/run-2026-11-28b/g7-isolated.json) · [Run report](reports/RUN_2026-11-28b.md) |
 | G8 certificate equality | Passed. Three live HTTP 409 denials emitted byte-identical 1,726-byte certificates and rolled back across all 51 compared tables. [Evidence](reports/run-2026-11-28b/g8-live.json) |
+
+G4 fault families, including F01–F15 (for example, F08 and F12), use a separate numbering scheme from the WP04 findings (F1–F9).
+
+One finding was reported privately to Flagsmith on 28 Nov 2026; details are withheld until they respond.
 
 ### Scope
 
